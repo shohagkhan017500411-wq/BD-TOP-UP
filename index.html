@@ -1,1 +1,95 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BD TOP UP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080f20;color:white;font-family:Arial,sans-serif}
+header{background:#111d36;padding:20px;text-align:center;border-bottom:2px solid #f6bd32}
+header h1{color:#ffc83d;margin:0;font-size:28px}
+header p{color:#b8c7dc;margin:8px 0 0}
+.container{max-width:500px;margin:auto;padding:16px}
+.banner{background:linear-gradient(135deg,#172c60,#7136a9);padding:28px 15px;text-align:center;border-radius:15px;margin:15px 0}
+.banner h2{font-size:27px;color:#ffd44d;margin:5px}
+.card{background:#14213a;padding:18px;border-radius:14px;margin:15px 0}
+h3{color:#ffd04a;margin-top:0}
+input{width:100%;padding:14px;border:1px solid #526482;border-radius:9px;background:#09152a;color:white;font-size:16px}
+.packages{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.package{background:#203557;border:1px solid #52698c;color:white;padding:16px 5px;border-radius:10px;cursor:pointer}
+.package.active{border:2px solid #ffc83d;background:#384b70}
+button{cursor:pointer}
+.pay{display:flex;gap:8px}
+.pay button{flex:1;padding:12px 4px;border:1px solid #71809a;background:#203557;color:white;border-radius:8px}
+.pay button.active{background:#a56a16;border-color:#ffd04a}
+.submit{width:100%;padding:15px;background:#ffc83d;border:0;border-radius:10px;font-weight:bold;font-size:17px;margin-top:18px;color:#101827}
+.note{color:#9eafc7;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<h1>💎 BD TOP UP</h1>
+<p>Free Fire Diamond Top Up</p>
+</header>
+<div class="container">
+<div class="banner">
+<h2>DIAMOND TOP UP</h2>
+<p>Fast • Easy • Secure</p>
+</div>
+<div class="card">
+<h3>১. Player Information</h3>
+<input id="uid" placeholder="Free Fire Player UID">
+</div>
+<div class="card">
+<h3>২. Select Diamond Package</h3>
+<div class="packages">
+<button class="package" onclick="choose(this,'25 Diamonds',30)">25 Diamonds<br>৳30</button>
+<button class="package" onclick="choose(this,'50 Diamonds',55)">50 Diamonds<br>৳55</button>
+<button class="package" onclick="choose(this,'115 Diamonds',110)">115 Diamonds<br>৳110</button>
+<button class="package" onclick="choose(this,'240 Diamonds',220)">240 Diamonds<br>৳220</button>
+<button class="package" onclick="choose(this,'610 Diamonds',530)">610 Diamonds<br>৳530</button>
+<button class="package" onclick="choose(this,'1240 Diamonds',1050)">1240 Diamonds<br>৳1050</button>
+</div>
+</div>
+<div class="card">
+<h3>৩. Payment Method</h3>
+<div class="pay">
+<button onclick="payment(this,'bKash')">bKash</button>
+<button onclick="payment(this,'Nagad')">Nagad</button>
+<button onclick="payment(this,'Rocket')">Rocket</button>
+</div>
+<p class="note">Demo payment selection only</p>
+</div>
+<div class="card">
+<h3>৪. Order Summary</h3>
+<p id="selected">Package: Not selected</p>
+<p id="price">Price: ৳0</p>
+<p id="method">Payment: Not selected</p>
+<button class="submit" onclick="order()">ORDER NOW</button>
+</div>
+<p class="note">BD TOP UP © 2026</p>
+</div>
+<script>
+let pack='',amount=0,method='';
+function choose(btn,name,price){
+document.querySelectorAll('.package').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+pack=name;amount=price;
+document.getElementById('selected').innerText='Package: '+pack;
+document.getElementById('price').innerText='Price: ৳'+amount;
+}
+function payment(btn,name){
+document.querySelectorAll('.pay button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');method=name;
+document.getElementById('method').innerText='Payment: '+method;
+}
+function order(){
+let uid=document.getElementById('uid').value.trim();
+if(!uid||!pack||!method){alert('Please enter UID, select package and payment method.');return;}
+alert('Demo order created! UID: '+uid+' | '+pack+' | ৳'+amount+' | '+method+'. No payment was processed.');
+}
+</script>
+</body>
+</html>
