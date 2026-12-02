@@ -3,192 +3,137 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BD TOP UP - Gaming Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BD TOP UP</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f5fa;color:#182238;font-family:Arial,sans-serif}
-header{background:#101c34;color:white;padding:16px}
-.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold;color:#ffc943}
-.nav button{background:#ffc943;border:0;padding:10px 14px;border-radius:7px;font-weight:bold}
-.container{max-width:1050px;margin:auto;padding:16px}
-.hero{background:linear-gradient(120deg,#101d42,#5538a1);padding:30px 20px;border-radius:16px;color:white;margin:18px 0}
+body{margin:0;background:#f4f5f7;color:#171717;font-family:Arial,sans-serif}
+header{background:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #0001}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.icons{font-size:23px}
+main{max-width:850px;margin:auto;padding:16px}
+.hero{background:#171717;color:white;padding:28px 20px;border-radius:17px;margin:8px 0 22px}
 .hero h1{font-size:30px;margin:0 0 10px}
-.hero p{color:#d7e0f5}
-.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;margin-top:12px}
-.section{margin:25px 0}
-.section h2{font-size:21px}
-.games{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.game{background:white;border-radius:13px;padding:18px;border:2px solid transparent;cursor:pointer;box-shadow:0 3px 12px #00000009}
-.game.active{border-color:#e8ad27}
-.game .emoji{font-size:35px}
-.game h3{margin:8px 0}
-.card{background:white;padding:18px;border-radius:13px;margin:15px 0;box-shadow:0 3px 12px #00000008}
-input,select{width:100%;padding:14px;border:1px solid #d5dbea;border-radius:8px;margin:8px 0;font-size:15px}
-.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.pkg{background:#f7f8fc;border:1px solid #dce1ec;border-radius:9px;padding:14px;cursor:pointer;text-align:center}
-.pkg.active{border:2px solid #e5ac26;background:#fff8e5}
-.pkg strong{display:block;margin-top:5px;color:#a36b00}
-.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.methods button{padding:13px 5px;border:1px solid #ddd;border-radius:8px;background:#f7f8fc}
-.methods button.active{border:2px solid #e5ac26;background:#fff8e5}
-.primary{width:100%;padding:15px;background:#ffc943;border:0;border-radius:9px;font-size:17px;font-weight:bold;margin-top:14px;cursor:pointer}
-.info{background:#eaf1ff;padding:14px;border-radius:9px;color:#29466f;font-size:14px}
-footer{background:#101c34;color:white;padding:25px;text-align:center;margin-top:30px}
-.small{font-size:12px;color:#8993a5}
-.hidden{display:none}
-@media(min-width:650px){.games{grid-template-columns:repeat(4,1fr)}.packages{grid-template-columns:repeat(3,1fr)}}
+.hero p{color:#ddd;margin:0 0 20px}
+.search{width:100%;padding:14px;border:0;border-radius:9px;font-size:15px}
+h2{font-size:20px;margin:20px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.game{background:white;border-radius:13px;padding:14px;text-align:center;box-shadow:0 2px 8px #0000000b}
+.game .emoji{font-size:43px}
+.game h3{margin:9px 0 6px}
+.game p{font-size:13px;color:#777;margin:0}
+button{background:#171717;color:white;border:0;padding:11px 16px;border-radius:8px;cursor:pointer;margin-top:12px}
+.panel{background:white;border-radius:13px;padding:17px;margin-top:20px}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;margin:8px 0;font-size:15px}
+footer{text-align:center;color:#777;padding:25px;font-size:13px}
+nav{position:sticky;bottom:0;background:white;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #ddd}
+nav span{font-size:13px;color:#333}
+#message{font-size:14px;color:#16803c;margin-top:10px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="nav">
-<div class="logo">💎 BD TOP UP</div>
-<button onclick="alert('Demo account system')">LOGIN</button>
-</div>
+ <div class="logo">BD TOP UP</div>
+ <div class="icons">⌕　⋮</div>
 </header>
 
-<main class="container">
+<main>
+ <section class="hero">
+  <h1>GAME TOP UP</h1>
+  <p>আপনার পছন্দের গেমের টপ-আপ এক জায়গায়</p>
+  <input class="search" id="search" placeholder="গেম খুঁজুন..." oninput="filterGames()">
+ </section>
 
-<div class="hero">
-<h1>GAME TOP UP STORE</h1>
-<p>Welcome to BD TOP UP</p>
-<p>Fast • Easy • Secure</p>
-<input class="search" id="search" placeholder="Search your favorite game..." oninput="filterGames()">
-</div>
+ <h2>জনপ্রিয় গেম</h2>
+ <section class="grid" id="games">
+  <div class="game" data-name="free fire">
+   <div class="emoji">🔥</div>
+   <h3>Free Fire</h3>
+   <p>টপ-আপ ক্যাটাগরি</p>
+   <button onclick="chooseGame('Free Fire')">দেখুন</button>
+  </div>
+  <div class="game" data-name="pubg mobile">
+   <div class="emoji">🎮</div>
+   <h3>PUBG Mobile</h3>
+   <p>UC ক্যাটাগরি</p>
+   <button onclick="chooseGame('PUBG Mobile')">দেখুন</button>
+  </div>
+  <div class="game" data-name="free fire max">
+   <div class="emoji">⚡</div>
+   <h3>Free Fire MAX</h3>
+   <p>টপ-আপ ক্যাটাগরি</p>
+   <button onclick="chooseGame('Free Fire MAX')">দেখুন</button>
+  </div>
+  <div class="game" data-name="mobile legends">
+   <div class="emoji">🛡️</div>
+   <h3>Mobile Legends</h3>
+   <p>ডায়মন্ড ক্যাটাগরি</p>
+   <button onclick="chooseGame('Mobile Legends')">দেখুন</button>
+  </div>
+ </section>
 
-<section class="section">
-<h2>🎮 New Game Top-Up</h2>
-<div class="games" id="games">
-<div class="game active" data-name="free fire" onclick="selectGame('Free Fire',this)">
-<div class="emoji">🔥</div><h3>Free Fire</h3><small>Diamond Top Up</small>
-</div>
-<div class="game" data-name="pubg mobile" onclick="selectGame('PUBG Mobile',this)">
-<div class="emoji">🎯</div><h3>PUBG Mobile</h3><small>UC Top Up</small>
-</div>
-<div class="game" data-name="free fire max" onclick="selectGame('Free Fire MAX',this)">
-<div class="emoji">💎</div><h3>Free Fire MAX</h3><small>Diamond Top Up</small>
-</div>
-<div class="game" data-name="other games" onclick="alert('Coming Soon')">
-<div class="emoji">🎮</div><h3>More Games</h3><small>Coming Soon</small>
-</div>
-</div>
-</section>
+ <section class="panel" id="order">
+  <h2>গেম নির্বাচন</h2>
+  <select id="game">
+   <option>Free Fire</option>
+   <option>PUBG Mobile</option>
+   <option>Free Fire MAX</option>
+   <option>Mobile Legends</option>
+  </select>
+  <input id="player" placeholder="Player ID (ডেমো)">
+  <select id="package">
+   <option>25 Diamonds - Demo</option>
+   <option>50 Diamonds - Demo</option>
+   <option>115 Diamonds - Demo</option>
+   <option>240 Diamonds - Demo</option>
+   <option>610 Diamonds - Demo</option>
+  </select>
+  <button onclick="makeOrder()">ডেমো অর্ডার তৈরি করুন</button>
+  <div id="message"></div>
+ </section>
 
-<section class="card" id="order">
-<h2>🛒 Product Details</h2>
-<div class="info">Selected Game: <strong id="gameName">Free Fire</strong></div>
-
-<h3>১. Account Information</h3>
-<label>Player UID</label>
-<input id="uid" placeholder="Enter your Player UID">
-
-<h3>২. Select Package</h3>
-<div class="packages" id="packages">
-<button class="pkg" onclick="selectPackage(this,'25 Diamonds',30)">25 Diamonds<strong>৳30</strong></button>
-<button class="pkg" onclick="selectPackage(this,'50 Diamonds',55)">50 Diamonds<strong>৳55</strong></button>
-<button class="pkg" onclick="selectPackage(this,'115 Diamonds',110)">115 Diamonds<strong>৳110</strong></button>
-<button class="pkg" onclick="selectPackage(this,'240 Diamonds',220)">240 Diamonds<strong>৳220</strong></button>
-<button class="pkg" onclick="selectPackage(this,'610 Diamonds',530)">610 Diamonds<strong>৳530</strong></button>
-<button class="pkg" onclick="selectPackage(this,'1240 Diamonds',1050)">1240 Diamonds<strong>৳1050</strong></button>
-</div>
-
-<h3>৩. Payment Method</h3>
-<div class="methods">
-<button onclick="selectPayment(this,'bKash')">bKash</button>
-<button onclick="selectPayment(this,'Nagad')">Nagad</button>
-<button onclick="selectPayment(this,'Rocket')">Rocket</button>
-</div>
-
-<div class="card">
-<h3>Order Summary</h3>
-<p>Game: <strong id="sumGame">Free Fire</strong></p>
-<p>Package: <strong id="sumPackage">Not Selected</strong></p>
-<p>Payment: <strong id="sumPayment">Not Selected</strong></p>
-<h2>Total: <span id="total">৳0</span></h2>
-<button class="primary" onclick="placeOrder()">CONFIRM DEMO ORDER</button>
-<p class="small">Demo only. No money is collected and no game currency is delivered.</p>
-</div>
-</section>
-
-<section class="card">
-<h2>📦 My Orders</h2>
-<div id="history">No demo orders yet.</div>
-</section>
-
-<section class="card">
-<h2>📞 Customer Support</h2>
-<p>BD TOP UP Support</p>
-<p class="small">Support contact will be added after setup.</p>
-</section>
-
+ <section class="panel">
+  <h2>BD TOP UP সম্পর্কে</h2>
+  <p>গেম ক্যাটাগরি ও প্যাকেজ দেখার একটি ডেমো প্ল্যাটফর্ম।</p>
+  <p>সাপোর্ট: শিগগিরই যুক্ত হবে</p>
+ </section>
 </main>
 
-<footer>
-<h2>💎 BD TOP UP</h2>
-<p>Gaming Top-Up Store</p>
-<p class="small">© 2026 BD TOP UP. All Rights Reserved.</p>
-</footer>
+<nav>
+ <span>⌂ হোম</span>
+ <span>▣ অর্ডার</span>
+ <span>☏ সাপোর্ট</span>
+ <span>♙ প্রোফাইল</span>
+</nav>
+
+<footer>© 2026 BD TOP UP. All rights reserved.</footer>
 
 <script>
-let currentGame='Free Fire';
-let currentPackage='';
-let currentPrice=0;
-let currentPayment='';
-
-function selectGame(name,el){
-currentGame=name;
-document.querySelectorAll('.game').forEach(x=>x.classList.remove('active'));
-el.classList.add('active');
-document.getElementById('gameName').innerText=name;
-document.getElementById('sumGame').innerText=name;
-currentPackage='';
-currentPrice=0;
-document.getElementById('sumPackage').innerText='Not Selected';
-document.getElementById('total').innerText='৳0';
-document.querySelectorAll('.pkg').forEach(x=>x.classList.remove('active'));
+function chooseGame(name){
+ document.getElementById('game').value=name;
+ document.getElementById('order').scrollIntoView({behavior:'smooth'});
 }
-
-function selectPackage(el,name,price){
-currentPackage=name;
-currentPrice=price;
-document.querySelectorAll('.pkg').forEach(x=>x.classList.remove('active'));
-el.classList.add('active');
-document.getElementById('sumPackage').innerText=name;
-document.getElementById('total').innerText='৳'+price;
-}
-
-function selectPayment(el,name){
-currentPayment=name;
-document.querySelectorAll('.methods button').forEach(x=>x.classList.remove('active'));
-el.classList.add('active');
-document.getElementById('sumPayment').innerText=name;
-}
-
-function placeOrder(){
-let uid=document.getElementById('uid').value.trim();
-if(!uid||!currentPackage||!currentPayment){
-alert('Please enter UID and select package and payment.');
-return;
-}
-let id='DEMO-'+Date.now().toString().slice(-7);
-let item=document.createElement('div');
-item.className='info';
-item.style.margin='10px 0';
-item.textContent=id+' | '+currentGame+' | '+currentPackage+' | ৳'+currentPrice+' | '+currentPayment+' | DEMO';
-let history=document.getElementById('history');
-if(history.innerText==='No demo orders yet.')history.innerHTML='';
-history.prepend(item);
-alert('Demo order created: '+id+'. No payment or top-up was processed.');
-}
-
 function filterGames(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.game').forEach(g=>{
-g.style.display=g.dataset.name.includes(q)?'block':'none';
-});
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.game').forEach(card=>{
+  card.style.display=card.dataset.name.includes(q)?'block':'none';
+ });
+}
+function makeOrder(){
+ const player=document.getElementById('player').value.trim();
+ const game=document.getElementById('game').value;
+ const pack=document.getElementById('package').value;
+ if(!player){
+  document.getElementById('message').style.color='red';
+  document.getElementById('message').innerText='Player ID লিখুন';
+  return;
+ }
+ document.getElementById('message').style.color='#16803c';
+ document.getElementById('message').innerText=
+ 'ডেমো অর্ডার তৈরি হয়েছে! '+game+' | '+pack+' | ID: '+player+
+ '। এটি বাস্তব অর্ডার নয়, কোনো পেমেন্ট বা ডেলিভারি হবে না।';
 }
 </script>
 </body>
