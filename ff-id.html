@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Fire - BD TOP UP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f6;color:#171717;font-family:Arial,sans-serif}
+header{background:white;padding:17px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #0001}
+.logo{font-size:23px;font-weight:900}
+main{max-width:700px;margin:auto;padding:15px}
+.hero{background:#171717;color:white;padding:24px;border-radius:15px;margin:10px 0 20px}
+.hero h1{margin:0 0 8px}
+.panel{background:white;padding:17px;border-radius:12px;margin:15px 0}
+h2{font-size:19px;margin:0 0 15px}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.package{background:#f7f7f7;border:2px solid transparent;border-radius:10px;padding:15px;text-align:center;cursor:pointer}
+.package.selected{border-color:#171717;background:#eee}
+.package b{display:block;margin:8px 0}
+.package small{color:#777}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.method{background:#f4f4f4;padding:13px 5px;text-align:center;border-radius:8px;border:2px solid transparent;cursor:pointer}
+.method.selected{border-color:#171717}
+button{background:#171717;color:white;border:0;padding:14px;border-radius:9px;width:100%;font-size:16px;cursor:pointer}
+.note{color:#777;font-size:13px;line-height:1.6}
+.back{color:#171717;text-decoration:none;font-size:14px}
+#result{font-size:14px;line-height:1.6;margin-top:12px;color:#147b3d}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">BD TOP UP</div>
+ <a class="back" href="index.html">⌂ Home</a>
+</header>
+
+<main>
+ <section class="hero">
+  <h1>🔥 Free Fire</h1>
+  <p>Diamond Top-Up | ID CODE</p>
+ </section>
+
+ <section class="panel">
+  <h2>১. Account Info</h2>
+  <input id="playerId" placeholder="আপনার Free Fire Player ID">
+ </section>
+
+ <section class="panel">
+  <h2>২. Select Recharge</h2>
+  <div class="grid" id="packages">
+   <div class="package" onclick="selectPackage(this,'25 Diamonds')">💎<b>25 Diamonds</b><small>Demo Package</small></div>
+   <div class="package" onclick="selectPackage(this,'50 Diamonds')">💎<b>50 Diamonds</b><small>Demo Package</small></div>
+   <div class="package" onclick="selectPackage(this,'115 Diamonds')">💎<b>115 Diamonds</b><small>Demo Package</small></div>
+   <div class="package" onclick="selectPackage(this,'240 Diamonds')">💎<b>240 Diamonds</b><small>Demo Package</small></div>
+   <div class="package" onclick="selectPackage(this,'610 Diamonds')">💎<b>610 Diamonds</b><small>Demo Package</small></div>
+   <div class="package" onclick="selectPackage(this,'1240 Diamonds')">💎<b>1240 Diamonds</b><small>Demo Package</small></div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>৩. Select Payment</h2>
+  <div class="methods">
+   <div class="method" onclick="selectMethod(this,'bKash')">🟣<br>bKash</div>
+   <div class="method" onclick="selectMethod(this,'Nagad')">🟠<br>Nagad</div>
+   <div class="method" onclick="selectMethod(this,'Rocket')">🟣<br>Rocket</div>
+  </div>
+  <p class="note">এগুলো শুধু ডেমো নির্বাচন। কোনো টাকা নেওয়া হবে না।</p>
+ </section>
+
+ <section class="panel">
+  <h2>৪. Order Summary</h2>
+  <p>Game: Free Fire</p>
+  <p id="selectedPackage">Package: Not selected</p>
+  <p id="selectedMethod">Payment: Not selected</p>
+  <button onclick="createDemoOrder()">ডেমো অর্ডার তৈরি করুন</button>
+  <div id="result"></div>
+ </section>
+
+ <section class="panel">
+  <h2>৫. Rules & Conditions</h2>
+  <p class="note">
+   ১. Player ID সঠিকভাবে লিখুন।<br>
+   ২. অর্ডার তৈরির আগে তথ্য যাচাই করুন।<br>
+   ৩. এটি একটি ডেমো ওয়েবসাইট।<br>
+   ৪. কোনো বাস্তব পেমেন্ট বা ডায়মন্ড ডেলিভারি হবে না।
+  </p>
+ </section>
+</main>
+
+<footer>© 2026 BD TOP UP</footer>
+
+<script>
+let packageName='';
+let paymentName='';
+
+function selectPackage(el,name){
+ document.querySelectorAll('.package').forEach(x=>x.classList.remove('selected'));
+ el.classList.add('selected');
+ packageName=name;
+ document.getElementById('selectedPackage').innerText='Package: '+name;
+}
+
+function selectMethod(el,name){
+ document.querySelectorAll('.method').forEach(x=>x.classList.remove('selected'));
+ el.classList.add('selected');
+ paymentName=name;
+ document.getElementById('selectedMethod').innerText='Payment: '+name+' (Demo)';
+}
+
+function createDemoOrder(){
+ const id=document.getElementById('playerId').value.trim();
+ const result=document.getElementById('result');
+
+ if(!id){result.innerText='Player ID লিখুন।';return;}
+ if(!packageName){result.innerText='একটি প্যাকেজ নির্বাচন করুন।';return;}
+ if(!paymentName){result.innerText='একটি ডেমো পেমেন্ট পদ্ধতি নির্বাচন করুন।';return;}
+
+ const order='BDDEMO-'+Date.now();
+ result.innerText='ডেমো অর্ডার তৈরি হয়েছে! Order ID: '+order+
+ '। এটি বাস্তব অর্ডার নয়। কোনো টাকা বা ডায়মন্ড আদান-প্রদান হবে না।';
+}
+</script>
+
+</body>
+</html>
