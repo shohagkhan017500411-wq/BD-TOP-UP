@@ -3,137 +3,154 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BD TOP UP</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f5f7;color:#171717;font-family:Arial,sans-serif}
-header{background:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #0001}
-.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
-.icons{font-size:23px}
-main{max-width:850px;margin:auto;padding:16px}
-.hero{background:#171717;color:white;padding:28px 20px;border-radius:17px;margin:8px 0 22px}
-.hero h1{font-size:30px;margin:0 0 10px}
-.hero p{color:#ddd;margin:0 0 20px}
-.search{width:100%;padding:14px;border:0;border-radius:9px;font-size:15px}
+body{margin:0;background:#f4f5f7;color:#171717;font-family:Arial,sans-serif;padding-bottom:75px}
+header{background:white;padding:17px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #0001}
+.logo{font-size:25px;font-weight:900}
+header span{font-size:22px}
+main{max-width:850px;margin:auto;padding:15px}
+.hero{background:#171717;color:white;border-radius:15px;padding:25px 18px;margin:10px 0 22px}
+.hero h1{margin:0 0 8px;font-size:29px}
+.hero p{color:#ddd;margin:0 0 18px}
+input{width:100%;padding:14px;border:0;border-radius:8px;font-size:15px}
 h2{font-size:20px;margin:20px 0 13px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.game{background:white;border-radius:13px;padding:14px;text-align:center;box-shadow:0 2px 8px #0000000b}
-.game .emoji{font-size:43px}
-.game h3{margin:9px 0 6px}
-.game p{font-size:13px;color:#777;margin:0}
-button{background:#171717;color:white;border:0;padding:11px 16px;border-radius:8px;cursor:pointer;margin-top:12px}
-.panel{background:white;border-radius:13px;padding:17px;margin-top:20px}
-input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;margin:8px 0;font-size:15px}
-footer{text-align:center;color:#777;padding:25px;font-size:13px}
-nav{position:sticky;bottom:0;background:white;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #ddd}
-nav span{font-size:13px;color:#333}
-#message{font-size:14px;color:#16803c;margin-top:10px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.game{background:white;border-radius:12px;padding:14px;box-shadow:0 2px 7px #0001}
+.game .emoji{font-size:35px}
+.game h3{font-size:15px;margin:9px 0}
+.game button{background:#171717;color:white;border:0;padding:10px;border-radius:7px;width:100%;cursor:pointer}
+.panel{background:white;border-radius:12px;padding:17px;margin-top:18px}
+.support{display:flex;align-items:center;gap:12px;margin-top:12px;background:#f4f5f7;padding:14px;border-radius:10px}
+.support button{margin-left:auto;border:0;background:#171717;color:white;padding:10px;border-radius:7px}
+footer{text-align:center;color:#777;padding:25px 10px;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:13px 4px;box-shadow:0 -2px 10px #0001}
+nav a{color:#333;text-decoration:none;text-align:center;font-size:12px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 
 <header>
  <div class="logo">BD TOP UP</div>
- <div class="icons">⌕　⋮</div>
+ <span>⌕　☰</span>
 </header>
 
-<main>
+<main id="home">
  <section class="hero">
   <h1>GAME TOP UP</h1>
   <p>আপনার পছন্দের গেমের টপ-আপ এক জায়গায়</p>
-  <input class="search" id="search" placeholder="গেম খুঁজুন..." oninput="filterGames()">
+  <input id="search" placeholder="গেম খুঁজুন..." oninput="filterGames()">
  </section>
 
- <h2>জনপ্রিয় গেম</h2>
+ <h2>New Game Top-Up</h2>
  <section class="grid" id="games">
-  <div class="game" data-name="free fire">
-   <div class="emoji">🔥</div>
-   <h3>Free Fire</h3>
-   <p>টপ-আপ ক্যাটাগরি</p>
-   <button onclick="chooseGame('Free Fire')">দেখুন</button>
-  </div>
-  <div class="game" data-name="pubg mobile">
-   <div class="emoji">🎮</div>
-   <h3>PUBG Mobile</h3>
-   <p>UC ক্যাটাগরি</p>
-   <button onclick="chooseGame('PUBG Mobile')">দেখুন</button>
-  </div>
-  <div class="game" data-name="free fire max">
-   <div class="emoji">⚡</div>
-   <h3>Free Fire MAX</h3>
-   <p>টপ-আপ ক্যাটাগরি</p>
-   <button onclick="chooseGame('Free Fire MAX')">দেখুন</button>
-  </div>
-  <div class="game" data-name="mobile legends">
-   <div class="emoji">🛡️</div>
-   <h3>Mobile Legends</h3>
-   <p>ডায়মন্ড ক্যাটাগরি</p>
-   <button onclick="chooseGame('Mobile Legends')">দেখুন</button>
-  </div>
- </section>
 
- <section class="panel" id="order">
-  <h2>গেম নির্বাচন</h2>
-  <select id="game">
-   <option>Free Fire</option>
-   <option>PUBG Mobile</option>
-   <option>Free Fire MAX</option>
-   <option>Mobile Legends</option>
-  </select>
-  <input id="player" placeholder="Player ID (ডেমো)">
-  <select id="package">
-   <option>25 Diamonds - Demo</option>
-   <option>50 Diamonds - Demo</option>
-   <option>115 Diamonds - Demo</option>
-   <option>240 Diamonds - Demo</option>
-   <option>610 Diamonds - Demo</option>
-  </select>
-  <button onclick="makeOrder()">ডেমো অর্ডার তৈরি করুন</button>
-  <div id="message"></div>
+  <div class="game" data-name="free fire id code">
+   <div class="emoji">🔥</div>
+   <h3>Free Fire (ID CODE)</h3>
+   <button onclick="openGame('Free Fire (ID CODE)')">দেখুন</button>
+  </div>
+
+  <div class="game" data-name="ff unipin voucher">
+   <div class="emoji">💎</div>
+   <h3>FF UNIPIN VOUCHER</h3>
+   <button onclick="openGame('FF UNIPIN VOUCHER')">দেখুন</button>
+  </div>
+
+  <div class="game" data-name="free fire 200 like">
+   <div class="emoji">❤️</div>
+   <h3>Free Fire - 200 Like প্রতিদিন</h3>
+   <button onclick="openGame('Free Fire - 200 Like')">দেখুন</button>
+  </div>
+
+  <div class="game" data-name="new level up pass">
+   <div class="emoji">🎟️</div>
+   <h3>New Level Up Pass</h3>
+   <button onclick="openGame('New Level Up Pass')">দেখুন</button>
+  </div>
+
+  <div class="game" data-name="indonesia server">
+   <div class="emoji">🇮🇩</div>
+   <h3>Indonesia Server</h3>
+   <button onclick="openGame('Indonesia Server')">দেখুন</button>
+  </div>
+
+  <div class="game" data-name="pubg mobile uc">
+   <div class="emoji">🎮</div>
+   <h3>PUBG MOBILE UC</h3>
+   <button onclick="openGame('PUBG MOBILE UC')">দেখুন</button>
+  </div>
+
+  <div class="game" data-name="evo access">
+   <div class="emoji">⚡</div>
+   <h3>Evo Access (ID CODE)</h3>
+   <button onclick="openGame('Evo Access')">দেখুন</button>
+  </div>
+
+  <div class="game" data-name="google ai pro">
+   <div class="emoji">✨</div>
+   <h3>Google AI Pro</h3>
+   <button onclick="openGame('Google AI Pro')">দেখুন</button>
+  </div>
+
+  <div class="game" data-name="youtube premium">
+   <div class="emoji">▶️</div>
+   <h3>YouTube Premium</h3>
+   <button onclick="openGame('YouTube Premium')">দেখুন</button>
+  </div>
+
+  <div class="game" data-name="chatgpt">
+   <div class="emoji">🤖</div>
+   <h3>ChatGPT</h3>
+   <button onclick="openGame('ChatGPT')">দেখুন</button>
+  </div>
  </section>
 
  <section class="panel">
-  <h2>BD TOP UP সম্পর্কে</h2>
-  <p>গেম ক্যাটাগরি ও প্যাকেজ দেখার একটি ডেমো প্ল্যাটফর্ম।</p>
-  <p>সাপোর্ট: শিগগিরই যুক্ত হবে</p>
+  <h2>📱 DOWNLOAD OUR MOBILE APP</h2>
+  <p>BD TOP UP App — শিগগিরই আসছে।</p>
+ </section>
+
+ <section class="panel" id="support">
+  <h2>Customer Support</h2>
+  <div class="support">
+   <span>🟢 WhatsApp Support</span>
+   <button onclick="alert('WhatsApp নম্বর এখনো যোগ করা হয়নি')">যোগাযোগ</button>
+  </div>
+  <div class="support">
+   <span>📞 Contact Number</span>
+   <button onclick="alert('ফোন নম্বর এখনো যোগ করা হয়নি')">কল করুন</button>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>About BD TOP UP</h2>
+  <p>BD TOP UP — Game Top-Up Demo Website.</p>
+  <p>Terms & Conditions | Privacy Policy | Contact</p>
  </section>
 </main>
 
+<footer>© 2026 BD TOP UP. All Rights Reserved.</footer>
+
 <nav>
- <span>⌂ হোম</span>
- <span>▣ অর্ডার</span>
- <span>☏ সাপোর্ট</span>
- <span>♙ প্রোফাইল</span>
+ <a href="#home">⌂<br>Home</a>
+ <a href="#home">▣<br>Orders</a>
+ <a href="#support">☏<br>Support</a>
+ <a href="#support">♙<br>Profile</a>
 </nav>
 
-<footer>© 2026 BD TOP UP. All rights reserved.</footer>
-
 <script>
-function chooseGame(name){
- document.getElementById('game').value=name;
- document.getElementById('order').scrollIntoView({behavior:'smooth'});
-}
 function filterGames(){
  const q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.game').forEach(card=>{
-  card.style.display=card.dataset.name.includes(q)?'block':'none';
+ document.querySelectorAll('.game').forEach(g=>{
+  g.style.display=g.dataset.name.includes(q)?'block':'none';
  });
 }
-function makeOrder(){
- const player=document.getElementById('player').value.trim();
- const game=document.getElementById('game').value;
- const pack=document.getElementById('package').value;
- if(!player){
-  document.getElementById('message').style.color='red';
-  document.getElementById('message').innerText='Player ID লিখুন';
-  return;
- }
- document.getElementById('message').style.color='#16803c';
- document.getElementById('message').innerText=
- 'ডেমো অর্ডার তৈরি হয়েছে! '+game+' | '+pack+' | ID: '+player+
- '। এটি বাস্তব অর্ডার নয়, কোনো পেমেন্ট বা ডেলিভারি হবে না।';
+function openGame(name){
+ alert(name+' — বিস্তারিত পেজ শিগগিরই তৈরি হবে।');
 }
 </script>
 </body>
