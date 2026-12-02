@@ -61,15 +61,93 @@ footer{text-align:center;padding:20px;color:#777;font-size:13px}
   </div>
  </section>
 
- <section class="panel">
-  <h2>৩. Select Payment</h2>
-  <div class="methods">
-   <div class="method" onclick="selectMethod(this,'bKash')">🟣<br>bKash</div>
-   <div class="method" onclick="selectMethod(this,'Nagad')">🟠<br>Nagad</div>
-   <div class="method" onclick="selectMethod(this,'Rocket')">🟣<br>Rocket</div>
-  </div>
-  <p class="note">এগুলো শুধু ডেমো নির্বাচন। কোনো টাকা নেওয়া হবে না।</p>
- </section>
+<h3 class="payment-title">Select Payment Method</h3>
+
+<div class="payment-options">
+
+  <button class="payment-card" onclick="selectPayment('Auto Payment')">
+    <span class="payment-name">Auto Payment</span>
+    <div class="payment-logos">
+      <span class="bkash-logo">bKash</span>
+      <span class="nagad-logo">নগদ</span>
+      <span class="rocket-logo">Rocket</span>
+    </div>
+  </button>
+
+  <button class="payment-card wallet-card"
+          onclick="selectPayment('BD TOP UP Wallet')">
+    <span class="wallet-icon">👛</span>
+    <span class="payment-name">BD TOP UP Wallet</span>
+  </button>
+
+</div>
+
+<p id="selectedPayment">কোনো পেমেন্ট পদ্ধতি নির্বাচন করা হয়নি</p>
+
+<style>
+.payment-title {
+  font-size: 18px;
+  margin: 18px 0 12px;
+}
+
+.payment-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.payment-card {
+  min-width: 0;
+  padding: 15px 8px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: white;
+  color: #222;
+  cursor: pointer;
+}
+
+.payment-card:focus {
+  outline: 2px solid #1769ff;
+}
+
+.payment-name {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.payment-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.payment-logos span {
+  font-size: 10px;
+  font-weight: bold;
+  padding: 6px 4px;
+  border-radius: 5px;
+  color: white;
+}
+
+.bkash-logo { background: #d12053; }
+.nagad-logo { background: #f07824; }
+.rocket-logo { background: #753b9d; }
+
+.wallet-icon {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+</style>
+
+<script>
+function selectPayment(method) {
+  document.getElementById("selectedPayment").textContent =
+    "নির্বাচিত: " + method;
+}
+</script>
 
  <section class="panel">
   <h2>৪. Order Summary</h2>
