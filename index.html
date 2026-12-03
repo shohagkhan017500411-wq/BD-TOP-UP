@@ -166,108 +166,292 @@ function openGame(name){
 </div>
 
 <style>
-#bd-intro {
-  position: fixed;
-  inset: 0;
-  z-index: 999999;
-  background: radial-gradient(circle, #172b4d, #05060c 75%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  animation: introExit 1s ease 5s forwards;
-  font-family: Arial, sans-serif;
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD TOP UP</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#030204;color:white;
+ font-family:Arial,sans-serif;
+ overflow:hidden;
 }
-.intro-content {
-  text-align: center;
-  position: relative;
-  z-index: 3;
-  animation: zoomIn 1.3s ease both;
+
+#intro{
+ position:fixed;inset:0;z-index:9999;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;overflow:hidden;
+ background:radial-gradient(ellipse at center,#350606,#100204 45%,#020203 85%);
+ animation:leave 1.5s ease 16s forwards;
 }
-.crown {
-  font-size: 65px;
-  color: gold;
-  animation: crownGlow 1s infinite alternate;
+
+.smoke{
+ position:absolute;width:150%;height:150%;
+ background:radial-gradient(ellipse,#752020 0%,transparent 60%);
+ filter:blur(55px);
+ animation:smoke 5s infinite alternate;
 }
-.intro-content h1 {
-  font-size: clamp(38px, 10vw, 65px);
-  font-weight: 1000;
-  color: white;
-  letter-spacing: 4px;
-  text-shadow: 0 0 15px #00bfff, 0 0 35px #ff5a00;
+@keyframes smoke{
+ to{transform:translate(8%,-8%) scale(1.3)}
 }
-.intro-content p {
-  color: #ffc94d;
-  letter-spacing: 4px;
-  font-size: 12px;
+
+.bolt{
+ position:absolute;width:5px;height:100%;
+ left:25%;top:0;background:#ff1515;
+ box-shadow:0 0 25px red,0 0 70px red;
+ opacity:0;transform:rotate(25deg);
+ animation:bolt 3.5s infinite;
 }
-.intro-content small {
-  color: #a9dfff;
-  letter-spacing: 3px;
+.bolt.two{left:75%;animation-delay:1.3s}
+@keyframes bolt{
+ 0%,80%,88%,100%{opacity:0}
+ 82%,86%{opacity:1}
 }
-.loading-line {
-  width: 220px;
-  height: 5px;
-  margin: 25px auto;
-  background: #25334c;
-  border-radius: 20px;
-  overflow: hidden;
+
+.demon{
+ position:relative;width:260px;height:300px;
+ opacity:0;transform:translateY(150px) scale(.6);
+ animation:appear 2s ease 1.5s forwards;
+ filter:drop-shadow(0 0 25px #a00000);
+ z-index:2;
 }
-.loading-line span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, #00c8ff, #ff9d00);
-  animation: loading 4.5s linear forwards;
+@keyframes appear{
+ to{opacity:1;transform:translateY(0) scale(1)}
 }
-.lightning {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent 40%, #00aaff55, transparent 60%);
-  animation: lightning 1.3s infinite;
+.demon svg{width:100%;height:100%}
+
+.eye{
+ animation:eyes 1s infinite alternate;
 }
-.fire {
-  position: absolute;
-  bottom: -100px;
-  width: 300px;
-  height: 250px;
-  background: radial-gradient(ellipse, #ff4d0044, transparent 70%);
-  filter: blur(25px);
-  animation: fireMove 1s infinite alternate;
+@keyframes eyes{
+ from{filter:drop-shadow(0 0 5px red)}
+ to{filter:drop-shadow(0 0 25px #ff0000)}
 }
-@keyframes zoomIn {
-  from {transform:scale(.3);opacity:0}
-  to {transform:scale(1);opacity:1}
+
+.mouth{
+ transform-origin:center;
+ animation:talk .22s infinite alternate;
 }
-@keyframes crownGlow {
-  from {text-shadow:0 0 5px gold}
-  to {text-shadow:0 0 35px orange}
+@keyframes talk{
+ from{transform:scaleY(.65)}
+ to{transform:scaleY(1.15)}
 }
-@keyframes lightning {
-  0%,80%,100% {opacity:0}
-  82%,85% {opacity:1}
+
+.fire{
+ position:absolute;bottom:0;width:100%;height:100px;
+ background:linear-gradient(0deg,#ff1600,#ff6a00,transparent);
+ filter:blur(18px);opacity:.8;
+ animation:fire 1s infinite alternate;
 }
-@keyframes fireMove {
-  from {transform:scale(.8);opacity:.5}
-  to {transform:scale(1.5);opacity:1}
+@keyframes fire{
+ to{transform:scaleY(1.5);opacity:1}
 }
-@keyframes loading {
-  from {width:0}
-  to {width:100%}
+
+.title{
+ z-index:3;margin-top:5px;
+ font-size:clamp(36px,10vw,65px);
+ font-weight:1000;letter-spacing:4px;
+ color:#ffb12e;
+ text-shadow:0 0 10px #ff5a00,0 0 35px red;
+ opacity:0;transform:scale(2);
+ animation:title 1.2s ease 7s forwards;
+ text-align:center;
 }
-@keyframes introExit {
-  to {opacity:0;visibility:hidden}
+@keyframes title{
+ to{opacity:1;transform:scale(1)}
 }
+
+.welcome{
+ z-index:3;margin-top:18px;
+ letter-spacing:5px;font-size:14px;
+ opacity:0;animation:welcome 1s ease 9s forwards;
+ text-align:center;
+}
+@keyframes welcome{to{opacity:1}}
+
+.dialogue{
+ z-index:4;
+ position:relative;
+ margin-top:12px;
+ padding:10px 16px;
+ max-width:90%;
+ text-align:center;
+ color:#ffb3a0;
+ font-size:16px;
+ line-height:1.6;
+ text-shadow:0 0 12px red;
+ opacity:0;
+ animation:welcome 1s ease 3.5s forwards;
+}
+
+.spark{
+ position:absolute;width:5px;height:5px;
+ border-radius:50%;background:#ff6b00;
+ box-shadow:0 0 15px red;
+ animation:spark 3s linear infinite;
+}
+@keyframes spark{
+ from{transform:translateY(100vh);opacity:0}
+ 20%{opacity:1}
+ to{transform:translateY(-100px);opacity:0}
+}
+
+@keyframes leave{
+ to{opacity:0;visibility:hidden}
+}
+
+#home{
+ min-height:100vh;background:#080d18;
+ text-align:center;padding:25px;
+ overflow:auto;
+}
+.logo{font-size:32px;color:#ffb52e;font-weight:900;padding:25px}
 </style>
+</head>
+
+<body>
+
+<div id="intro">
+ <div class="smoke"></div>
+ <div class="bolt"></div>
+ <div class="bolt two"></div>
+ <div class="fire"></div>
+
+ <div class="demon">
+  <svg viewBox="0 0 260 300">
+   <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+     <stop stop-color="#651010"/>
+     <stop offset=".5" stop-color="#210406"/>
+     <stop offset="1" stop-color="#080204"/>
+    </linearGradient>
+    <linearGradient id="horn" x1="0" y1="0" x2="0" y2="1">
+     <stop stop-color="#ffb13b"/>
+     <stop offset=".5" stop-color="#a92709"/>
+     <stop offset="1" stop-color="#160304"/>
+    </linearGradient>
+   </defs>
+
+   <!-- মাথা -->
+   <path d="M53 80 Q15 48 24 5 Q66 30 82 68
+    Q130 35 178 68 Q195 30 236 5
+    Q246 53 207 82 Q242 128 215 205
+    Q190 272 130 282 Q68 272 45 205
+    Q18 128 53 80Z"
+    fill="url(#skin)" stroke="#9c2111" stroke-width="4"/>
+
+   <!-- শিং -->
+   <path d="M65 83 Q18 65 25 8 Q50 40 91 55Z"
+    fill="url(#horn)" stroke="#ff7124" stroke-width="3"/>
+   <path d="M195 83 Q242 65 235 8 Q210 40 169 55Z"
+    fill="url(#horn)" stroke="#ff7124" stroke-width="3"/>
+
+   <!-- চোখ -->
+   <path class="eye" d="M63 145 Q95 110 121 146 Q94 164 63 145Z" fill="#ff1600"/>
+   <path class="eye" d="M139 146 Q165 110 197 145 Q165 164 139 146Z" fill="#ff1600"/>
+   <ellipse cx="94" cy="145" rx="5" ry="12" fill="#fff2a0"/>
+   <ellipse cx="166" cy="145" rx="5" ry="12" fill="#fff2a0"/>
+
+   <!-- নাক -->
+   <path d="M119 163 L130 181 L141 163"
+    fill="none" stroke="#080203" stroke-width="7"/>
+
+   <!-- মুখ -->
+   <g class="mouth">
+    <path d="M75 210 Q130 235 185 210 L170 244
+     Q130 263 90 244Z"
+     fill="#080203" stroke="#b52a14" stroke-width="3"/>
+    <path d="M93 215 L108 232 L119 216 L132 234
+     L145 216 L160 232 L173 215"
+     fill="#f5d5a4"/>
+   </g>
+
+   <path d="M75 270 Q130 245 185 270"
+    fill="none" stroke="#ff3b08" stroke-width="8"/>
+  </svg>
+ </div>
+
+ <div class="dialogue" id="dialogue">
+  আমি ফিরে এসেছি... স্বাগতম BD TOP UP-এর অন্ধকার জগতে!
+ </div>
+
+ <div class="title">BD TOP UP</div>
+ <div class="welcome">WELCOME TO BD TOP UP</div>
+</div>
+
+<div id="home">
+ <div class="logo">BD TOP UP</div>
+ <h2>Welcome</h2>
+ <p>আপনার গেম টপ-আপ ওয়েবসাইটে স্বাগতম।</p>
+</div>
 
 <script>
-if (!sessionStorage.getItem("bdIntroShown")) {
-  sessionStorage.setItem("bdIntroShown", "yes");
-  setTimeout(() => {
-    document.getElementById("bd-intro")?.remove();
-  }, 6000);
-} else {
-  document.getElementById("bd-intro")?.remove();
+/* আগুনের কণা */
+const intro=document.getElementById("intro");
+
+for(let i=0;i<50;i++){
+ const s=document.createElement("div");
+ s.className="spark";
+ s.style.left=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*4+"s";
+ s.style.animationDuration=(2+Math.random()*3)+"s";
+ intro.appendChild(s);
 }
+
+/* শয়তানের সংলাপ */
+let soundStarted=false;
+
+function demonSpeaks(){
+ if(soundStarted)return;
+ soundStarted=true;
+
+ if(!("speechSynthesis" in window))return;
+
+ speechSynthesis.cancel();
+
+ const lines=[
+  "আমি ফিরে এসেছি...",
+  "স্বাগতম BD TOP UP-এর অন্ধকার জগতে!",
+  "Welcome to BD Top Up!"
+ ];
+
+ let i=0;
+
+ function speakNext(){
+  if(i>=lines.length)return;
+
+  const voice=new SpeechSynthesisUtterance(lines[i]);
+  voice.lang=i<2?"bn-BD":"en-US";
+  voice.rate=.72;
+  voice.pitch=.35;
+  voice.volume=1;
+
+  voice.onstart=()=>{
+   document.querySelector(".mouth").style.animationDuration=".12s";
+  };
+
+  voice.onend=()=>{
+   document.querySelector(".mouth").style.animationDuration=".22s";
+   i++;
+   setTimeout(speakNext,500);
+  };
+
+  speechSynthesis.speak(voice);
+ }
+
+ speakNext();
+}
+
+/* ব্রাউজারের অনুমতি পেতে প্রথম টাচ */
+document.addEventListener("pointerdown",demonSpeaks,{once:true});
+</script>
+
+</body>
+</html>
  </script>
 </body>
 </html>
