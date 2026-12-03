@@ -153,5 +153,121 @@ function openGame(name){
  alert(name+' — বিস্তারিত পেজ শিগগিরই তৈরি হবে।');
 }
 </script>
+<div id="bd-intro">
+  <div class="lightning"></div>
+  <div class="fire"></div>
+  <div class="intro-content">
+    <div class="crown">♛</div>
+    <h1>BD TOP UP</h1>
+    <p>THE ULTIMATE GAMING STORE</p>
+    <div class="loading-line"><span></span></div>
+    <small>ENTERING THE BATTLE...</small>
+  </div>
+</div>
+
+<style>
+#bd-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: radial-gradient(circle, #172b4d, #05060c 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: introExit 1s ease 5s forwards;
+  font-family: Arial, sans-serif;
+}
+.intro-content {
+  text-align: center;
+  position: relative;
+  z-index: 3;
+  animation: zoomIn 1.3s ease both;
+}
+.crown {
+  font-size: 65px;
+  color: gold;
+  animation: crownGlow 1s infinite alternate;
+}
+.intro-content h1 {
+  font-size: clamp(38px, 10vw, 65px);
+  font-weight: 1000;
+  color: white;
+  letter-spacing: 4px;
+  text-shadow: 0 0 15px #00bfff, 0 0 35px #ff5a00;
+}
+.intro-content p {
+  color: #ffc94d;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+.intro-content small {
+  color: #a9dfff;
+  letter-spacing: 3px;
+}
+.loading-line {
+  width: 220px;
+  height: 5px;
+  margin: 25px auto;
+  background: #25334c;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.loading-line span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #00c8ff, #ff9d00);
+  animation: loading 4.5s linear forwards;
+}
+.lightning {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 40%, #00aaff55, transparent 60%);
+  animation: lightning 1.3s infinite;
+}
+.fire {
+  position: absolute;
+  bottom: -100px;
+  width: 300px;
+  height: 250px;
+  background: radial-gradient(ellipse, #ff4d0044, transparent 70%);
+  filter: blur(25px);
+  animation: fireMove 1s infinite alternate;
+}
+@keyframes zoomIn {
+  from {transform:scale(.3);opacity:0}
+  to {transform:scale(1);opacity:1}
+}
+@keyframes crownGlow {
+  from {text-shadow:0 0 5px gold}
+  to {text-shadow:0 0 35px orange}
+}
+@keyframes lightning {
+  0%,80%,100% {opacity:0}
+  82%,85% {opacity:1}
+}
+@keyframes fireMove {
+  from {transform:scale(.8);opacity:.5}
+  to {transform:scale(1.5);opacity:1}
+}
+@keyframes loading {
+  from {width:0}
+  to {width:100%}
+}
+@keyframes introExit {
+  to {opacity:0;visibility:hidden}
+}
+</style>
+
+<script>
+if (!sessionStorage.getItem("bdIntroShown")) {
+  sessionStorage.setItem("bdIntroShown", "yes");
+  setTimeout(() => {
+    document.getElementById("bd-intro")?.remove();
+  }, 6000);
+} else {
+  document.getElementById("bd-intro")?.remove();
+}
+ </script>
 </body>
 </html>
