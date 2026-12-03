@@ -4,78 +4,188 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BD TOP UP Profile</title>
+<title>BD TOP UP - My Profile</title>
 <style>
-body {
-  margin: 0;
-  padding: 0 0 75px;
-  font-family: Arial, sans-serif;
-  background: #f5f6fa;
-  color: #172033;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:0 0 80px;
+ font-family:Arial,sans-serif;
+ background:#f1f3f8;
+ color:#172033;
 }
-header {
-  background: #080d18;
-  color: white;
-  text-align: center;
-  padding: 22px;
+header{
+ background:#101d35;
+ color:white;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
-.profile {
-  background: white;
-  margin: 20px;
-  padding: 25px;
-  border-radius: 14px;
-  text-align: center;
+header h2{margin:0;font-size:21px}
+header a{color:white;text-decoration:none}
+.container{max-width:650px;margin:auto;padding:14px}
+.card{
+ background:white;
+ border-radius:14px;
+ padding:18px;
+ margin-bottom:14px;
+ box-shadow:0 2px 8px #0000000d;
 }
-.avatar { font-size: 65px; }
-.info {
-  background: white;
-  margin: 20px;
-  padding: 20px;
-  border-radius: 14px;
+.user{
+ background:#101d35;
+ color:white;
+ display:flex;
+ align-items:center;
+ gap:14px;
 }
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  display: flex;
-  justify-content: space-around;
-  background: #080d18;
-  padding: 12px 0;
+.avatar{
+ width:65px;height:65px;
+ border-radius:50%;
+ background:#34445e;
+ display:flex;align-items:center;
+ justify-content:center;
+ font-size:35px;
 }
-.bottom-nav a {
-  color: white;
-  text-align: center;
-  text-decoration: none;
-  font-size: 13px;
+.verified{
+ display:inline-block;
+ background:#d8f8e4;
+ color:#168346;
+ padding:5px 10px;
+ border-radius:20px;
+ font-size:11px;
+}
+.pin{font-size:12px;color:#d4dbea;margin-top:7px}
+.small{color:#788397;font-size:13px}
+.balance{font-size:30px;font-weight:bold;margin:10px 0}
+.btn{
+ display:block;text-align:center;
+ background:#168b50;color:white;
+ padding:13px;border-radius:9px;
+ text-decoration:none;font-weight:bold;
+}
+.rank-title{display:flex;justify-content:space-between;align-items:center}
+.bronze{
+ background:#f3e1cd;color:#885522;
+ padding:6px 12px;border-radius:20px;
+ font-size:12px;font-weight:bold;
+}
+.progress{
+ height:9px;background:#e8edf5;
+ border-radius:20px;overflow:hidden;margin:14px 0 8px;
+}
+.progress span{display:block;width:0%;height:100%;background:#c28b4b}
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.stat{background:white;padding:16px;border-radius:12px}
+.stat strong{display:block;margin-top:8px;font-size:19px}
+.row{
+ display:flex;justify-content:space-between;
+ gap:10px;padding:12px 0;
+ border-bottom:1px solid #eee;
+ font-size:14px;
+}
+.row:last-child{border:0}
+.journey{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:12px 0;
+ border-bottom:1px solid #eee;font-size:13px;
+}
+.current{color:#168b50;font-weight:bold}
+.locked{color:#999}
+.coins{font-size:27px;font-weight:bold}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#101d35;display:flex;
+ justify-content:space-around;padding:12px 2px;
+ z-index:99;
+}
+.bottom-nav a{
+ color:white;text-decoration:none;
+ text-align:center;font-size:11px;
 }
 </style>
 </head>
 <body>
 
 <header>
-  <h2>My Profile</h2>
-  <p>BD TOP UP</p>
+<h2>BD TOP UP</h2>
+<a href="orders.html">৳0</a>
 </header>
 
-<div class="profile">
-  <div class="avatar">👤</div>
-  <h2>Welcome!</h2>
-  <p>তোমার প্রোফাইলে স্বাগতম</p>
+<div class="container">
+
+<div class="card user">
+<div class="avatar">👤</div>
+<div>
+<h2 style="margin:0 0 7px">Guest User</h2>
+<span class="verified">✓ Guest Account</span>
+<div class="pin">Support PIN: Not assigned</div>
+</div>
 </div>
 
-<div class="info">
-  <h3>Account Information</h3>
-  <p>Name: Guest User</p>
-  <p>Email: Not added</p>
-  <p>Account Type: Guest</p>
+<div class="card">
+<div class="small">Wallet Balance</div>
+<div class="balance">৳0.00</div>
+<a class="btn" href="#" onclick="alert('Add Money সুবিধা শিগগিরই চালু হবে।');return false;">＋ Add Money</a>
+</div>
+
+<div class="card">
+<div class="rank-title">
+<strong>Member Rank</strong>
+<span class="bronze">BRONZE</span>
+</div>
+<h2 style="margin-bottom:5px">Bronze Member</h2>
+<div class="small">Level 1 / Current Rank</div>
+<div class="progress"><span></span></div>
+<div class="small">0 - 100 Tk · 0%</div>
+<p class="small">Silver unlock করতে আরও ১০১ টাকা খরচ প্রয়োজন।</p>
+</div>
+
+<div class="stats">
+<div class="stat">📦 Orders<strong>0</strong></div>
+<div class="stat">💰 Total Spend<strong>৳0</strong></div>
+<div class="stat">📊 Weekly Spend<strong>৳0</strong></div>
+<div class="stat">🏅 Rank<strong>Bronze</strong></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h3 style="margin-top:0">🏆 Rank Journey</h3>
+<div class="journey"><strong>🥉 Bronze · 0–100 Tk</strong><span class="current">Current</span></div>
+<div class="journey"><strong>🥈 Silver · 101–1,000 Tk</strong><span class="locked">Locked</span></div>
+<div class="journey"><strong>🥇 Gold · 1,001–5,000 Tk</strong><span class="locked">Locked</span></div>
+<div class="journey"><strong>💎 Platinum · 5,001–10,000 Tk</strong><span class="locked">Locked</span></div>
+<div class="journey"><strong>💠 Diamond · 10,001–25,000 Tk</strong><span class="locked">Locked</span></div>
+<div class="journey"><strong>🔥 Heroic · 25,001–50,000 Tk</strong><span class="locked">Locked</span></div>
+<div class="journey"><strong>👑 Master · 50,001–100,000 Tk</strong><span class="locked">Locked</span></div>
+<div class="journey"><strong>🏆 Grand Master · 100,001+ Tk</strong><span class="locked">Locked</span></div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">👤 User Information</h3>
+<div class="row"><span>Name</span><strong>Guest User</strong></div>
+<div class="row"><span>Phone</span><strong>Not added</strong></div>
+<div class="row"><span>Email</span><strong>Not added</strong></div>
+<div class="row"><span>User ID</span><strong>Not assigned</strong></div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">🪙 Coin Balance</h3>
+<div class="coins">0 Coins</div>
+<p class="small">Exchange Rate: 100 Coins = 1 ৳</p>
+</div>
+
 </div>
 
 <nav class="bottom-nav">
-  <a href="index.html">⌂<br>Home</a>
-  <a href="orders.html">▣<br>Orders</a>
-  <a href="support.html">☏<br>Support</a>
-  <a href="profile.html">♙<br>Profile</a>
+<a href="index.html">⌂<br>Home</a>
+<a href="orders.html">▣<br>Orders</a>
+<a href="#" onclick="alert('Add Money সুবিধা শিগগিরই চালু হবে।');return false;">＋<br>Add Money</a>
+<a href="support.html">☏<br>Support</a>
+<a href="profile.html">♙<br>Profile</a>
 </nav>
 
 </body>
