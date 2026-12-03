@@ -1,132 +1,221 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BD TOP UP</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f5f7;color:#171717;font-family:Arial,sans-serif;padding-bottom:75px}
-header{background:white;padding:17px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #0001}
-.logo{font-size:25px;font-weight:900}
-header span{font-size:22px}
-main{max-width:850px;margin:auto;padding:15px}
-.hero{background:#171717;color:white;border-radius:15px;padding:25px 18px;margin:10px 0 22px}
-.hero h1{margin:0 0 8px;font-size:29px}
-.hero p{color:#ddd;margin:0 0 18px}
-input{width:100%;padding:14px;border:0;border-radius:8px;font-size:15px}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#fff;color:#171717;
+ font-family:Arial,sans-serif;padding-bottom:75px;
+}
+header{
+ padding:17px;text-align:center;background:white;
+ box-shadow:0 2px 8px #0001;
+}
+.logo{font-size:26px;font-weight:900;letter-spacing:1px}
+main{max-width:850px;margin:auto;padding:14px}
+
+.flower-wallpaper{
+ height:85px;display:flex;align-items:center;
+ justify-content:space-around;font-size:30px;
+ overflow:hidden;background:white;
+}
+.flower-wallpaper span{
+ animation:flower 3s ease-in-out infinite;
+}
+.flower-wallpaper span:nth-child(even){
+ animation-delay:.7s;
+}
+@keyframes flower{
+ 50%{transform:translateY(-10px) rotate(12deg)}
+}
+
+.hero{
+ background:linear-gradient(135deg,#171717,#393939);
+ color:white;border-radius:15px;
+ padding:25px 18px;margin:10px 0 22px;
+ text-align:center;
+}
+.hero h1{margin:0 0 8px;font-size:28px}
+.hero p{margin:0;color:#eee;line-height:1.5}
+
 h2{font-size:20px;margin:20px 0 13px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.game{background:white;border-radius:12px;padding:14px;box-shadow:0 2px 7px #0001}
-.game .emoji{font-size:35px}
-.game h3{font-size:15px;margin:9px 0}
-.game button{background:#171717;color:white;border:0;padding:10px;border-radius:7px;width:100%;cursor:pointer}
-.panel{background:white;border-radius:12px;padding:17px;margin-top:18px}
-.support{display:flex;align-items:center;gap:12px;margin-top:12px;background:#f4f5f7;padding:14px;border-radius:10px}
-.support button{margin-left:auto;border:0;background:#171717;color:white;padding:10px;border-radius:7px}
-footer{text-align:center;color:#777;padding:25px 10px;font-size:13px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:13px 4px;box-shadow:0 -2px 10px #0001}
-nav a{color:#333;text-decoration:none;text-align:center;font-size:12px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
- /* Homepage text visibility fix */
-header,
-.game,
-.panel,
-.support,
-footer,
-nav {
-  color: #171717 !important;
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.game{
+ background:white;border-radius:12px;
+ overflow:hidden;cursor:pointer;
+ box-shadow:0 2px 8px #0002;
+ text-align:center;transition:transform .2s;
+}
+.game:active{transform:scale(.97)}
+.game img{
+ width:100%;height:125px;object-fit:cover;
+ display:block;background:#eee;
+}
+.game h3{
+ font-size:14px;margin:10px 6px 12px;
+ color:#171717;line-height:1.4;
 }
 
-.game h3,
-.panel h2,
-.panel p,
-.support span,
-nav a,
-header .logo {
-  color: #171717 !important;
+.panel{
+ background:white;border:1px solid #eee;
+ border-radius:12px;padding:17px;margin-top:18px;
+}
+.panel p{line-height:1.6}
+.support{
+ display:flex;align-items:center;gap:12px;
+ margin-top:12px;background:#f4f5f7;
+ padding:14px;border-radius:10px;
+}
+.support button{
+ margin-left:auto;border:0;background:#171717;
+ color:white;padding:10px 13px;border-radius:7px;
+}
+footer{
+ text-align:center;color:#777;
+ padding:25px 10px;font-size:13px;
+}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:white;display:flex;
+ justify-content:space-around;padding:12px 4px;
+ box-shadow:0 -2px 10px #0001;z-index:5;
+}
+nav a{
+ color:#333;text-decoration:none;
+ text-align:center;font-size:12px;line-height:1.5;
 }
 
-.game {
-  background: #fff !important;
+/* Intro animation */
+#intro{
+ position:fixed;inset:0;z-index:9999;
+ display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ overflow:hidden;
+ background:radial-gradient(ellipse at center,
+ #480909,#100204 55%,#020203);
+ animation:introOut 1s ease 9s forwards;
+}
+.intro-glow{
+ position:absolute;width:130vw;height:130vw;
+ border-radius:50%;
+ background:radial-gradient(circle,#8b1111aa,transparent 65%);
+ filter:blur(35px);
+ animation:glow 4s ease-in-out infinite alternate;
+}
+@keyframes glow{
+ to{transform:scale(1.25);opacity:.6}
+}
+.intro-crown{
+ z-index:1;font-size:82px;color:#ffb12e;
+ text-shadow:0 0 15px #ff5a00,0 0 35px red;
+ animation:crownIn 1.5s ease both;
+}
+@keyframes crownIn{
+ from{transform:translateY(70px) scale(.4);opacity:0}
+ to{transform:translateY(0) scale(1);opacity:1}
+}
+.intro-title{
+ z-index:1;color:#ffb12e;font-weight:1000;
+ font-size:clamp(34px,10vw,60px);
+ letter-spacing:3px;
+ text-shadow:0 0 12px #ff5a00,0 0 35px red;
+ margin-top:8px;
+}
+.intro-sub{
+ z-index:1;color:white;letter-spacing:3px;
+ font-size:12px;margin-top:12px;
+}
+@keyframes introOut{
+ to{opacity:0;visibility:hidden;pointer-events:none}
 }
 
-.panel {
-  background: #fff !important;
+@media(min-width:600px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .game img{height:155px}
 }
-
-.hero {
-  color: #fff !important;
-}
-
-.hero h1,
-.hero p {
-  color: #fff !important;
-      } </style>
+</style>
 </head>
+
 <body>
+
+<!-- Opening animation -->
+<div id="intro">
+ <div class="intro-glow"></div>
+ <div class="intro-crown">♛</div>
+ <div class="intro-title">BD TOP UP</div>
+ <div class="intro-sub">WELCOME TO THE GAMING STORE</div>
+</div>
 
 <header>
  <div class="logo">BD TOP UP</div>
- 
 </header>
 
-<main id="home">   <div class="flower-wallpaper">
+<main id="home">
+
+ <div class="flower-wallpaper">
   <span>🌺</span>
   <span>🌼</span>
   <span>🌸</span>
   <span>🌻</span>
   <span>💜</span>
-</div>
+ </div>
+
  <section class="hero">
   <h1>GAME TOP UP</h1>
   <p>আপনার পছন্দের গেমের টপ-আপ এক জায়গায়</p>
-  
  </section>
 
  <h2>New Game Top-Up</h2>
+
  <section class="grid" id="games">
 
-<div class="game" data-name="free fire id code" onclick="location.href='ff-id.html'">
-  <div class="emoji">🔥</div>
-  <h3>Free Fire (ID CODE)</h3>
-</div>
+  <div class="game" onclick="location.href='ff-id.html'">
+   <img src="images/free-fire.jpg" alt="Free Fire">
+   <h3>Free Fire (ID CODE)</h3>
+  </div>
 
-<div class="game" data-name="ff unipin voucher" onclick="openGame('FF UNIPIN VOUCHER')">
-  <div class="emoji">💎</div>
-  <h3>FF UNIPIN VOUCHER</h3>
-</div>
+  <div class="game" onclick="openGame('FF UNIPIN VOUCHER')">
+   <img src="images/unipin.jpg" alt="Unipin">
+   <h3>FF UNIPIN VOUCHER</h3>
+  </div>
 
-<div class="game" data-name="free fire 200 like" onclick="openGame('Free Fire - 200 Like')">
-  <div class="emoji">❤️</div>
-  <h3>Free Fire - 200 Like প্রতিদিন</h3>
-</div>
+  <div class="game" onclick="openGame('Free Fire - 200 Like')">
+   <img src="images/200-like.jpg" alt="Free Fire Like">
+   <h3>Free Fire - 200 Like প্রতিদিন</h3>
+  </div>
 
-<div class="game" data-name="new level up pass" onclick="openGame('New Level Up Pass')">
-  <div class="emoji">🎟️</div>
-  <h3>New Level Up Pass</h3>
-</div>
+  <div class="game" onclick="openGame('New Level Up Pass')">
+   <img src="images/level-up.jpg" alt="Level Up Pass">
+   <h3>New Level Up Pass</h3>
+  </div>
 
-<div class="game" data-name="indonesia server" onclick="openGame('Indonesia Server')">
-  <div class="emoji">🇮🇩</div>
-  <h3>Indonesia Server</h3>
-</div>
+  <div class="game" onclick="openGame('Indonesia Server')">
+   <img src="images/indonesia.jpg" alt="Indonesia Server">
+   <h3>Indonesia Server</h3>
+  </div>
 
-<div class="game" data-name="pubg mobile uc" onclick="openGame('PUBG MOBILE UC')">
-  <div class="emoji">🎮</div>
-  <h3>PUBG MOBILE UC</h3>
-</div>
+  <div class="game" onclick="openGame('PUBG MOBILE UC')">
+   <img src="images/pubg.jpg" alt="PUBG">
+   <h3>PUBG MOBILE UC</h3>
+  </div>
 
-<div class="game" data-name="evo access" onclick="openGame('Evo Access')">
-  <div class="emoji">⚡</div>
-  <h3>Evo Access (ID CODE)</h3>
-</div>
-
-  
-
+  <div class="game" onclick="openGame('Evo Access')">
+   <img src="images/evo.jpg" alt="Evo Access">
+   <h3>Evo Access (ID CODE)</h3>
+  </div>
 
  </section>
+
  <section class="panel">
   <h2>📱 DOWNLOAD OUR MOBILE APP</h2>
   <p>BD TOP UP App — শিগগিরই আসছে।</p>
@@ -134,21 +223,28 @@ header .logo {
 
  <section class="panel" id="support">
   <h2>Customer Support</h2>
+
   <div class="support">
    <span>🟢 WhatsApp Support</span>
-   <button onclick="alert('WhatsApp নম্বর এখনো যোগ করা হয়নি')">যোগাযোগ</button>
+   <button onclick="alert('WhatsApp নম্বর এখনো যোগ করা হয়নি')">
+    যোগাযোগ
+   </button>
   </div>
+
   <div class="support">
    <span>📞 Contact Number</span>
-   <button onclick="alert('ফোন নম্বর এখনো যোগ করা হয়নি')">কল করুন</button>
+   <button onclick="alert('ফোন নম্বর এখনো যোগ করা হয়নি')">
+    কল করুন
+   </button>
   </div>
  </section>
 
  <section class="panel">
   <h2>About BD TOP UP</h2>
-  <p>BD TOP UP — Game Top-Up Demo Website.</p>
-  <p>Terms & Conditions | Privacy Policy | Contact</p>
+  <p>BD TOP UP — Game Top-Up Website.</p>
+  <p>Terms &amp; Conditions | Privacy Policy | Contact</p>
  </section>
+
 </main>
 
 <footer>© 2026 BD TOP UP. All Rights Reserved.</footer>
@@ -161,308 +257,10 @@ header .logo {
 </nav>
 
 <script>
-function filterGames(){
- const q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.game').forEach(g=>{
-  g.style.display=g.dataset.name.includes(q)?'block':'none';
- });
-}
 function openGame(name){
  alert(name+' — বিস্তারিত পেজ শিগগিরই তৈরি হবে।');
 }
 </script>
-<div id="bd-intro">
-  <div class="lightning"></div>
-  <div class="fire"></div>
-  <div class="intro-content">
-    <div class="crown">♛</div>
-    <h1>BD TOP UP</h1>
-    <p>THE ULTIMATE GAMING STORE</p>
-    <div class="loading-line"><span></span></div>
-    <small>ENTERING THE BATTLE...</small>
-  </div>
-</div>
-
-<style>
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BD TOP UP</title>
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
- background:#030204;color:white;
- font-family:Arial,sans-serif;
- overflow-x:hidden;
-overflow-y:auto;
-}
-
-#intro{
- position:fixed;inset:0;z-index:9999;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;overflow:hidden;
- background:radial-gradient(ellipse at center,#350606,#100204 45%,#020203 85%);
- animation:leave 1.5s ease 16s forwards;
-}
-
-.smoke{
- position:absolute;width:150%;height:150%;
- background:radial-gradient(ellipse,#752020 0%,transparent 60%);
- filter:blur(55px);
- animation:smoke 5s infinite alternate;
-}
-@keyframes smoke{
- to{transform:translate(8%,-8%) scale(1.3)}
-}
-
-.bolt{
- position:absolute;width:5px;height:100%;
- left:25%;top:0;background:#ff1515;
- box-shadow:0 0 25px red,0 0 70px red;
- opacity:0;transform:rotate(25deg);
- animation:bolt 3.5s infinite;
-}
-.bolt.two{left:75%;animation-delay:1.3s}
-@keyframes bolt{
- 0%,80%,88%,100%{opacity:0}
- 82%,86%{opacity:1}
-}
-
-.demon{
- position:relative;width:260px;height:300px;
- opacity:0;transform:translateY(150px) scale(.6);
- animation:appear 2s ease 1.5s forwards;
- filter:drop-shadow(0 0 25px #a00000);
- z-index:2;
-}
-@keyframes appear{
- to{opacity:1;transform:translateY(0) scale(1)}
-}
-.demon svg{width:100%;height:100%}
-
-.eye{
- animation:eyes 1s infinite alternate;
-}
-@keyframes eyes{
- from{filter:drop-shadow(0 0 5px red)}
- to{filter:drop-shadow(0 0 25px #ff0000)}
-}
-
-.mouth{
- transform-origin:center;
- animation:talk .22s infinite alternate;
-}
-@keyframes talk{
- from{transform:scaleY(.65)}
- to{transform:scaleY(1.15)}
-}
-
-.
-@keyframes fire{
- to{transform:scaleY(1.5);opacity:1}
-}
-
-.title{
- z-index:3;margin-top:5px;
- font-size:clamp(36px,10vw,65px);
- font-weight:1000;letter-spacing:4px;
- color:#ffb12e;
- text-shadow:0 0 10px #ff5a00,0 0 35px red;
- opacity:0;transform:scale(2);
- animation:title 1.2s ease 7s forwards;
- text-align:center;
-}
-@keyframes title{
- to{opacity:1;transform:scale(1)}
-}
-
-.welcome{
- z-index:3;margin-top:18px;
- letter-spacing:5px;font-size:14px;
- opacity:0;animation:welcome 1s ease 9s forwards;
- text-align:center;
-}
-@keyframes welcome{to{opacity:1}}
-
-.dialogue{
- z-index:4;
- position:relative;
- margin-top:12px;
- padding:10px 16px;
- max-width:90%;
- text-align:center;
- color:#ffb3a0;
- font-size:16px;
- line-height:1.6;
- text-shadow:0 0 12px red;
- opacity:0;
- animation:welcome 1s ease 3.5s forwards;
-}
-
-.spark{
- position:absolute;width:5px;height:5px;
- border-radius:50%;background:#ff6b00;
- box-shadow:0 0 15px red;
- animation:spark 3s linear infinite;
-}
-@keyframes spark{
- from{transform:translateY(100vh);opacity:0}
- 20%{opacity:1}
- to{transform:translateY(-100px);opacity:0}
-}
-
-@keyframes leave{
- to{opacity:0;visibility:hidden}
-}
-
-#home{
- min-height:100vh;background:#080d18;
- text-align:center;padding:25px;
- overflow:auto;
-}
-.logo{font-size:32px;color:#ffb52e;font-weight:900;padding:25px}
-</style>
-</head>
-
-<body>
-
-<div id="intro">
- <div class="smoke"></div>
- <div class="bolt"></div>
- <div class="bolt two"></div>
- <div class="fire"></div>
-
- <div class="demon">
-  <svg viewBox="0 0 260 300">
-   <defs>
-    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
-     <stop stop-color="#651010"/>
-     <stop offset=".5" stop-color="#210406"/>
-     <stop offset="1" stop-color="#080204"/>
-    </linearGradient>
-    <linearGradient id="horn" x1="0" y1="0" x2="0" y2="1">
-     <stop stop-color="#ffb13b"/>
-     <stop offset=".5" stop-color="#a92709"/>
-     <stop offset="1" stop-color="#160304"/>
-    </linearGradient>
-   </defs>
-
-   <!-- মাথা -->
-   <path d="M53 80 Q15 48 24 5 Q66 30 82 68
-    Q130 35 178 68 Q195 30 236 5
-    Q246 53 207 82 Q242 128 215 205
-    Q190 272 130 282 Q68 272 45 205
-    Q18 128 53 80Z"
-    fill="url(#skin)" stroke="#9c2111" stroke-width="4"/>
-
-   <!-- শিং -->
-   <path d="M65 83 Q18 65 25 8 Q50 40 91 55Z"
-    fill="url(#horn)" stroke="#ff7124" stroke-width="3"/>
-   <path d="M195 83 Q242 65 235 8 Q210 40 169 55Z"
-    fill="url(#horn)" stroke="#ff7124" stroke-width="3"/>
-
-   <!-- চোখ -->
-   <path class="eye" d="M63 145 Q95 110 121 146 Q94 164 63 145Z" fill="#ff1600"/>
-   <path class="eye" d="M139 146 Q165 110 197 145 Q165 164 139 146Z" fill="#ff1600"/>
-   <ellipse cx="94" cy="145" rx="5" ry="12" fill="#fff2a0"/>
-   <ellipse cx="166" cy="145" rx="5" ry="12" fill="#fff2a0"/>
-
-   <!-- নাক -->
-   <path d="M119 163 L130 181 L141 163"
-    fill="none" stroke="#080203" stroke-width="7"/>
-
-   <!-- মুখ -->
-   <g class="mouth">
-    <path d="M75 210 Q130 235 185 210 L170 244
-     Q130 263 90 244Z"
-     fill="#080203" stroke="#b52a14" stroke-width="3"/>
-    <path d="M93 215 L108 232 L119 216 L132 234
-     L145 216 L160 232 L173 215"
-     fill="#f5d5a4"/>
-   </g>
-
-   <path d="M75 270 Q130 245 185 270"
-    fill="none" stroke="#ff3b08" stroke-width="8"/>
-  </svg>
- </div>
-
- <div class="dialogue" id="dialogue">
-  আমি ফিরে এসেছি... স্বাগতম BD TOP UP-এর অন্ধকার জগতে!
- </div>
-
- <div class="title">BD TOP UP</div>
- <div class="welcome">WELCOME TO BD TOP UP</div>
-</div>
-
-<div id="home">
- <div class="logo">BD TOP UP</div>
- <h2>Welcome</h2>
- <p>আপনার গেম টপ-আপ ওয়েবসাইটে স্বাগতম।</p>
-</div>
-
-<script>
-/* আগুনের কণা */
-const intro=document.getElementById("intro");
-
-for(let i=0;i<50;i++){
- const s=document.createElement("div");
- s.className="spark";
- s.style.left=Math.random()*100+"%";
- s.style.animationDelay=Math.random()*4+"s";
- s.style.animationDuration=(2+Math.random()*3)+"s";
- intro.appendChild(s);
-}
-
-/* শয়তানের সংলাপ */
-let soundStarted=false;
-
-let soundStarted = false;
-
-function demonSpeaks() {
-  if (soundStarted) return;
-  soundStarted = true;
-
-  if (!("speechSynthesis" in window)) return;
-
-  const lines = [
-    "আমি ফিরে এসেছি...",
-    "স্বাগতম BD TOP UP-এর অন্ধকার জগতে!",
-    "Welcome to BD Top Up!"
-  ];
-
-  function speakLine(index) {
-    if (index >= lines.length) return;
-
-    const voice = new SpeechSynthesisUtterance(lines[index]);
-    voice.lang = index < 2 ? "bn-BD" : "en-US";
-    voice.rate = 0.72;
-    voice.pitch = 0.35;
-    voice.volume = 1;
-
-    voice.onstart = () => {
-      document.querySelector(".mouth").style.animationDuration = ".12s";
-    };
-
-    voice.onend = () => {
-      document.querySelector(".mouth").style.animationDuration = ".22s";
-      setTimeout(() => speakLine(index + 1), 300);
-    };
-
-    speechSynthesis.speak(voice);
-  }
-
-  speakLine(0);
-}
-
-/* অ্যানিমেশন শুরুতেই প্রথম টাচে ভয়েস চালু */
-document.addEventListener("pointerdown", demonSpeaks, { once: true });
-</script>
 
 </body>
-</html>
- </script>
-</body>
-</html>
+ </html>
