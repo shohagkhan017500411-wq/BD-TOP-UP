@@ -1,1 +1,39 @@
 
+<div class="grid" id="games">
+
+  <div class="game" onclick="location.href='ff-id.html'">
+    <img src="images/free-fire.jpg" alt="Free Fire">
+    <h3>Free Fire (ID CODE)</h3>
+  </div>
+
+  <div class="game" onclick="openGame('FF UNIPIN VOUCHER')">
+    <img src="images/unipin.jpg" alt="Unipin">
+    <h3>FF UNIPIN VOUCHER</h3>
+  </div>
+
+  <div class="game" onclick="openGame('Free Fire - 200 Like')">
+    <img src="images/200-like.jpg" alt="Free Fire Like">
+    <h3>Free Fire - 200 Like প্রতিদিন</h3>
+  </div>
+
+  <div class="game" onclick="openGame('New Level Up Pass')">
+    <img src="images/level-up.jpg" alt="Level Up Pass">
+    <h3>New Level Up Pass</h3>
+  </div>
+
+  <div class="game" onclick="openGame('Indonesia Server')">
+    <img src="images/indonesia.jpg" alt="Indonesia Server">
+    <h3>Indonesia Server</h3>
+  </div>
+
+  <div class="game" onclick="openGame('PUBG MOBILE UC')">
+    <img src="images/pubg.jpg" alt="PUBG">
+    <h3>PUBG MOBILE UC</h3>
+  </div>
+
+  <div class="game" onclick="openGame('Evo Access')">
+    <img src="images/evo.jpg" alt="Evo Access">
+    <h3>Evo Access (ID CODE)</h3>
+  </div>
+
+</div>
