@@ -405,49 +405,46 @@ for(let i=0;i<50;i++){
 /* শয়তানের সংলাপ */
 let soundStarted=false;
 
-function demonSpeaks(){
- if(soundStarted)return;
- soundStarted=true;
+let soundStarted = false;
 
- if(!("speechSynthesis" in window))return;
+function demonSpeaks() {
+  if (soundStarted) return;
+  soundStarted = true;
 
- speechSynthesis.cancel();
+  if (!("speechSynthesis" in window)) return;
 
- const lines=[
-  "আমি ফিরে এসেছি...",
-  "স্বাগতম BD TOP UP-এর অন্ধকার জগতে!",
-  "Welcome to BD Top Up!"
- ];
+  const lines = [
+    "আমি ফিরে এসেছি...",
+    "স্বাগতম BD TOP UP-এর অন্ধকার জগতে!",
+    "Welcome to BD Top Up!"
+  ];
 
- let i=0;
+  function speakLine(index) {
+    if (index >= lines.length) return;
 
- function speakNext(){
-  if(i>=lines.length)return;
+    const voice = new SpeechSynthesisUtterance(lines[index]);
+    voice.lang = index < 2 ? "bn-BD" : "en-US";
+    voice.rate = 0.72;
+    voice.pitch = 0.35;
+    voice.volume = 1;
 
-  const voice=new SpeechSynthesisUtterance(lines[i]);
-  voice.lang=i<2?"bn-BD":"en-US";
-  voice.rate=.72;
-  voice.pitch=.35;
-  voice.volume=1;
+    voice.onstart = () => {
+      document.querySelector(".mouth").style.animationDuration = ".12s";
+    };
 
-  voice.onstart=()=>{
-   document.querySelector(".mouth").style.animationDuration=".12s";
-  };
+    voice.onend = () => {
+      document.querySelector(".mouth").style.animationDuration = ".22s";
+      setTimeout(() => speakLine(index + 1), 300);
+    };
 
-  voice.onend=()=>{
-   document.querySelector(".mouth").style.animationDuration=".22s";
-   i++;
-   setTimeout(speakNext,500);
-  };
+    speechSynthesis.speak(voice);
+  }
 
-  speechSynthesis.speak(voice);
- }
-
- speakNext();
+  speakLine(0);
 }
 
-/* ব্রাউজারের অনুমতি পেতে প্রথম টাচ */
-document.addEventListener("pointerdown",demonSpeaks,{once:true});
+/* অ্যানিমেশন শুরুতেই প্রথম টাচে ভয়েস চালু */
+document.addEventListener("pointerdown", demonSpeaks, { once: true });
 </script>
 
 </body>
