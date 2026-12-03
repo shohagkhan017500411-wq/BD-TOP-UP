@@ -247,6 +247,73 @@ nav a{
     দেওয়াই আমাদের লক্ষ্য।
   </p>
   </section>
+ <section class="panel" id="orders">
+  <h2>My Orders</h2>
+
+  <div class="bd-clock">
+    <div id="bd-time">00:00:00 AM</div>
+    <div id="bd-date"></div>
+    <small>বাংলাদেশ সময় 🇧🇩</small>
+  </div>
+
+  <div class="empty-orders">
+    <h3>📦 No Orders Yet</h3>
+    <p>তোমার কোনো অর্ডার এখনো নেই।</p>
+  </div>
+</section>
+
+<style>
+.bd-clock{
+  text-align:center;
+  background:#101d35;
+  color:white;
+  padding:18px;
+  margin:12px 0;
+  border-radius:14px;
+}
+#bd-time{
+  font-size:30px;
+  font-weight:bold;
+  color:#ffd54a;
+}
+#bd-date{
+  margin:7px;
+  font-size:14px;
+}
+.empty-orders{
+  text-align:center;
+  padding:25px 10px;
+  color:#777;
+  background:#f7f7f7;
+  border-radius:10px;
+}
+</style>
+
+<script>
+function updateBDClock(){
+  const now = new Date();
+
+  document.getElementById("bd-time").textContent =
+    new Intl.DateTimeFormat("en-US", {
+      timeZone:"Asia/Dhaka",
+      hour:"2-digit",
+      minute:"2-digit",
+      second:"2-digit",
+      hour12:true
+    }).format(now);
+
+  document.getElementById("bd-date").textContent =
+    new Intl.DateTimeFormat("bn-BD", {
+      timeZone:"Asia/Dhaka",
+      weekday:"long",
+      year:"numeric",
+      month:"long",
+      day:"numeric"
+    }).format(now);
+}
+updateBDClock();
+setInterval(updateBDClock,1000);
+</script>
 <nav>
  <a href="#home">⌂<br>Home</a>
  <a href="#orders">▣<br>Orders</a>
