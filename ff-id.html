@@ -364,8 +364,7 @@ function selectWallet(){
 }
 
 function buyNow(){
- const playerId=document.getElementById('playerId')
- .value.trim();
+ const playerId=document.getElementById('playerId').value.trim();
 
  if(!playerId){
   alert('Player ID লিখুন');
@@ -387,12 +386,21 @@ function buyNow(){
   return;
  }
 
- hideAll();
- document.getElementById('providerPage')
- .classList.remove('hidden');
+ const selected = document.querySelector('.package.selected');
+ if(!selected){
+  alert('একটি প্যাকেজ নির্বাচন করুন');
+  return;
+ }
 
+ const priceText = selected.querySelector('span').textContent;
+ const price = priceText.replace(/[^\d]/g,'');
+
+ sessionStorage.setItem('bdPrice',price);
+
+ hideAll();
+ document.getElementById('providerPage').classList.remove('hidden');
  window.scrollTo(0,0);
-}
+ }
 
 function chooseProvider(provider){
  paymentName=provider;
