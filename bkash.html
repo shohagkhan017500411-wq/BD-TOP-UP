@@ -189,10 +189,56 @@ function copyNumber(){
  alert("নম্বর কপি হয়েছে!");
 }
 
-function verifyPayment(){
+async function verifyPayment() {
+  const playerId = sessionStorage.getItem("bdPlayerId");
+  const packageName = sessionStorage.getItem("bdPackage");
 
- alert("Payment verification এখনো Gateway-এর সাথে সংযুক্ত নয়।");
-}
+  if (!playerId || !packageName) {
+    alert("Player ID অথবা Package পাওয়া যায়নি!");
+    return;
+  }
+
+  const user = firebase.auth().currentUser;
+
+  if (!user) {
+    alert("আগে Google Login করো।");
+    location.href = "index.html";
+    return;
+  }
+
+  try {
+    const token = await user.getIdToken();
+
+    const response = await fetch(
+      "https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/bd-topup-orders",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+          action: "create",
+          game_uid: playerId,
+          package_name: packageName
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      alert("অর্ডার তৈরি হয়নি: " + (result.error || "সমস্যা হয়েছে"));
+      return;
+    }
+
+    location.href = "orders.html";
+
+  } catch (error) {
+    alert("সমস্যা হয়েছে। আবার চেষ্টা করো।");
+    console.error(error);
+  }
+ }
 
 function goBack(){
 
