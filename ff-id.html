@@ -393,7 +393,8 @@ function buyNow(){
 
  const priceText = selected.querySelector('span').textContent;
  const price = priceText.replace(/[^\d]/g,'');
-
+sessionStorage.setItem('bdPlayerId', playerId);
+sessionStorage.setItem('bdPackage', packageName);
  sessionStorage.setItem('bdPrice',price);
 
  hideAll();
