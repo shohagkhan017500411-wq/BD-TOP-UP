@@ -145,7 +145,13 @@ Back
 
 <script>
 let selectedNumber = "";
+const params = new URLSearchParams(window.location.search);
+const price = params.get("price") || sessionStorage.getItem("bdPrice");
 
+if(price){
+  document.getElementById("amount").textContent =
+    "৳ " + Number(price).toLocaleString("en-IN");
+ }
 function openInvoice(type){
 
  const personal = type === "personal";
