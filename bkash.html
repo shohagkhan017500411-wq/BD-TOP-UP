@@ -1,112 +1,199 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BD TOP UP - bKash</title>
-
+<title>BD TOP UP - Payment</title>
 <style>
 *{box-sizing:border-box}
-
 body{
-  margin:0;
-  min-height:100vh;
-  background:#f5f5f5;
-  font-family:Arial,sans-serif;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+ margin:0;background:#f5f5f5;
+ font-family:Arial,sans-serif;color:#222;
 }
-
-h2{
-  color:#e2136e;
-  margin-bottom:25px;
+header{
+ background:#e2136e;color:white;
+ text-align:center;padding:17px;
+ font-size:22px;font-weight:bold;
 }
-
+.container{max-width:450px;margin:22px auto;padding:16px}
+.card{
+ background:white;padding:20px;
+ border-radius:15px;
+ box-shadow:0 3px 14px #0001;
+}
+h2{text-align:center;color:#e2136e}
 .options{
-  width:100%;
-  max-width:430px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
 }
-
 .option{
-  min-height:190px;
-  background:white;
-  border:2px solid #e2136e;
-  border-radius:16px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:14px;
-  cursor:pointer;
-  font-size:15px;
-  font-weight:bold;
-  color:#222;
+ min-height:175px;background:white;
+ border:2px solid #e2136e;border-radius:14px;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ gap:12px;font-weight:bold;cursor:pointer;
 }
-
-.logo{
-  width:100px;
-  height:100px;
-  object-fit:contain;
-  border-radius:10px;
+.logo{width:90px;height:90px;object-fit:contain}
+button{
+ border:0;border-radius:9px;
+ padding:13px;background:#e2136e;
+ color:white;font-weight:bold;cursor:pointer;
 }
-
-.home{
-  margin-top:25px;
-  width:100%;
-  max-width:430px;
-  padding:14px;
-  border:0;
-  border-radius:12px;
-  background:#e2136e;
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
+.full{width:100%;margin-top:14px;font-size:16px}
+.back{background:#555}
+.hidden{display:none}
+.amount{
+ text-align:center;color:#e2136e;
+ font-size:32px;font-weight:bold;margin:20px 0;
+}
+.method{
+ display:flex;align-items:center;gap:12px;
+ margin:18px 0;font-weight:bold;
+}
+.method img{width:48px;height:48px;object-fit:contain}
+.number{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;
+ background:#f4f4f4;padding:12px;
+ border-radius:9px;margin:10px 0 20px;
+}
+.number strong{font-size:19px}
+label{display:block;font-weight:bold;margin-top:15px}
+input{
+ width:100%;padding:14px;
+ border:1px solid #ccc;border-radius:8px;
+ font-size:16px;margin-top:8px;
+}
+.note{
+ color:#777;font-size:12px;
+ line-height:1.6;margin-top:18px;
 }
 </style>
 </head>
-
 <body>
 
+<header>BD TOP UP</header>
+
+<main class="container">
+
+<!-- ACCOUNT SELECTION -->
+<section id="selection">
+<div class="card">
 <h2>Select bKash Account</h2>
 
 <div class="options">
 
-  <button class="option"
-  onclick="selectPayment('bKash Personal')">
-    <img class="logo"
-    src="images/Screenshot_2026_1204_185543.png"
-    alt="bKash Personal">
-    <span>bKash Personal</span>
-  </button>
+<button class="option" onclick="openInvoice('personal')">
+<img class="logo"
+src="images/Screenshot_2026_1204_185543.png">
+<span>bKash Personal</span>
+</button>
 
-  <button class="option"
-  onclick="selectPayment('bKash Merchant')">
-    <img class="logo"
-    src="images/Screenshot_2026_1204_185606.png"
-    alt="bKash Merchant">
-    <span>bKash Merchant</span>
-  </button>
+<button class="option" onclick="openInvoice('merchant')">
+<img class="logo"
+src="images/Screenshot_2026_1204_185606.png">
+<span>bKash Merchant</span>
+</button>
 
 </div>
 
-<button class="home"
-onclick="location.href='index.html'">
+<button class="full" onclick="location.href='index.html'">
 ⌂ Home
 </button>
+</div>
+</section>
+
+<!-- PAYMENT INVOICE -->
+<section id="invoice" class="card hidden">
+
+<h2>Payment Invoice</h2>
+
+<div class="amount">৳ 3,180</div>
+
+<div class="method">
+<img id="methodLogo"
+src="images/Screenshot_2026_1204_185543.png">
+<span id="methodName">bKash Personal</span>
+</div>
+
+<label>Payment Number</label>
+
+<div class="number">
+<strong id="paymentNumber"></strong>
+<button onclick="copyNumber()">Copy</button>
+</div>
+
+<label for="trx">Enter Transaction ID</label>
+<input id="trx" placeholder="Enter Transaction ID">
+
+<button class="full" onclick="verifyPayment()">
+VERIFY
+</button>
+
+<button class="full back" onclick="goBack()">
+Back
+</button>
+
+<p class="note">
+পেমেন্ট যাচাই এখনো চালু হয়নি। এই পেজটি শুধু
+ইন্টারফেসের নমুনা। অনুমোদিত bKash Gateway
+ও সার্ভার সংযুক্ত না হওয়া পর্যন্ত কোনো পেমেন্ট
+নিশ্চিত হবে না। PIN বা OTP এখানে দেবেন না।
+</p>
+
+</section>
+</main>
 
 <script>
-function selectPayment(type){
-  alert(type + " নির্বাচিত হয়েছে। এটি শুধু ডেমো।");
+let selectedNumber = "";
+
+function openInvoice(type){
+
+ const personal = type === "personal";
+
+ selectedNumber = personal
+ ? "01793798125"
+ : "01750041156";
+
+ document.getElementById("methodName").textContent =
+ personal ? "bKash Personal" : "bKash Merchant";
+
+ document.getElementById("methodLogo").src =
+ personal
+ ? "images/Screenshot_2026_1204_185543.png"
+ : "images/Screenshot_2026_1204_185606.png";
+
+ document.getElementById("paymentNumber").textContent =
+ selectedNumber;
+
+ document.getElementById("trx").value = "";
+
+ document.getElementById("selection").classList.add("hidden");
+ document.getElementById("invoice").classList.remove("hidden");
+}
+
+function copyNumber(){
+
+ const field = document.createElement("textarea");
+ field.value = selectedNumber;
+ document.body.appendChild(field);
+ field.select();
+ document.execCommand("copy");
+ field.remove();
+
+ alert("নম্বর কপি হয়েছে!");
+}
+
+function verifyPayment(){
+
+ alert("Payment verification এখনো Gateway-এর সাথে সংযুক্ত নয়।");
+}
+
+function goBack(){
+
+ document.getElementById("invoice").classList.add("hidden");
+ document.getElementById("selection").classList.remove("hidden");
 }
 </script>
 
 </body>
-</html>
+  </html>
