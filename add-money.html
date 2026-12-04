@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Money - BD TOP UP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f8;font-family:Arial,sans-serif;color:#172033}
+.header{background:#101d3b;color:white;padding:22px 18px;border-radius:0 0 22px 22px}
+.header h2{margin:0 0 8px}
+.balance{font-size:28px;font-weight:bold;margin-top:15px}
+.container{padding:18px;max-width:500px;margin:auto}
+.card{background:white;padding:16px;border-radius:15px;margin:12px 0;box-shadow:0 3px 12px #0000000d}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.method{border:2px solid #e5e7eb;border-radius:12px;padding:14px 5px;text-align:center;cursor:pointer;font-weight:bold}
+.method.active{border-color:#1769e0;background:#eef5ff}
+.method span{display:block;font-size:25px;margin-bottom:8px}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px;margin-top:10px}
+.amounts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.amounts button{padding:10px 14px;border:1px solid #ddd;background:white;border-radius:9px}
+.primary{width:100%;padding:15px;background:#1769e0;color:white;border:0;border-radius:11px;font-size:17px;font-weight:bold;margin-top:15px}
+.note{font-size:13px;color:#697386;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h2>BD TOP UP</h2>
+  <div>Shohag Khan</div>
+  <div class="balance">৳ 0.00</div>
+  <small>Wallet Balance</small>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h3>পেমেন্ট মেথড নির্বাচন করুন</h3>
+    <div class="methods">
+      <div class="method" onclick="choose(this,'বিকাশ')">
+        <span>🩷</span>বিকাশ
+      </div>
+      <div class="method" onclick="choose(this,'নগদ')">
+        <span>🟠</span>নগদ
+      </div>
+      <div class="method" onclick="choose(this,'রকেট')">
+        <span>🟣</span>রকেট
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>টাকার পরিমাণ লিখুন</h3>
+    <input id="amount" type="number" min="1" placeholder="যেমন: 100">
+    <div class="amounts">
+      <button onclick="setAmount(100)">৳100</button>
+      <button onclick="setAmount(200)">৳200</button>
+      <button onclick="setAmount(500)">৳500</button>
+      <button onclick="setAmount(1000)">৳1000</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Payment Instructions</h3>
+    <p class="note">
+      পেমেন্টের নম্বর ও নির্দেশনা Admin থেকে যোগ করা হবে।
+      আপাতত কোনো টাকা পাঠাবেন না।
+    </p>
+    <button class="primary" onclick="submitRequest()">
+      Continue
+    </button>
+    <p class="note" id="message"></p>
+  </div>
+</div>
+
+<script>
+let selectedMethod = "";
+
+function choose(element, method){
+  document.querySelectorAll(".method").forEach(item=>{
+    item.classList.remove("active");
+  });
+  element.classList.add("active");
+  selectedMethod = method;
+}
+
+function setAmount(value){
+  document.getElementById("amount").value = value;
+}
+
+function submitRequest(){
+  const amount = Number(document.getElementById("amount").value);
+  const message = document.getElementById("message");
+
+  if(!selectedMethod){
+    message.textContent = "আগে বিকাশ, নগদ অথবা রকেট নির্বাচন করুন।";
+    return;
+  }
+
+  if(!amount || amount < 1){
+    message.textContent = "সঠিক টাকার পরিমাণ লিখুন।";
+    return;
+  }
+
+  message.textContent =
+    selectedMethod + " নির্বাচিত হয়েছে। এটি শুধু ডেমো; কোনো পেমেন্ট বা টাকা জমা হয়নি।";
+}
+</script>
+
+</body>
+</html>
