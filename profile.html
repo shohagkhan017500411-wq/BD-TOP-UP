@@ -187,6 +187,59 @@ header a{color:white;text-decoration:none}
 <a href="support.html">☏<br>Support</a>
 <a href="profile.html">♙<br>Profile</a>
 </nav>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
+const firebaseConfig = {
+  apiKey: "AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+  authDomain: "bd-top-up-7cc7b.firebaseapp.com",
+  projectId: "bd-top-up-7cc7b",
+  storageBucket: "bd-top-up-7cc7b.firebasestorage.app",
+  messagingSenderId: "106650467176",
+  appId: "1:106650467176:web:204865206e7a9e3ad2b4dd",
+  measurementId: "G-H6S8HE3CNV"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, user => {
+  if (!user) return;
+
+  const box = document.querySelector(".card.user");
+  box.innerHTML = `
+    <div class="avatar" id="googleAvatar">
+      ${user.displayName ? user.displayName.charAt(0).toUpperCase() : "U"}
+    </div>
+    <div>
+      <h2 style="margin:0 0 7px">${user.displayName || "Google User"}</h2>
+      <span class="verified">✓ Google Account</span>
+      <div class="pin">${user.email || ""}</div>
+      <button id="logoutBtn" style="margin-top:10px;padding:8px 15px;border:0;border-radius:7px">
+        Logout
+      </button>
+    </div>
+  `;
+
+  if (user.photoURL) {
+    const avatar = document.getElementById("googleAvatar");
+    avatar.innerHTML = `<img src="${user.photoURL}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+  }
+
+  document.querySelector("#logoutBtn").onclick = async () => {
+    await signOut(auth);
+    location.href = "index.html";
+  };
+
+  document.querySelectorAll(".row").forEach(row => {
+    const label = row.querySelector("span")?.textContent;
+    const value = row.querySelector("strong");
+    if (label === "Name") value.textContent = user.displayName || "Google User";
+    if (label === "Email") value.textContent = user.email || "Not added";
+    if (label === "User ID") value.textContent = user.uid;
+  });
+});
+</script>
 </body>
 </html>
