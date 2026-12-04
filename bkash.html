@@ -145,7 +145,20 @@ Back
 </section>
 </main>
 
-<script>
+<script>  
+ const firebaseConfig = {
+  apiKey: "AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58Ui",
+  authDomain: "bd-top-up-7cc7b.firebaseapp.com",
+  projectId: "bd-top-up-7cc7b",
+  storageBucket: "bd-top-up-7cc7b.firebasestorage.app",
+  messagingSenderId: "106650467176",
+  appId: "1:106650467176:web:204865206e7a9e3ad2b4dd",
+  measurementId: "G-H6S8HE3CNV"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
 let selectedNumber = "";
 const params = new URLSearchParams(window.location.search);
 const price = params.get("price") || sessionStorage.getItem("bdPrice");
