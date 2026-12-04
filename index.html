@@ -338,5 +338,61 @@ function openGame(name){
     DOWNLOAD NOW
   </a>
 </section>
+ <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithRedirect,
+  getRedirectResult,
+  onAuthStateChanged,
+  signOut,
+  setPersistence,
+  browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+  authDomain: "bd-top-up-7cc7b.firebaseapp.com",
+  projectId: "bd-top-up-7cc7b",
+  storageBucket: "bd-top-up-7cc7b.firebasestorage.app",
+  messagingSenderId: "106650467176",
+  appId: "1:106650467176:web:204865206e7a9e3ad2b4dd",
+  measurementId: "G-H6S8HE3CNV"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const loginBtn = document.getElementById("googleLoginBtn");
+const userInfo = document.getElementById("userInfo");
+
+setPersistence(auth, browserLocalPersistence);
+
+loginBtn.onclick = () => {
+  signInWithRedirect(auth, provider);
+};
+
+getRedirectResult(auth).catch(error => {
+  alert("Login error: " + error.message);
+});
+
+onAuthStateChanged(auth, user => {
+  if (user) {
+    loginBtn.style.display = "none";
+    userInfo.innerHTML =
+      "Welcome, " + user.displayName +
+      ' <button id="logoutBtn">Logout</button>';
+
+    document.getElementById("logoutBtn").onclick = () => {
+      signOut(auth);
+    };
+  } else {
+    loginBtn.style.display = "block";
+    userInfo.innerHTML = "";
+  }
+});
+ </script>
 </body>
  </html>
