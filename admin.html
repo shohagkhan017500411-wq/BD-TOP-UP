@@ -1,1 +1,120 @@
 
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD TOP UP Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:white;font-family:Arial}
+header{background:#142139;padding:20px}
+h1{color:#ffd34e;margin:0}
+main{max-width:800px;margin:auto;padding:16px}
+.card{background:#172640;padding:18px;border-radius:13px;margin:15px 0}
+button{background:#ffd34e;color:#111;border:0;padding:13px 18px;border-radius:8px;font-weight:bold}
+.muted{color:#aab8ce;line-height:1.6}
+.warning{background:#392f19;color:#ffe09a;padding:12px;border-radius:9px}
+#dashboard{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>BD TOP UP</h1>
+<p>ADMIN CONTROL PANEL</p>
+</header>
+<main>
+<div class="card" id="loginBox">
+<h2>Admin Login</h2>
+<p class="muted">শুধু অনুমোদিত Admin প্রবেশ করতে পারবে।</p>
+<button id="loginBtn">Login with Google</button>
+<p id="status" class="muted"></p>
+</div>
+
+<div id="dashboard">
+<div class="card">
+<h2>Welcome Admin</h2>
+<p id="adminEmail" class="muted"></p>
+<div class="warning">
+এটি প্রাথমিক ডেমো। এখনো বাস্তব অর্ডার বা ডায়মন্ড ডেলিভারি চালু হয়নি।
+</div>
+</div>
+
+<div class="card">
+<h2>Order Management</h2>
+<p class="muted">Pending Orders: —</p>
+<p class="muted">Processing Orders: —</p>
+<p class="muted">Completed Orders: —</p>
+</div>
+
+<div class="card">
+<h2>Payment Verification</h2>
+<p class="muted">পেমেন্ট যাচাই ব্যবস্থা পরে যুক্ত হবে।</p>
+</div>
+
+<button id="logoutBtn">Logout</button>
+</div>
+</main>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+getAuth,GoogleAuthProvider,signInWithPopup,
+onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+authDomain:"bd-top-up-7cc7b.firebaseapp.com",
+projectId:"bd-top-up-7cc7b",
+storageBucket:"bd-top-up-7cc7b.firebasestorage.app",
+messagingSenderId:"106650467176",
+appId:"1:106650467176:web:204865206e7a9e3ad2b4dd",
+measurementId:"G-H6S8HE3CNV"
+};
+
+const ADMIN_EMAIL="shohagkhan017500411@gmail.com";
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const provider=new GoogleAuthProvider();
+
+const loginBox=document.getElementById("loginBox");
+const dashboard=document.getElementById("dashboard");
+const status=document.getElementById("status");
+
+document.getElementById("loginBtn").onclick=async()=>{
+try{
+status.textContent="Login হচ্ছে...";
+await signInWithPopup(auth,provider);
+}catch(e){
+status.textContent="Login Error: "+e.message;
+}
+};
+
+document.getElementById("logoutBtn").onclick=()=>{
+signOut(auth);
+};
+
+onAuthStateChanged(auth,user=>{
+if(!user){
+loginBox.style.display="block";
+dashboard.style.display="none";
+return;
+}
+
+if((user.email||"").toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+signOut(auth);
+status.textContent="এই অ্যাকাউন্টের Admin অনুমতি নেই।";
+return;
+}
+
+loginBox.style.display="none";
+dashboard.style.display="block";
+document.getElementById("adminEmail").textContent=user.email;
+});
+</script>
+</body>
+</html>
