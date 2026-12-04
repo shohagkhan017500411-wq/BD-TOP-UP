@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BD TOP UP - bKash</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f5f5f5;
+  color:#222;
+}
+header{
+  background:#e2136e;
+  color:white;
+  padding:18px;
+  font-size:22px;
+  font-weight:bold;
+}
+.container{padding:20px}
+h2{text-align:center;margin:25px 0}
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.option{
+  background:white;
+  border:1px solid #eee;
+  border-radius:14px;
+  padding:18px 8px;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:0 3px 12px #0001;
+}
+.logo{
+  width:75px;
+  height:75px;
+  border-radius:18px;
+  object-fit:contain;
+}
+.option h3{
+  font-size:15px;
+  margin:12px 0 0;
+}
+button{
+  border:0;
+  background:#e2136e;
+  color:white;
+  padding:12px 20px;
+  border-radius:8px;
+  font-size:15px;
+  cursor:pointer;
+}
+#details{
+  display:none;
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  margin-top:20px;
+  text-align:center;
+}
+.back{margin-top:20px}
+</style>
+</head>
+
+<body>
+
+<header>BD TOP UP</header>
+
+<div class="container">
+
+<h2>Select bKash Payment Type</h2>
+
+<div class="options">
+
+<div class="option" onclick="selectPayment('bKash Personal')">
+<img class="logo"
+src="https://upload.wikimedia.org/wikipedia/commons/8/85/BKash_Logo.png"
+alt="bKash Personal">
+<h3>bKash Personal</h3>
+</div>
+
+<div class="option" onclick="selectPayment('bKash Merchant')">
+<img class="logo"
+src="https://upload.wikimedia.org/wikipedia/commons/8/85/BKash_Logo.png"
+alt="bKash Merchant">
+<h3>bKash Merchant</h3>
+</div>
+
+</div>
+
+<div id="details">
+<h3 id="selected"></h3>
+<p>এই পেমেন্ট পেজটি প্রস্তুত করা হচ্ছে।</p>
+<p>এখনো বাস্তব পেমেন্ট চালু হয়নি।</p>
+<button onclick="goBack()">Back</button>
+</div>
+
+<button class="back" onclick="location.href='index.html'">
+⌂ Home
+</button>
+
+</div>
+
+<script>
+function selectPayment(type){
+ document.getElementById('selected').innerText=type;
+ document.getElementById('details').style.display='block';
+}
+
+function goBack(){
+ document.getElementById('details').style.display='none';
+}
+</script>
+
+</body>
+</html>
