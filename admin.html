@@ -166,10 +166,173 @@ logoutBtn.style.display="block";
 document.getElementById("adminEmail").textContent="Admin: "+user.email;
 });
 
-window.showPage=function(name){
-document.getElementById("pageContent").innerHTML=
-"<h3>"+name+"</h3><p class='muted'>এই অপশনটি Demo। Firebase Database সংযুক্ত হলে এখানে আসল তথ্য দেখা যাবে।</p>";
+const ORDERS_API = "https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/bd-topup-orders";
+
+function escapeOrderText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
+}
+
+async function callOrdersApi(action, extra = {}) {
+  const user = auth.currentUser;
+
+  if (!user) throw new Error("প্রথমে Admin Google Login করুন।");
+
+  const token = await user.getIdToken();
+
+  const response = await fetch(ORDERS_API, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token
+    },
+    body: JSON.stringify({ action, ...extra })
+  });
+
+  const result = await response.json().catch(() => ({}));
+
+  if (!response.ok || !result.ok) {
+    throw new Error(result.error || "অর্ডার লোড করা যায়নি।");
+  }
+
+  return result;
+}
+
+function orderStatusLabel(status) {
+  const labels = {
+    awaiting_price: "New Order",
+    pending: "Pending",
+    payment_review: "Payment Review",
+    processing: "Processing",
+    completed: "Completed",
+    rejected: "Rejected",
+    cancelled: "Cancelled"
+  };
+
+  return labels[status] || status;
+}
+
+async function loadAdminOrders(pageName) {
+  const host = document.getElementById("pageContent");
+
+  host.innerHTML =
+    "<h3>" + escapeOrderText(pageName) +
+    "</h3><p class='muted'>অর্ডার লোড হচ্ছে...</p>";
+
+  try {
+    const result = await callOrdersApi("admin_list");
+    const all = result.orders || [];
+
+    const filters = {
+      "New Orders": ["awaiting_price"],
+      "Pending Orders": ["pending", "payment_review"],
+      "Payment Verification": ["payment_review"],
+      "Processing Orders": ["processing"],
+      "Completed Orders": ["completed"]
+    };
+
+    const allowed = filters[pageName];
+    const orders = allowed
+      ? all.filter(o => allowed.includes(o.status))
+      : all;
+
+    const total = orders.reduce(
+      (sum, o) => sum + Number(o.amount_bdt || 0), 0
+    );
+
+    let html =
+      "<h3>" + escapeOrderText(pageName) + "</h3>" +
+      "<p class='muted'>মোট " + orders.length +
+      "টি অর্ডার · মোট মূল্য ৳" +
+      total.toLocaleString("en-IN") + "</p>";
+
+    if (!orders.length) {
+      html += "<div class='card'><p class='muted'>এখনো কোনো অর্ডার নেই।</p></div>";
+    }
+
+    orders.forEach(o => {
+      html += `
+        <div class="card" style="border:1px solid #2b3d5b;margin:12px 0;padding:14px">
+          <b>Order #${escapeOrderText(String(o.id).slice(0,8))}</b>
+          <p class="muted">
+            Player UID: ${escapeOrderText(o.game_uid)}<br>
+            Nickname: ${escapeOrderText(o.game_nickname || "—")}<br>
+            Package: ${escapeOrderText(o.package_name)}<br>
+            Diamonds: ${escapeOrderText(o.diamonds)}<br>
+            Amount: ৳${escapeOrderText(o.amount_bdt ?? "Not set")}<br>
+            Payment: ${escapeOrderText(o.payment_method || "—")}<br>
+            Transaction ID: ${escapeOrderText(o.transaction_id || "—")}<br>
+            Status: ${escapeOrderText(orderStatusLabel(o.status))}<br>
+            Created: ${escapeOrderText(new Date(o.created_at).toLocaleString())}
+          </p>
+          ${o.admin_note ? "<p>Admin Note: " + escapeOrderText(o.admin_note) + "</p>" : ""}
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            ${o.status === "awaiting_price"
+              ? `<button onclick="updateOrderStatus('${escapeOrderText(o.id)}','pending')">Set Pending</button>`
+              : ""}
+            ${["pending","payment_review"].includes(o.status)
+              ? `<button onclick="updateOrderStatus('${escapeOrderText(o.id)}','processing')">Approve / Processing</button>
+                 <button style="background:#d9534f;color:white" onclick="updateOrderStatus('${escapeOrderText(o.id)}','rejected')">Reject</button>`
+              : ""}
+            ${o.status === "processing"
+              ? `<button onclick="updateOrderStatus('${escapeOrderText(o.id)}','completed')">Mark Completed</button>`
+              : ""}
+          </div>
+        </div>
+      `;
+    });
+
+    html += `<button onclick="showPage('${escapeOrderText(pageName)}')">Refresh</button>`;
+    host.innerHTML = html;
+
+  } catch (error) {
+    host.innerHTML =
+      "<h3>" + escapeOrderText(pageName) + "</h3>" +
+      "<p class='muted'>অর্ডার লোড হয়নি: " +
+      escapeOrderText(error.message) + "</p>" +
+      `<button onclick="showPage('${escapeOrderText(pageName)}')">Try Again</button>`;
+  }
+}
+
+window.updateOrderStatus = async function(id, status) {
+  if (!confirm("এই অর্ডারের Status পরিবর্তন করবে?")) return;
+
+  try {
+    await callOrdersApi("admin_update", { id, status });
+    alert("অর্ডারের Status আপডেট হয়েছে।");
+
+    const title =
+      document.querySelector("#pageContent h3")?.textContent ||
+      "Pending Orders";
+
+    showPage(title);
+  } catch (error) {
+    alert("Update হয়নি: " + error.message);
+  }
 };
-</script>
+
+window.showPage = function(name) {
+  const orderPages = [
+    "New Orders",
+    "Pending Orders",
+    "Payment Verification",
+    "Processing Orders",
+    "Completed Orders"
+  ];
+
+  if (orderPages.includes(name)) {
+    loadAdminOrders(name);
+    return;
+  }
+
+  document.getElementById("pageContent").innerHTML =
+    "<h3>" + escapeOrderText(name) +
+    "</h3><p class='muted'>এই অপশনটি এখনো Demo।</p>";
+};
 </body>
 </html>
