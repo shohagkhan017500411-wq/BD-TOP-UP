@@ -126,7 +126,12 @@ src="images/Screenshot_2026_1204_185543.png">
 
 <label for="trx">Enter Transaction ID</label>
 <input id="trx" placeholder="Enter Transaction ID">
-
+<div id="loginMessage" class="hidden">
+  <h3>অনুগ্রহ করে Login করুন</h3>
+  <button class="full" onclick="googleLoginForOrder()">
+    Continue with Google
+  </button>
+</div>
 <button class="full" onclick="verifyPayment()">
 VERIFY
 </button>
