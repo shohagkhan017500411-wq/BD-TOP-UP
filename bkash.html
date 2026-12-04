@@ -213,14 +213,30 @@ async function verifyPayment() {
     return;
   }
 
-  const user = firebase.auth().currentUser;
+  try {
+    const auth = firebase.auth();
 
-  if (!user) {
-    alert("আগে Google Login করো।");
-    location.href = "index.html";
-    return;
+    // Firebase-এর আগের লগইন অবস্থা লোড হওয়ার জন্য অপেক্ষা
+    const user = auth.currentUser || await new Promise(resolve => {
+      const unsubscribe = auth.onAuthStateChanged(currentUser => {
+        unsubscribe();
+        resolve(currentUser);
+      });
+    });
+
+    if (!user) {
+      document.getElementById("loginMessage").classList.remove("hidden");
+      return;
+    }
+
+    await createDemoOrder(user, playerId, packageName);
+  } catch (error) {
+    console.error(error);
+    alert("লগইন যাচাই করতে সমস্যা হয়েছে!");
   }
+}
 
+async function createDemoOrder(user, playerId, packageName) {
   try {
     const token = await user.getIdToken();
 
@@ -243,16 +259,34 @@ async function verifyPayment() {
     const result = await response.json();
 
     if (!response.ok || !result.ok) {
-      alert("অর্ডার তৈরি হয়নি: " + (result.error || "সমস্যা হয়েছে"));
+      alert(result.error || "ডেমো অর্ডার তৈরি হয়নি!");
       return;
     }
 
+    alert("ডেমো অর্ডার তৈরি হয়েছে। কোনো পেমেন্ট নেওয়া হয়নি।");
     location.href = "orders.html";
-
   } catch (error) {
-    alert("সমস্যা হয়েছে। আবার চেষ্টা করো।");
     console.error(error);
+    alert("সার্ভার সংযোগে সমস্যা হয়েছে!");
   }
+}
+
+function googleLoginForOrder() {
+  const provider = new firebase.auth.GoogleAuthProvider();
+
+  firebase.auth().signInWithPopup(provider)
+    .then(result => {
+      document.getElementById("loginMessage").classList.add("hidden");
+
+      const playerId = sessionStorage.getItem("bdPlayerId");
+      const packageName = sessionStorage.getItem("bdPackage");
+
+      return createDemoOrder(result.user, playerId, packageName);
+    })
+    .catch(error => {
+      console.error(error);
+      alert("Google Login সম্পন্ন হয়নি!");
+    });
  }
 
 function goBack(){
