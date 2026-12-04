@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -8,59 +7,109 @@
 <title>BD TOP UP Admin</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:white;font-family:Arial}
-header{background:#142139;padding:20px}
-h1{color:#ffd34e;margin:0}
-main{max-width:800px;margin:auto;padding:16px}
-.card{background:#172640;padding:18px;border-radius:13px;margin:15px 0}
-button{background:#ffd34e;color:#111;border:0;padding:13px 18px;border-radius:8px;font-weight:bold}
-.muted{color:#aab8ce;line-height:1.6}
-.warning{background:#392f19;color:#ffe09a;padding:12px;border-radius:9px}
+body{margin:0;background:#0b1220;color:white;font-family:Arial,sans-serif}
+header{background:#142139;padding:18px;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0;color:#ffd34e}
+main{max-width:950px;margin:auto;padding:16px}
+.card{background:#172640;padding:17px;border-radius:13px;margin-bottom:15px}
+.muted{color:#aab8ce;font-size:14px;line-height:1.6}
+.warning{background:#392f19;color:#ffe09a;padding:12px;border-radius:9px;font-size:13px;line-height:1.5}
+button{border:0;border-radius:9px;padding:12px;background:#ffd34e;color:#111;font-weight:bold;cursor:pointer}
 #dashboard{display:none}
+#loginBox{margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.option{background:#172640;border:1px solid #2b3d5b;border-radius:12px;padding:18px 10px;text-align:center;cursor:pointer}
+.option:active{transform:scale(.97)}
+.option .ico{font-size:27px}
+.option h3{font-size:14px;margin:10px 0 0}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#213653;padding:13px;border-radius:10px;text-align:center}
+.stat b{display:block;font-size:22px;color:#ffd34e;margin-top:7px}
+#pageContent{min-height:120px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
+
 <header>
-<h1>BD TOP UP</h1>
-<p>ADMIN CONTROL PANEL</p>
+<div>
+<h2>BD TOP UP</h2>
+<small>ADMIN CONTROL PANEL</small>
+</div>
+<button id="logoutBtn" style="display:none">Logout</button>
 </header>
+
 <main>
-<div class="card" id="loginBox">
+<section class="card" id="loginBox">
 <h2>Admin Login</h2>
-<p class="muted">শুধু অনুমোদিত Admin প্রবেশ করতে পারবে।</p>
+<p class="muted">অনুমোদিত Google অ্যাকাউন্ট দিয়ে প্রবেশ করো।</p>
 <button id="loginBtn">Login with Google</button>
 <p id="status" class="muted"></p>
-</div>
+</section>
 
 <div id="dashboard">
-<div class="card">
-<h2>Welcome Admin</h2>
+
+<section class="card">
+<h2>Welcome Admin 👋</h2>
 <p id="adminEmail" class="muted"></p>
 <div class="warning">
-এটি প্রাথমিক ডেমো। এখনো বাস্তব অর্ডার বা ডায়মন্ড ডেলিভারি চালু হয়নি।
+Admin Dashboard Demo — বাস্তব অর্ডার ও পেমেন্ট এখনো সংযুক্ত নয়।
+</div>
+</section>
+
+<section class="card">
+<h3>Dashboard Overview</h3>
+<div class="statgrid">
+<div class="stat">Pending<b>—</b></div>
+<div class="stat">Processing<b>—</b></div>
+<div class="stat">Completed<b>—</b></div>
+</div>
+</section>
+
+<h3>Admin Menu</h3>
+<div class="grid">
+<div class="option" onclick="showPage('Dashboard')">
+<div class="ico">📊</div><h3>Dashboard</h3>
+</div>
+<div class="option" onclick="showPage('New Orders')">
+<div class="ico">🛒</div><h3>New Orders</h3>
+</div>
+<div class="option" onclick="showPage('Pending Orders')">
+<div class="ico">⏳</div><h3>Pending Orders</h3>
+</div>
+<div class="option" onclick="showPage('Payment Verification')">
+<div class="ico">💳</div><h3>Payment Verification</h3>
+</div>
+<div class="option" onclick="showPage('Diamond Delivery')">
+<div class="ico">💎</div><h3>Diamond Delivery</h3>
+</div>
+<div class="option" onclick="showPage('Processing Orders')">
+<div class="ico">🔄</div><h3>Processing Orders</h3>
+</div>
+<div class="option" onclick="showPage('Completed Orders')">
+<div class="ico">✅</div><h3>Completed Orders</h3>
+</div>
+<div class="option" onclick="showPage('Customers')">
+<div class="ico">👥</div><h3>Customers</h3>
+</div>
+<div class="option" onclick="showPage('Sales Report')">
+<div class="ico">📈</div><h3>Sales Report</h3>
+</div>
+<div class="option" onclick="showPage('Settings')">
+<div class="ico">⚙️</div><h3>Settings</h3>
 </div>
 </div>
 
-<div class="card">
-<h2>Order Management</h2>
-<p class="muted">Pending Orders: —</p>
-<p class="muted">Processing Orders: —</p>
-<p class="muted">Completed Orders: —</p>
-</div>
+<section class="card" id="pageContent" style="margin-top:18px">
+<h3>Dashboard</h3>
+<p class="muted">Admin Menu থেকে একটি অপশন নির্বাচন করো।</p>
+</section>
 
-<div class="card">
-<h2>Payment Verification</h2>
-<p class="muted">পেমেন্ট যাচাই ব্যবস্থা পরে যুক্ত হবে।</p>
-</div>
-
-<button id="logoutBtn">Logout</button>
 </div>
 </main>
 
 <script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
 getAuth,GoogleAuthProvider,signInWithPopup,
 onAuthStateChanged,signOut
@@ -84,6 +133,7 @@ const provider=new GoogleAuthProvider();
 const loginBox=document.getElementById("loginBox");
 const dashboard=document.getElementById("dashboard");
 const status=document.getElementById("status");
+const logoutBtn=document.getElementById("logoutBtn");
 
 document.getElementById("loginBtn").onclick=async()=>{
 try{
@@ -94,14 +144,13 @@ status.textContent="Login Error: "+e.message;
 }
 };
 
-document.getElementById("logoutBtn").onclick=()=>{
-signOut(auth);
-};
+logoutBtn.onclick=()=>signOut(auth);
 
 onAuthStateChanged(auth,user=>{
 if(!user){
 loginBox.style.display="block";
 dashboard.style.display="none";
+logoutBtn.style.display="none";
 return;
 }
 
@@ -113,8 +162,14 @@ return;
 
 loginBox.style.display="none";
 dashboard.style.display="block";
-document.getElementById("adminEmail").textContent=user.email;
+logoutBtn.style.display="block";
+document.getElementById("adminEmail").textContent="Admin: "+user.email;
 });
+
+window.showPage=function(name){
+document.getElementById("pageContent").innerHTML=
+"<h3>"+name+"</h3><p class='muted'>এই অপশনটি Demo। Firebase Database সংযুক্ত হলে এখানে আসল তথ্য দেখা যাবে।</p>";
+};
 </script>
 </body>
 </html>
