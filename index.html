@@ -343,12 +343,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebas
 import {
   getAuth,
   GoogleAuthProvider,
-  signInWithRedirect,
-  getRedirectResult,
+  signInWithPopup,
   onAuthStateChanged,
-  signOut,
-  setPersistence,
-  browserLocalPersistence
+  signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -368,28 +365,32 @@ const provider = new GoogleAuthProvider();
 const loginBtn = document.getElementById("googleLoginBtn");
 const userInfo = document.getElementById("userInfo");
 
-setPersistence(auth, browserLocalPersistence);
+loginBtn.addEventListener("click", async () => {
+  loginBtn.disabled = true;
+  loginBtn.textContent = "Please wait...";
 
-loginBtn.onclick = () => {
-  signInWithRedirect(auth, provider);
-};
-
-getRedirectResult(auth).catch(error => {
-  alert("Login error: " + error.message);
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    alert("Google Login Error: " + error.message);
+    loginBtn.disabled = false;
+    loginBtn.textContent = "Login with Google";
+  }
 });
 
 onAuthStateChanged(auth, user => {
   if (user) {
     loginBtn.style.display = "none";
-    userInfo.innerHTML =
-      "Welcome, " + user.displayName +
+    userInfo.innerHTML = "Welcome, " + user.displayName +
       ' <button id="logoutBtn">Logout</button>';
 
-    document.getElementById("logoutBtn").onclick = () => {
-      signOut(auth);
+    document.getElementById("logoutBtn").onclick = async () => {
+      await signOut(auth);
     };
   } else {
     loginBtn.style.display = "block";
+    loginBtn.disabled = false;
+    loginBtn.textContent = "Login with Google";
     userInfo.innerHTML = "";
   }
 });
