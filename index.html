@@ -394,6 +394,12 @@ onAuthStateChanged(auth, user => {
     userInfo.innerHTML = "";
   }
 });
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./pwabuilder-sw%20(2).js");
+  });
+}
  </script>
 </body>
  </html>
