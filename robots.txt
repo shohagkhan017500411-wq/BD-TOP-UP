@@ -1,1 +1,5 @@
-here 
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://bdtopup.pages.dev/sitemap.xml
