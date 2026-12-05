@@ -8,14 +8,12 @@
   "short_name": "BD TOP UP",
   "start_url": "/",
   "theme_color": "#080d18",
-  ""icons": [
-  {
-    "src": "launchericon-512x512.png",
-    "sizes": "512x512",
-    "type": "image/png",
-    "purpose": "any"
-  }
-],
+  "icons": [
+    {
+      "src": "launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
   "id": "/",
