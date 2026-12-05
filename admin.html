@@ -303,19 +303,25 @@ window.updateOrderStatus = async function(id, status) {
   if (!confirm("এই অর্ডারের Status পরিবর্তন করবে?")) return;
 
   try {
-    await callOrdersApi("admin_update", { id, status });
-    alert("অর্ডারের Status আপডেট হয়েছে।");
+    const result = await callOrdersApi("admin_update", { id, status });
 
-    const title =
-      document.querySelector("#pageContent h3")?.textContent ||
-      "Pending Orders";
+    if (!result.order || result.order.status !== status) {
+      throw new Error("Status পরিবর্তন নিশ্চিত করা যায়নি।");
+    }
 
-    showPage(title);
+    alert("অর্ডারের Status সফলভাবে আপডেট হয়েছে।");
+
+    if (status === "completed") {
+      showPage("Completed Orders");
+    } else if (status === "processing") {
+      showPage("Processing Orders");
+    } else {
+      showPage("Pending Orders");
+    }
   } catch (error) {
     alert("Update হয়নি: " + error.message);
   }
 };
-
 window.showPage = function(name) {
   const orderPages = [
     "New Orders",
