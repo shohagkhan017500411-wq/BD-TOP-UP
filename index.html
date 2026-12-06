@@ -254,7 +254,18 @@ body:not(.authenticated) > section {
 </head>
 
 <body>
+<script>
+(function () {
+  if (sessionStorage.getItem("bdtopup_offer_seen") === "1") {
+    sessionStorage.removeItem("bdtopup_offer_seen");
+    return;
+  }
 
+  setTimeout(function () {
+    window.location.replace("offer.html");
+  }, 10000);
+})();
+</script>
 <!-- Opening animation -->
 <div id="intro">
  <div class="intro-glow"></div>
