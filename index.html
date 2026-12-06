@@ -5,42 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BD TOP UP</title>
 <link rel="manifest" href="manifest.json">
- <meta name="google-site-verification" content="TomthVKlLmwjUCEkPa0mERGcxMKAf5VInNEQHc0hvhM" />
- <style>
+<meta name="google-site-verification" content="TomthVKlLmwjUCEkPa0mERGcxMKAf5VInNEQHc0hvhM">
+
+<style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
- margin:0;background:#fff;color:#171717;
- font-family:Arial,sans-serif;padding-bottom:75px;
+ margin:0;
+ background:#fff;
+ color:#171717;
+ font-family:Arial,sans-serif;
+ padding-bottom:75px;
 }
+
 header{
- padding:17px;text-align:center;background:white;
+ padding:17px;
+ text-align:center;
+ background:white;
  box-shadow:0 2px 8px #0001;
+ position:relative;
 }
-.logo{font-size:26px;font-weight:900;letter-spacing:1px}
-main{max-width:850px;margin:auto;padding:14px}
+
+.logo{
+ font-size:26px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+main{
+ max-width:850px;
+ margin:auto;
+ padding:14px;
+}
 
 .flower-wallpaper{
- height:85px;display:flex;align-items:center;
- justify-content:space-around;font-size:30px;
- overflow:hidden;background:white;
+ height:85px;
+ display:flex;
+ align-items:center;
+ justify-content:space-around;
+ font-size:30px;
+ overflow:hidden;
+ background:white;
 }
+
 .flower-wallpaper span{
  animation:flower 3s ease-in-out infinite;
 }
+
 .flower-wallpaper span:nth-child(even){
  animation-delay:.7s;
 }
+
 @keyframes flower{
  50%{transform:translateY(-10px) rotate(12deg)}
 }
 
 .hero{
  background:linear-gradient(135deg,#171717,#393939);
- color:white;border-radius:15px;
- padding:25px 18px;margin:10px 0 22px;
+ color:white;
+ border-radius:15px;
+ padding:25px 18px;
+ margin:10px 0 22px;
  text-align:center;
 }
+
 .hero h1{margin:0 0 8px;font-size:28px}
 .hero p{margin:0;color:#eee;line-height:1.5}
 
@@ -51,545 +80,407 @@ h2{font-size:20px;margin:20px 0 13px}
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:12px;
 }
+
 .game{
- background:white;border-radius:12px;
- overflow:hidden;cursor:pointer;
+ background:white;
+ border-radius:12px;
+ overflow:hidden;
+ cursor:pointer;
  box-shadow:0 2px 8px #0002;
- text-align:center;transition:transform .2s;
+ text-align:center;
+ transition:transform .2s;
 }
+
 .game:active{transform:scale(.97)}
+
 .game img{
- width:100%;height:125px;object-fit:cover;
- display:block;background:#eee;
+ width:100%;
+ height:125px;
+ object-fit:cover;
+ display:block;
+ background:#eee;
 }
+
 .game h3{
- font-size:14px;margin:10px 6px 12px;
- color:#171717;line-height:1.4;
+ font-size:14px;
+ margin:10px 6px 12px;
+ color:#171717;
+ line-height:1.4;
 }
 
 .panel{
- background:white;border:1px solid #eee;
- border-radius:12px;padding:17px;margin-top:18px;
-}
-.panel p{line-height:1.6}
-.support{
- display:flex;align-items:center;gap:12px;
- margin-top:12px;background:#f4f5f7;
- padding:14px;border-radius:10px;
-}
-.support button{
- margin-left:auto;border:0;background:#171717;
- color:white;padding:10px 13px;border-radius:7px;
-}
-footer{
- text-align:center;color:#777;
- padding:25px 10px;font-size:13px;
-}
-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:white;display:flex;
- justify-content:space-around;padding:12px 4px;
- box-shadow:0 -2px 10px #0001;z-index:5;
-}
-nav a{
- color:#333;text-decoration:none;
- text-align:center;font-size:12px;line-height:1.5;
+ background:white;
+ border:1px solid #eee;
+ border-radius:12px;
+ padding:17px;
+ margin-top:18px;
 }
 
-/* Intro animation */
+.panel p{line-height:1.6}
+
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:white;
+ display:flex;
+ justify-content:space-around;
+ padding:12px 4px;
+ box-shadow:0 -2px 10px #0001;
+ z-index:5;
+}
+
+nav a{
+ color:#333;
+ text-decoration:none;
+ text-align:center;
+ font-size:12px;
+ line-height:1.5;
+}
+
+footer{
+ text-align:center;
+ color:#777;
+ padding:25px 10px;
+ font-size:13px;
+}
+
+/* Opening Animation */
+
 #intro{
- position:fixed;inset:0;z-index:9999;
- display:flex;align-items:center;
- justify-content:center;flex-direction:column;
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
  overflow:hidden;
- background:radial-gradient(ellipse at center,
- #480909,#100204 55%,#020203);
+ background:radial-gradient(ellipse at center,#480909,#100204 55%,#020203);
  animation:introOut 1s ease 9s forwards;
 }
-  .intro-logo {
-  z-index: 1;
-  width: 120px;
-  height: 120px;
-  object-fit: contain;
-  border-radius: 22px;
-  animation: crownIn 1.5s ease both;
-  filter: drop-shadow(0 0 18px #ff5a00);
-  }
+
+.intro-logo{
+ z-index:1;
+ width:120px;
+ height:120px;
+ object-fit:contain;
+ border-radius:22px;
+ animation:crownIn 1.5s ease both;
+ filter:drop-shadow(0 0 18px #ff5a00);
+}
+
 .intro-glow{
- position:absolute;width:130vw;height:130vw;
+ position:absolute;
+ width:130vw;
+ height:130vw;
  border-radius:50%;
  background:radial-gradient(circle,#8b1111aa,transparent 65%);
  filter:blur(35px);
  animation:glow 4s ease-in-out infinite alternate;
 }
+
 @keyframes glow{
  to{transform:scale(1.25);opacity:.6}
 }
-.intro-crown{
- z-index:1;font-size:82px;color:#ffb12e;
- text-shadow:0 0 15px #ff5a00,0 0 35px red;
- animation:crownIn 1.5s ease both;
-}
+
 @keyframes crownIn{
  from{transform:translateY(70px) scale(.4);opacity:0}
  to{transform:translateY(0) scale(1);opacity:1}
 }
+
 .intro-title{
- z-index:1;color:#ffb12e;font-weight:1000;
+ z-index:1;
+ color:#ffb12e;
+ font-weight:1000;
  font-size:clamp(34px,10vw,60px);
  letter-spacing:3px;
  text-shadow:0 0 12px #ff5a00,0 0 35px red;
  margin-top:8px;
 }
+
 .intro-sub{
- z-index:1;color:white;letter-spacing:3px;
- font-size:12px;margin-top:12px;
-} 
-.intro-description {
-  z-index: 1;
-  color: #ffffff;
-  font-size: 13px;
-  line-height: 1.7;
-  text-align: center;
-  max-width: 310px;
-  margin-top: 12px;
-  padding: 0 15px;
-  animation: descriptionIn 2s ease 2s both;
+ z-index:1;
+ color:white;
+ letter-spacing:3px;
+ font-size:12px;
+ margin-top:12px;
 }
 
-@keyframes descriptionIn {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
- }  
+.intro-description{
+ z-index:1;
+ color:#fff;
+ font-size:13px;
+ line-height:1.7;
+ text-align:center;
+ max-width:310px;
+ margin-top:12px;
+ padding:0 15px;
+ animation:descriptionIn 2s ease 2s both;
+}
+
+@keyframes descriptionIn{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
 @keyframes introOut{
  to{opacity:0;visibility:hidden;pointer-events:none}
 }
+
+/* Offer already seen: skip animation */
+
 body.skip-intro #intro{
-  display:none !important;
-  }
+ display:none !important;
+}
+
+/* Login page */
+
+#loginPage{
+ position:fixed;
+ inset:0;
+ z-index:9000;
+ display:none;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+ background:#080d18;
+ color:white;
+ text-align:center;
+}
+
+.login-logo{
+ width:115px;
+ height:115px;
+ object-fit:contain;
+ border-radius:22px;
+ margin-bottom:25px;
+}
+
+#loginPage h2{
+ font-size:22px;
+ margin-bottom:25px;
+}
+
+.login-description{
+ max-width:330px;
+ color:#c5cad5;
+ line-height:1.8;
+ font-size:14px;
+ margin-top:22px;
+}
+
+#loginPage .google-login{
+ position:static;
+ width:100%;
+ max-width:320px;
+ background:white;
+ color:#222;
+ border:0;
+ padding:15px;
+ border-radius:10px;
+ font-size:16px;
+ font-weight:bold;
+}
+
+.google-g{
+ font-size:25px;
+ font-weight:bold;
+ color:#4285f4;
+}
+
+/* Authentication visibility */
+
+body:not(.auth-ready) #siteContent{
+ display:none !important;
+}
+
+body.auth-ready.authenticated #siteContent{
+ display:block;
+}
+
+body.auth-ready.authenticated #loginPage{
+ display:none;
+}
+
+body.auth-ready:not(.authenticated) #siteContent{
+ display:none !important;
+}
+
+body.auth-ready:not(.authenticated) #loginPage{
+ display:flex;
+}
+
 @media(min-width:600px){
  .grid{grid-template-columns:repeat(3,1fr)}
  .game img{height:155px}
 }
- .google-login{
-  position:absolute;
-  right:10px;
-  top:12px;
-  background:#4285f4;
-  color:white;
-  border:0;
-  padding:9px 12px;
-  border-radius:8px;
-  font-weight:bold;
-}
-header{position:relative}
-#loginPage {
-  position: fixed;
-  inset: 0;
-  z-index: 9000;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  background: #080d18;
-  color: white;
-  text-align: center;
-}
-
-.login-logo {
-  width: 115px;
-  height: 115px;
-  object-fit: contain;
-  border-radius: 22px;
-  margin-bottom: 25px;
-}
-
-#loginPage h2 {
-  font-size: 22px;
-  margin-bottom: 25px;
-}
-
-.login-description {
-  max-width: 330px;
-  color: #c5cad5;
-  line-height: 1.8;
-  font-size: 14px;
-  margin-top: 22px;
-  }  
-  #loginPage .google-login {
-  position: static;
-  width: 100%;
-  max-width: 320px;
-  background: white;
-  color: #222;
-  border: 0;
-  padding: 15px;
-  border-radius: 10px;
-  font-size: 16px;
-}
-
-.google-g {
-  font-size: 25px;
-  font-weight: bold;
-  color: #4285f4;
-
- body.auth-ready:not(.authenticated) #loginPage {
-  display: flex;
-  }
-
-body:not(.authenticated) > header,
-body:not(.authenticated) > main,
-body:not(.authenticated) > nav,
-body:not(.authenticated) > section {
-  display: none !important;
-}
- </style> 
-
+</style>
 </head>
 
 <body>
+
+<!-- Offer and animation control -->
 <script>
-(function () {
-  if (sessionStorage.getItem("bdtopup_offer_seen") === "1") {
-    document.body.classList.add("skip-intro");
-    return;
-  }
-  setTimeout(function () {
-    window.location.replace("offer.html");
-  }, 10000);
+(function(){
+ const offerSeen =
+   sessionStorage.getItem("bdtopup_offer_seen") === "1";
+
+ if(offerSeen){
+   document.body.classList.add("skip-intro");
+   return;
+ }
+
+ setTimeout(function(){
+   sessionStorage.setItem("bdtopup_offer_seen","1");
+   window.location.replace("offer.html");
+ },10000);
 })();
 </script>
-</script>
+
 <!-- Opening animation -->
 <div id="intro">
  <div class="intro-glow"></div>
- <img src="launchericon-512x512.png" class="intro-logo" alt="BD TOP UP Logo">
+
+ <img src="launchericon-512x512.png"
+      class="intro-logo"
+      alt="BD TOP UP Logo">
+
  <div class="intro-title">BD TOP UP</div>
- <div class="intro-sub">WELCOME TO THE GAMING STORE</div>
+
+ <div class="intro-sub">
+  WELCOME TO THE GAMING STORE
+ </div>
+
  <div class="intro-description">
   Your Trusted Digital Top-Up Platform.
   Easy, Fast & Secure Service.
  </div>
 </div>
 
+<!-- Login page -->
 <div id="loginPage">
-  <img src="launchericon-512x512.png" alt="BD TOP UP Logo" class="login-logo">
-  <h2>Google দিয়ে লগইন করুন</h2>
-  <button id="googleLoginBtn" class="google-login">
-    <span class="google-g">G</span>
-    Google দিয়ে লগইন করুন
-  </button>
-  <p class="login-description">
-    BD TOP UP-এ স্বাগতম! আপনার Google অ্যাকাউন্ট দিয়ে নিরাপদে লগইন করুন।
-    সহজে পছন্দের সার্ভিস অর্ডার করুন, অর্ডারের অবস্থা দেখুন এবং আপনার অ্যাকাউন্ট পরিচালনা করুন।
-  </p>
-</div>
-<style>
-#luckySpinPopup{
- position:fixed;inset:0;z-index:9500;
- background:#080d18ee;display:none;
- align-items:center;justify-content:center;
- padding:15px;
-}
-.spin-box{
- width:100%;max-width:370px;background:#fff;
- border-radius:18px;padding:20px;
- text-align:center;position:relative;
-}
-#closeSpin{
- position:absolute;right:10px;top:8px;
- border:0;background:#e53935;color:white;
- border-radius:50%;width:34px;height:34px;
- font-size:23px;
-}
-.spin-wheel{
- width:280px;height:280px;max-width:100%;
- margin:20px auto;border-radius:50%;
- border:7px solid #f5c542;
- background:conic-gradient(
- #e94b63 0deg 60deg,
- #eaa43a 60deg 120deg,
- 
 
-  <style>
-#whatsappOffer{
- position:fixed;
- inset:0;
- z-index:9500;
- display:none;
- align-items:center;
- justify-content:center;
- padding:18px;
- background:#080d18ee;
-}
-.offer-box{
- width:100%;
- max-width:370px;
- background:#10251d;
- color:white;
- border-radius:18px;
- padding:22px;
- text-align:center;
- position:relative;
- box-shadow:0 10px 35px #0007;
-}
-#closeOffer{
- position:absolute;
- right:12px;
- top:10px;
- border:0;
- background:#e53935;
- color:white;
- border-radius:50%;
- width:32px;
- height:32px;
- font-size:22px;
-}
-.offer-title{
- color:#ffd54a;
- font-size:25px;
- font-weight:900;
- margin:15px 0;
-}
-.offer-text{
- font-size:15px;
- line-height:1.8;
- margin:15px 0;
-}
-.join-whatsapp{
- display:block;
- background:#25D366;
- color:white;
- padding:14px;
- border-radius:10px;
- text-decoration:none;
- font-weight:bold;
- margin-top:18px;
-}
-#skipOffer{
- background:transparent;
- color:#ddd;
- border:0;
- margin-top:16px;
- padding:8px 20px;
- font-size:14px;
-}
-</style>
+ <img src="launchericon-512x512.png"
+      alt="BD TOP UP Logo"
+      class="login-logo">
 
-<div id="whatsappOffer">
- <div class="offer-box">
-  <button id="closeOffer">×</button>
+ <h2>Google দিয়ে লগইন করুন</h2>
 
-  <div style="font-size:48px">💎</div>
+ <button id="googleLoginBtn" class="google-login">
+  <span class="google-g">G</span>
+  Google দিয়ে লগইন করুন
+ </button>
 
-  <div class="offer-title">
-   SPECIAL OFFER
-  </div>
+ <p class="login-description">
+  BD TOP UP-এ স্বাগতম! আপনার Google অ্যাকাউন্ট দিয়ে
+  নিরাপদে লগইন করুন। সহজে পছন্দের সার্ভিস অর্ডার করুন,
+  অর্ডারের অবস্থা দেখুন এবং আপনার অ্যাকাউন্ট পরিচালনা করুন।
+ </p>
 
-  <div class="offer-text">
-   💎 ফ্রিতে ডায়মন্ড পেতে এবং সকল নতুন আপডেট জানতে 📲 এখনই আমাদের WhatsApp গ্রুপে জয়েন করুন!
-   <br><br>
-   🎁 ফ্রি ডায়মন্ড • নতুন অফার • গুরুত্বপূর্ণ আপডেট
-  </div>
-
-  <a class="join-whatsapp"
-     href="https://chat.whatsapp.com/KnZsTx0dX8g2akUwupVUnt?s=cl&p=a&iam=2"
-     target="_blank"
-     rel="noopener">
-     🐸 JOIN WHATSAPP GROUP
-  </a>
-
-  <button id="skipOffer">SKIP / CLOSE</button>
- </div>
 </div>
 
-<script>
-(function(){
- const popup=document.getElementById("whatsappOffer");
- const close=document.getElementById("closeOffer");
- const skip=document.getElementById("skipOffer");
- let shown=false;
+<!-- Main website -->
+<div id="siteContent">
 
- function showOffer(){
-  if(shown)return;
-  if(Date.now()<9000)return;
-  if(!document.body.classList.contains("authenticated"))return;
-
-  shown=true;
-  popup.style.display="flex";
- }
-
- close.onclick=()=>popup.style.display="none";
- skip.onclick=()=>popup.style.display="none";
-
- setTimeout(showOffer,9000);
-
- new MutationObserver(showOffer).observe(document.body,{
-  attributes:true,
-  attributeFilter:["class"]
- });
-})();
-</script>
 <header style="display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left;padding:10px 15px;">
  <div class="logo" style="font-size:22px;">BD TOP UP</div>
 </header>
+
 <main id="home">
+
+<!-- Advertisement -->
 <div style="
-  width:100%;
-  height:120px;
-  border:2px dashed #aaa;
-  border-radius:12px;
-  background:#f7f7f7;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  margin:10px 0 15px;
-  color:#777;
-  font-size:16px;
+ width:100%;
+ height:120px;
+ border:2px dashed #aaa;
+ border-radius:12px;
+ background:#f7f7f7;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ margin:10px 0 15px;
+ color:#777;
+ font-size:16px;
 ">
-  <div>
-    <strong>ADVERTISEMENT</strong>
-    <p style="margin:6px 0;">বিজ্ঞাপনের জায়গা</p>
-  </div>
+ <div>
+  <strong>ADVERTISEMENT</strong>
+  <p style="margin:6px 0;">বিজ্ঞাপনের জায়গা</p>
  </div>
-<div class="flower-wallpaper">
-  <span style="width:48px;height:48px;border:1px solid #ddd;border-radius:10px;display:flex;align-items:center;justify-content:center;">🌚</span>
-  <span style="width:48px;height:48px;border:1px solid #ddd;border-radius:10px;display:flex;align-items:center;justify-content:center;">🌚</span>
-  <span style="width:48px;height:48px;border:1px solid #ddd;border-radius:10px;display:flex;align-items:center;justify-content:center;">🌚</span>
-  <span style="width:48px;height:48px;border:1px solid #ddd;border-radius:10px;display:flex;align-items:center;justify-content:center;">🌚</span>
-  <span style="width:48px;height:48px;border:1px solid #ddd;border-radius:10px;display:flex;align-items:center;justify-content:center;">🌚</span>
 </div>
 
-  </section>
-</style>
- 
-</style>
- </section>
+<!-- Five top boxes -->
+<div class="flower-wallpaper">
+ <span style="width:48px;height:48px;border:1px solid #ddd;border-radius:10px;display:flex;align-items:center;justify-content:center;">🌚</span>
+ <span style="width:48px;height:48px;border:1px solid #ddd;border-radius:10px;display:flex;align-items:center;justify-content:center;">🌚</span>
+ <span style="width:48px;height:48px;border:1px solid #ddd;border-radius:10px;display:flex;align-items:center;justify-content:center;">🌚</span>
+ <span style="width:48px;height:48px;border:1px solid #ddd;border-radius:10px;display:flex;align-items:center;justify-content:center;">🌚</span>
+ <span style="width:48px;height:48px;border:1px solid #ddd;border-radius:10px;display:flex;align-items:center;justify-content:center;">🌚</span>
+</div>
 
- <h2>New Game Top-Up</h2>
+<h2>New Game Top-Up</h2>
 
- <section class="grid" id="games">
+<section class="grid" id="games">
 
-  <div class="game" onclick="location.href='ff-id.html'">
-   <img src="images/Screenshot_2026_1203_234059.png" alt="Free Fire">
-   <h3>Free Fire (ID CODE)</h3>
-  </div>
+ <div class="game" onclick="location.href='ff-id.html'">
+  <img src="images/Screenshot_2026_1203_234059.png" alt="Free Fire">
+  <h3>Free Fire (ID CODE)</h3>
+ </div>
 
-  <div class="game" onclick="openGame('FF UNIPIN VOUCHER')">
-   <img src="images/Gemini_Generated_Image_c8l1nkc8l1nkc8l1.jpeg" alt="Unipin">
-   <h3>FF UNIPIN VOUCHER</h3>
-  </div>
+ <div class="game" onclick="openGame('FF UNIPIN VOUCHER')">
+  <img src="images/Gemini_Generated_Image_c8l1nkc8l1nkc8l1.jpeg" alt="Unipin">
+  <h3>FF UNIPIN VOUCHER</h3>
+ </div>
 
-  <div class="game" onclick="openGame('Free Fire - 200 Like')">
-   <img src="images/Screenshot_2026_1204_002916.png" alt="Free Fire Like">
-   <h3>Free Fire - 200 Like প্রতিদিন</h3>
-  </div>
+ <div class="game" onclick="openGame('Free Fire - 200 Like')">
+  <img src="images/Screenshot_2026_1204_002916.png" alt="Free Fire Like">
+  <h3>Free Fire - 200 Like প্রতিদিন</h3>
+ </div>
 
-  <div class="game" onclick="openGame('New Level Up Pass')">
-   <img src="images/Screenshot_2026_1204_003820.png" alt="Level Up Pass">
-   <h3>New Level Up Pass</h3>
-  </div>
+ <div class="game" onclick="openGame('New Level Up Pass')">
+  <img src="images/Screenshot_2026_1204_003820.png" alt="Level Up Pass">
+  <h3>New Level Up Pass</h3>
+ </div>
 
-  <div class="game" onclick="openGame('Indonesia Server')">
-   <img src="images/Gemini_Generated_Image_4hrseo4hrseo4hrs.jpeg" alt="Indonesia Server">
-   <h3>Indonesia Server</h3>
-  </div>
+ <div class="game" onclick="openGame('Indonesia Server')">
+  <img src="images/Gemini_Generated_Image_4hrseo4hrseo4hrs.jpeg" alt="Indonesia Server">
+  <h3>Indonesia Server</h3>
+ </div>
 
-  <div class="game" onclick="openGame('IMO')">
+ <div class="game" onclick="openGame('IMO')">
   <img src="images/Gemini_Generated_Image_jytpwxjytpwxjytp.jpeg" alt="IMO TOP UP">
   <h3>IMO TOP UP</h3>
-  </div>
+ </div>
 
-  <div class="game" onclick="openGame('Evo Access')">
-   <img src="images/Screenshot_2026_1204_012306.png" alt="Evo Access">
-   <h3>Evo Access (ID CODE)</h3>
-  </div>
+ <div class="game" onclick="openGame('Evo Access')">
+  <img src="images/Screenshot_2026_1204_012306.png" alt="Evo Access">
+  <h3>Evo Access (ID CODE)</h3>
+ </div>
 
-     <div class="game" onclick="openGame('TikTok TOP UP')">
+ <div class="game" onclick="openGame('TikTok TOP UP')">
   <img src="images/Gemini_Generated_Image_u012zcu012zcu012.jpeg" alt="TikTok TOP UP">
   <h3>TikTok TOP UP</h3>
-     </div>
-  
- </section>
-
- 
- </section>
-
- 
-
-  <section class="panel">
-  <h2>About BD TOP UP</h2>
-  <p>
-    BD TOP UP হলো একটি অনলাইন গেম টপ-আপ প্ল্যাটফর্ম।
-    এখানে Free Fire, PUBG MOBILE এবং অন্যান্য জনপ্রিয়
-    গেমের টপ-আপ ও গেমিং সার্ভিস পাওয়া যাবে।
-    সহজ ব্যবহার, সুন্দর ডিজাইন এবং নির্ভরযোগ্য সেবা
-    দেওয়াই আমাদের লক্ষ্য।
-  </p>
-  </section>
+ </div>
 
 </section>
 
-<style>
-.bd-clock{
-  text-align:center;
-  background:#101d35;
-  color:white;
-  padding:18px;
-  margin:12px 0;
-  border-radius:14px;
-}
-#bd-time{
-  font-size:30px;
-  font-weight:bold;
-  color:#ffd54a;
-}
-#bd-date{
-  margin:7px;
-  font-size:14px;
-}
-.empty-orders{
-  text-align:center;
-  padding:25px 10px;
-  color:#777;
-  background:#f7f7f7;
-  border-radius:10px;
-}
-</style>
+<section class="panel">
+ <h2>About BD TOP UP</h2>
+ <p>
+  BD TOP UP হলো একটি অনলাইন গেম টপ-আপ প্ল্যাটফর্ম।
+  এখানে Free Fire, PUBG MOBILE এবং অন্যান্য জনপ্রিয়
+  গেমের টপ-আপ ও গেমিং সার্ভিস পাওয়া যাবে।
+  সহজ ব্যবহার, সুন্দর ডিজাইন এবং নির্ভরযোগ্য সেবা
+  দেওয়াই আমাদের লক্ষ্য।
+ </p>
+</section>
 
-<script>
-function updateBDClock(){
-  const now = new Date();
+</main>
 
-  document.getElementById("bd-time").textContent =
-    new Intl.DateTimeFormat("en-US", {
-      timeZone:"Asia/Dhaka",
-      hour:"2-digit",
-      minute:"2-digit",
-      second:"2-digit",
-      hour12:true
-    }).format(now);
-
-  document.getElementById("bd-date").textContent =
-    new Intl.DateTimeFormat("bn-BD", {
-      timeZone:"Asia/Dhaka",
-      weekday:"long",
-      year:"numeric",
-      month:"long",
-      day:"numeric"
-    }).format(now);
-}
-updateBDClock();
-setInterval(updateBDClock,1000);
-</script>
+<!-- Bottom navigation -->
 <nav>
  <a href="#home">⌂<br>Home</a>
  <a href="orders.html">▣<br>Orders</a>
@@ -597,62 +488,76 @@ setInterval(updateBDClock,1000);
  <a href="profile.html">♙<br>Profile</a>
 </nav>
 
+<section style="text-align:center;padding:30px 15px;">
+ <h2>DOWNLOAD OUR MOBILE APP</h2>
+ <a href="https://shohagkhan017500411-wq.github.io/BD-STORE/"
+    target="_blank"
+    rel="noopener"
+    style="display:inline-block;background:#16a34a;color:white;padding:15px 30px;border-radius:10px;text-decoration:none;font-weight:bold;">
+  DOWNLOAD NOW
+ </a>
+</section>
+
+</div>
+
 <script>
 function openGame(name){
  alert(name+' — বিস্তারিত পেজ শিগগিরই তৈরি হবে।');
 }
 </script>
-<section style="text-align:center;padding:30px 15px;">
-  <h2>DOWNLOAD OUR MOBILE APP</h2>
-  <a href="https://shohagkhan017500411-wq.github.io/BD-STORE/"
-     target="_blank"
-     style="display:inline-block;background:#16a34a;color:white;padding:15px 30px;border-radius:10px;text-decoration:none;font-weight:bold;">
-    DOWNLOAD NOW
-  </a>
-</section>
+
+<!-- Firebase Authentication -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
 import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  onAuthStateChanged
+ getAuth,
+ GoogleAuthProvider,
+ signInWithPopup,
+ onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
-  authDomain: "bd-top-up-7cc7b.firebaseapp.com",
-  projectId: "bd-top-up-7cc7b",
-  storageBucket: "bd-top-up-7cc7b.firebasestorage.app",
-  messagingSenderId: "106650467176",
-  appId: "1:106650467176:web:204865206e7a9e3ad2b4dd",
-  measurementId: "G-H6S8HE3CNV"
+ apiKey: "AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+ authDomain: "bd-top-up-7cc7b.firebaseapp.com",
+ projectId: "bd-top-up-7cc7b",
+ storageBucket: "bd-top-up-7cc7b.firebasestorage.app",
+ messagingSenderId: "106650467176",
+ appId: "1:106650467176:web:204865206e7a9e3ad2b4dd",
+ measurementId: "G-H6S8HE3CNV"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
-const loginBtn = document.querySelector("#loginPage #googleLoginBtn");
 
-loginBtn.addEventListener("click", async () => {
-  loginBtn.disabled = true;
-  try {
-    await signInWithPopup(auth, provider);
-  } catch (error) {
-    alert("Google Login Error: " + error.message);
-    loginBtn.disabled = false;
-  }
+const loginBtn = document.getElementById("googleLoginBtn");
+
+loginBtn.addEventListener("click", async function(){
+ loginBtn.disabled = true;
+
+ try{
+  await signInWithPopup(auth,provider);
+ }catch(error){
+  alert("Google Login Error: " + error.message);
+  loginBtn.disabled = false;
+ }
 });
 
-onAuthStateChanged(auth, (user) => {
-  document.body.classList.toggle("authenticated", !!user);
+onAuthStateChanged(auth,function(user){
+ document.body.classList.toggle("authenticated",!!user);
+ document.body.classList.add("auth-ready");
 });
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./pwabuilder-sw%20(2).js");
-  });
+if("serviceWorker" in navigator){
+ window.addEventListener("load",function(){
+  navigator.serviceWorker.register("./pwabuilder-sw%20(2).js")
+   .catch(function(error){
+    console.log("Service Worker Error:",error);
+   });
+ });
 }
 </script>
+
 </body>
  </html>
