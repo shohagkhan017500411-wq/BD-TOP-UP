@@ -304,126 +304,127 @@ body:not(.authenticated) > section {
  background:conic-gradient(
  #e94b63 0deg 60deg,
  #eaa43a 60deg 120deg,
- #229b76 120deg 180deg,
- #397bc7 180deg 240deg,
- #8654b8 240deg 300deg,
- #cf653b 300deg 360deg
- );
- position:relative;transition:transform 4.5s ease-out;
+ 
+
+  <style>
+#whatsappOffer{
+ position:fixed;
+ inset:0;
+ z-index:9500;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ background:#080d18ee;
 }
-.spin-label{
- position:absolute;color:white;font-weight:bold;
- font-size:11px;width:85px;
- left:50%;top:50%;text-align:center;
+.offer-box{
+ width:100%;
+ max-width:370px;
+ background:#10251d;
+ color:white;
+ border-radius:18px;
+ padding:22px;
+ text-align:center;
+ position:relative;
+ box-shadow:0 10px 35px #0007;
 }
-.spin-label:nth-child(1){transform:translate(-50%,-125px)}
-.spin-label:nth-child(2){transform:translate(40px,-55px)}
-.spin-label:nth-child(3){transform:translate(40px,35px)}
-.spin-label:nth-child(4){transform:translate(-50%,75px)}
-.spin-label:nth-child(5){transform:translate(-125px,35px)}
-.spin-label:nth-child(6){transform:translate(-125px,-55px)}
-#spinButton{
- background:#f5a623;color:#111;border:0;
- padding:13px 35px;border-radius:10px;
- font-size:17px;font-weight:bold;
+#closeOffer{
+ position:absolute;
+ right:12px;
+ top:10px;
+ border:0;
+ background:#e53935;
+ color:white;
+ border-radius:50%;
+ width:32px;
+ height:32px;
+ font-size:22px;
 }
-#spinResult{font-weight:bold;margin:12px 0}
+.offer-title{
+ color:#ffd54a;
+ font-size:25px;
+ font-weight:900;
+ margin:15px 0;
+}
+.offer-text{
+ font-size:15px;
+ line-height:1.8;
+ margin:15px 0;
+}
+.join-whatsapp{
+ display:block;
+ background:#25D366;
+ color:white;
+ padding:14px;
+ border-radius:10px;
+ text-decoration:none;
+ font-weight:bold;
+ margin-top:18px;
+}
+#skipOffer{
+ background:transparent;
+ color:#ddd;
+ border:0;
+ margin-top:16px;
+ padding:8px 20px;
+ font-size:14px;
+}
 </style>
 
-<div id="luckySpinPopup">
- <div class="spin-box">
-  <button id="closeSpin">×</button>
-  <h2>BD TOP UP</h2>
-  <h3>🎡 LUCKY SPIN</h3>
+<div id="whatsappOffer">
+ <div class="offer-box">
+  <button id="closeOffer">×</button>
 
-  <div style="position:relative">
-   <div style="position:absolute;z-index:2;top:-5px;left:50%;
-   transform:translateX(-50%);color:#e53935;font-size:30px">▼</div>
+  <div style="font-size:48px">💎</div>
 
-   <div class="spin-wheel" id="spinWheel">
-    <span class="spin-label">2X WEEKLY</span>
-    <span class="spin-label">156 টাকা উইকলি</span>
-    <span class="spin-label">ফ্রি WEEKLY</span>
-    <span class="spin-label">770 টাকা মান্থলি</span>
-    <span class="spin-label">39 টাকা Weekly Lite</span>
-    <span class="spin-label">ফ্রি MONTHLY G</span>
-   </div>
+  <div class="offer-title">
+   SPECIAL OFFER
   </div>
 
-  <button id="spinButton">🎡 স্পিন করুন</button>
-  <p id="spinResult">প্রতি সপ্তাহে একবার স্পিনের সুযোগ!</p>
+  <div class="offer-text">
+   💎 ফ্রিতে ডায়মন্ড পেতে এবং সকল নতুন আপডেট জানতে 📲 এখনই আমাদের WhatsApp গ্রুপে জয়েন করুন!
+   <br><br>
+   🎁 ফ্রি ডায়মন্ড • নতুন অফার • গুরুত্বপূর্ণ আপডেট
+  </div>
+
+  <a class="join-whatsapp"
+     href="https://chat.whatsapp.com/KnZsTx0dX8g2akUwupVUnt?s=cl&p=a&iam=2"
+     target="_blank"
+     rel="noopener">
+     🐸 JOIN WHATSAPP GROUP
+  </a>
+
+  <button id="skipOffer">SKIP / CLOSE</button>
  </div>
 </div>
 
 <script>
 (function(){
- const popup=document.getElementById("luckySpinPopup");
- const wheel=document.getElementById("spinWheel");
- const button=document.getElementById("spinButton");
- const result=document.getElementById("spinResult");
- const close=document.getElementById("closeSpin");
+ const popup=document.getElementById("whatsappOffer");
+ const close=document.getElementById("closeOffer");
+ const skip=document.getElementById("skipOffer");
+ let shown=false;
 
- const prizes=[
-  "2X WEEKLY",
-  "156 টাকা উইকলি",
-  "ফ্রি WEEKLY",
-  "770 টাকা মান্থলি",
-  "39 টাকা Weekly Lite",
-  "ফ্রি MONTHLY G"
- ];
-
- const KEY="bdtopup_weekly_spin";
- let ready=false;
-
- function showPopup(){
+ function showOffer(){
+  if(shown)return;
+  if(Date.now()<9000)return;
   if(!document.body.classList.contains("authenticated"))return;
-  if(Date.now()<Number(localStorage.getItem(KEY)||0)+7*24*60*60*1000){
-   result.textContent="আপনার এই সপ্তাহের স্পিন করা হয়ে গেছে!";
-   button.disabled=true;
-   button.textContent="পরের সপ্তাহে আবার আসুন";
-  }
+
+  shown=true;
   popup.style.display="flex";
  }
 
- function checkReady(){
-  if(ready)return;
-  if(Date.now()<9000)return;
-  if(document.body.classList.contains("authenticated")){
-   ready=true;
-   showPopup();
-  }
- }
-
- setTimeout(checkReady,9000);
- new MutationObserver(checkReady).observe(document.body,{
-  attributes:true,attributeFilter:["class"]
- });
-
  close.onclick=()=>popup.style.display="none";
+ skip.onclick=()=>popup.style.display="none";
 
- button.onclick=()=>{
-  const last=Number(localStorage.getItem(KEY)||0);
-  if(Date.now()<last+7*24*60*60*1000){
-   result.textContent="৭ দিন পূর্ণ হলে আবার স্পিন করতে পারবেন।";
-   button.disabled=true;
-   return;
-  }
+ setTimeout(showOffer,9000);
 
-  button.disabled=true;
-  const index=Math.floor(Math.random()*prizes.length);
-  const rotation=1800+((270-(index*60+30)+360)%360);
-  wheel.style.transform="rotate("+rotation+"deg)";
-
-  result.textContent="স্পিন হচ্ছে...";
-
-  setTimeout(()=>{
-   localStorage.setItem(KEY,String(Date.now()));
-   result.textContent="🎉 আপনার পুরস্কার: "+prizes[index];
-   button.textContent="স্পিন সম্পন্ন";
-  },4600);
- };
+ new MutationObserver(showOffer).observe(document.body,{
+  attributes:true,
+  attributeFilter:["class"]
+ });
 })();
- </script> 
+</script>
 <header style="display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left;padding:10px 15px;">
  <div class="logo" style="font-size:22px;">BD TOP UP</div>
 </header>
