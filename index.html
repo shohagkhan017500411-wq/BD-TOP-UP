@@ -259,14 +259,14 @@ body:not(.authenticated) > section {
 <script>
 (function () {
   if (sessionStorage.getItem("bdtopup_offer_seen") === "1") {
-    sessionStorage.removeItem("bdtopup_offer_seen");
+    document.body.classList.add("skip-intro");
     return;
   }
-
   setTimeout(function () {
     window.location.replace("offer.html");
   }, 10000);
 })();
+</script>
 </script>
 <!-- Opening animation -->
 <div id="intro">
