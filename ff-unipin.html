@@ -160,74 +160,211 @@ footer{text-align:center;padding:20px;color:#777}
 <footer>© 2026 BD TOP UP</footer>
 
 <script>
-let packageName='';
-let paymentName='';
-let orderId='';
-let packagePrice=0;
+let packageName = '';
+let paymentName = '';
+let orderId = '';
+let packagePrice = 0;
+let discountAmount = 0;
+let appliedVoucher = null;
 
-function hideAll(){
- ['mainPage','providerPage','invoicePage','reviewPage'].forEach(id=>{
+const VOUCHER_API =
+ 'https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/bd-topup-orders';
+
+function hideAll() {
+ ['mainPage','providerPage','invoicePage','reviewPage'].forEach(id => {
   document.getElementById(id).classList.add('hidden');
  });
 }
-function showMain(){
+
+function showMain() {
  hideAll();
  document.getElementById('mainPage').classList.remove('hidden');
  window.scrollTo(0,0);
 }
-function selectPackage(el,name,price){
- document.querySelectorAll('.package').forEach(x=>x.classList.remove('selected'));
- el.classList.add('selected');
- packageName=name;
- packagePrice=price;
- document.getElementById('selectedPackage').textContent='Package: '+name+' — ৳'+price;
+
+function updatePrice() {
+ const finalPrice = Math.max(0, packagePrice - discountAmount);
+
+ document.getElementById('originalPrice').textContent = packagePrice;
+ document.getElementById('discountPrice').textContent = discountAmount;
+ document.getElementById('finalPrice').textContent = finalPrice;
+
+ document.getElementById('selectedPackage').textContent =
+  packageName
+   ? 'Package: ' + packageName + ' — ৳' + finalPrice
+   : 'Package: Not selected';
 }
-function selectAuto(){
- paymentName='Auto Payment';
+
+function selectPackage(el,name,price) {
+ document.querySelectorAll('.package').forEach(x =>
+  x.classList.remove('selected')
+ );
+ el.classList.add('selected');
+
+ packageName = name;
+ packagePrice = Number(price);
+ discountAmount = 0;
+ appliedVoucher = null;
+
+ document.getElementById('voucherMessage').textContent =
+  'Package selected. Apply your voucher code.';
+
+ updatePrice();
+}
+
+async function applyVoucher() {
+ const code = document.getElementById('voucherCode')
+  .value.trim().toUpperCase();
+ const msg = document.getElementById('voucherMessage');
+
+ if (!packageName) {
+  msg.textContent = 'Please select a package first.';
+  return;
+ }
+
+ if (!code) {
+  msg.textContent = 'Enter Voucher Code.';
+  return;
+ }
+
+ msg.textContent = 'Checking voucher...';
+
+ try {
+  const response = await fetch(VOUCHER_API, {
+   method: 'POST',
+   headers: {'Content-Type':'application/json'},
+   body: JSON.stringify({
+    action: 'validate_voucher',
+    code: code
+   })
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.ok || !result.voucher) {
+   throw new Error(result.error || 'Invalid Voucher Code');
+  }
+
+  const voucher = result.voucher;
+  let discount = 0;
+
+  if (voucher.discount_type === 'percent') {
+   discount = packagePrice * Number(voucher.discount_value) / 100;
+  } else {
+   discount = Number(voucher.discount_value);
+  }
+
+  discountAmount = Math.min(
+   packagePrice,
+   Math.max(0, Math.floor(discount))
+  );
+
+  appliedVoucher = code;
+  updatePrice();
+
+  msg.textContent =
+   'Voucher Applied! You saved ৳' + discountAmount;
+
+ } catch (error) {
+  discountAmount = 0;
+  appliedVoucher = null;
+  updatePrice();
+  msg.textContent = error.message;
+ }
+}
+
+function removeVoucher() {
+ discountAmount = 0;
+ appliedVoucher = null;
+ document.getElementById('voucherCode').value = '';
+ document.getElementById('voucherMessage').textContent =
+  'Voucher removed.';
+ updatePrice();
+}
+
+function selectAuto() {
+ paymentName = 'Auto Payment';
  document.getElementById('autoCard').classList.add('selected');
  document.getElementById('walletCard').classList.remove('selected');
- document.getElementById('selectedMethod').textContent='Payment: Auto Payment';
- document.getElementById('selectedPayment').textContent='নির্বাচিত: Auto Payment';
+ document.getElementById('selectedMethod').textContent =
+  'Payment: Auto Payment';
+ document.getElementById('selectedPayment').textContent =
+  'Selected: Auto Payment';
 }
-function selectWallet(){
- paymentName='BD TOP UP Wallet';
+
+function selectWallet() {
+ paymentName = 'BD TOP UP Wallet';
  document.getElementById('walletCard').classList.add('selected');
  document.getElementById('autoCard').classList.remove('selected');
- document.getElementById('selectedMethod').textContent='Payment: '+paymentName;
- document.getElementById('selectedPayment').textContent='নির্বাচিত: Wallet';
+ document.getElementById('selectedMethod').textContent =
+  'Payment: ' + paymentName;
+ document.getElementById('selectedPayment').textContent =
+  'Selected: Wallet';
 }
-function buyNow(){
- const playerId=document.getElementById('playerId').value.trim();
- if(!playerId){alert('Player ID লিখুন');return;}
- if(!packageName){alert('একটি প্যাকেজ নির্বাচন করুন');return;}
- if(!paymentName){alert('পেমেন্ট পদ্ধতি নির্বাচন করুন');return;}
- if(paymentName==='BD TOP UP Wallet'){alert('Wallet সুবিধাটি এখনো চালু হয়নি');return;}
- sessionStorage.setItem('bdPlayerId',playerId);
- sessionStorage.setItem('bdPackage',packageName);
- sessionStorage.setItem('bdPrice',String(packagePrice));
+
+function buyNow() {
+ const playerId = document.getElementById('playerId').value.trim();
+
+ if (!playerId) {
+  alert('Enter Player ID');
+  return;
+ }
+
+ if (!packageName) {
+  alert('Select a package');
+  return;
+ }
+
+ if (!paymentName) {
+  alert('Select payment method');
+  return;
+ }
+
+ if (paymentName === 'BD TOP UP Wallet') {
+  alert('Wallet is not available yet.');
+  return;
+ }
+
+ sessionStorage.setItem('bdPlayerId', playerId);
+ sessionStorage.setItem('bdPackage', packageName);
+ sessionStorage.setItem(
+  'bdPrice',
+  String(Math.max(0, packagePrice - discountAmount))
+ );
+ sessionStorage.setItem('bdVoucher', appliedVoucher || '');
+
  hideAll();
  document.getElementById('providerPage').classList.remove('hidden');
  window.scrollTo(0,0);
 }
-function chooseProvider(provider){
- paymentName=provider;
- orderId='BD-'+Date.now().toString().slice(-8);
- document.getElementById('invoiceTitle').textContent=provider+' Payment Invoice';
- document.getElementById('invoiceId').textContent=orderId;
- document.getElementById('invoiceMethod').textContent=provider;
- document.getElementById('invoiceAmount').textContent='৳ '+packagePrice;
+
+function chooseProvider(provider) {
+ paymentName = provider;
+ orderId = 'BD-' + Date.now().toString().slice(-8);
+
+ document.getElementById('invoiceTitle').textContent =
+  provider + ' Payment Invoice';
+ document.getElementById('invoiceId').textContent = orderId;
+ document.getElementById('invoiceMethod').textContent = provider;
+ document.getElementById('invoiceAmount').textContent =
+  '৳ ' + Math.max(0, packagePrice - discountAmount);
+
  hideAll();
  document.getElementById('invoicePage').classList.remove('hidden');
  window.scrollTo(0,0);
 }
-function verifyPayment(){
- document.getElementById('reviewOrderId').textContent=orderId;
- document.getElementById('reviewPackage').textContent=packageName;
- document.getElementById('reviewMethod').textContent=paymentName;
+
+function verifyPayment() {
+ document.getElementById('reviewOrderId').textContent = orderId;
+ document.getElementById('reviewPackage').textContent = packageName;
+ document.getElementById('reviewMethod').textContent = paymentName;
+
  hideAll();
  document.getElementById('reviewPage').classList.remove('hidden');
  window.scrollTo(0,0);
 }
+
+updatePrice();
 </script>
 </body>
   </html>
