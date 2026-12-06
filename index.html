@@ -382,7 +382,10 @@ loginBtn.addEventListener("click", async () => {
     loginBtn.disabled = false;
     loginBtn.textContent = "Login with Google";
   }
-});
+ });
+</script>
+<script>
+if ("serviceWorker" in navigator) {
 
 onAuthStateChanged(auth, user => {
   if (user) {
