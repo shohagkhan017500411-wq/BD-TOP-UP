@@ -77,27 +77,28 @@ footer{text-align:center;padding:20px;color:#777}
  <section class="panel">
   <h2>৩. Select Payment Method</h2>
   <div class="payment-options"> 
-   <div class="voucher-box" style="margin:15px 0">
+   <button class="payment-card" id="autoCard" onclick="selectAuto()">
+  <span class="payment-name">Auto Payment</span>
+  <div class="payment-logos">
+    <span class="brand-logo bkash-logo">bKash</span>
+    <span class="brand-logo nagad-logo">Nagad</span>
+    <span class="brand-logo rocket-logo">Rocket</span>
+  </div>
+</button>
+
+<button class="payment-card" id="walletCard" onclick="selectWallet()">
+  <span style="font-size:25px">👛</span>
+  <span class="payment-name">BD Taka Payment</span>
+  <strong>৳ 0.00</strong>
+</button>
+
+<div class="voucher-box" style="margin:15px 0">
   <h3>🎟️ Voucher Code</h3>
   <input id="voucherCode" placeholder="Enter Voucher Code">
   <button onclick="applyVoucher()">Apply Code</button>
   <button onclick="removeVoucher()">Remove</button>
   <p id="voucherMessage"></p>
-   </div>
-   <button class="payment-card" id="autoCard" onclick="selectAuto()">
-    <span class="payment-name">Auto Payment</span>
-    <div class="payment-logos">
-     <span class="brand-logo bkash-logo">bKash</span>
-     <span class="brand-logo nagad-logo">Nagad</span>
-     <span class="brand-logo rocket-logo">Rocket</span>
-    </div>
-   </button>
-   <button class="payment-card" id="walletCard" onclick="selectWallet()">
-    <span style="font-size:25px">👛</span>
-    <span class="payment-name">BD TOP UP</span>
-    <strong>৳ 0.00</strong>
-   </button>
-  </div> 
+</div>
 <p>Original Price: ৳<span id="originalPrice">0</span></p>
 <p>Discount: ৳<span id="discountPrice">0</span></p>
 <p><b>Final Price: ৳<span id="finalPrice">0</span></b></p>
