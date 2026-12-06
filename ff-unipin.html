@@ -76,7 +76,14 @@ footer{text-align:center;padding:20px;color:#777}
 
  <section class="panel">
   <h2>৩. Select Payment Method</h2>
-  <div class="payment-options">
+  <div class="payment-options"> 
+   <div class="voucher-box" style="margin:15px 0">
+  <h3>🎟️ Voucher Code</h3>
+  <input id="voucherCode" placeholder="Enter Voucher Code">
+  <button onclick="applyVoucher()">Apply Code</button>
+  <button onclick="removeVoucher()">Remove</button>
+  <p id="voucherMessage"></p>
+   </div>
    <button class="payment-card" id="autoCard" onclick="selectAuto()">
     <span class="payment-name">Auto Payment</span>
     <div class="payment-logos">
