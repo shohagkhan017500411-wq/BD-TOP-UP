@@ -374,7 +374,7 @@ const userInfo = document.getElementById("userInfo");
 loginBtn.addEventListener("click", async () => {
   loginBtn.disabled = true;
   loginBtn.textContent = "Please wait...";
-
+</script>
   try {
     await signInWithPopup(auth, provider);
   } catch (error) {
