@@ -435,7 +435,66 @@ window.confirmDiamondDemo = function() {
   }
 
   message.innerText =
-    "ডেমো কনফার্মেশন হয়েছে। বাস্তবে ডায়মন্ড পাঠানো হয়নি।";
+   "ডেমো কনফার্মেশন হয়েছে। বাস্তবে ডায়মন্ড পাঠানো হয়নি।";
+};  
+  window.loadVouchers = async function() {
+  const box = document.getElementById("voucherList");
+  if (!box) return;
+
+  box.innerHTML = "Loading...";
+
+  try {
+    const r = await callOrdersApi("admin_voucher_list");
+    box.innerHTML = (r.vouchers || []).map(v => `
+      <div class="card">
+        <b>${escapeOrderText(v.code)}</b>
+        <p class="muted">
+          Discount: ${escapeOrderText(v.discount_value)}
+          ${v.discount_type === "percent" ? "%" : "৳"}<br>
+          Status: ${v.active ? "Active" : "Inactive"}
+        </p>
+        <button onclick="toggleVoucher('${v.id}',${!v.active})">
+          ${v.active ? "Deactivate" : "Activate"}
+        </button>
+      </div>
+    `).join("") || "No Voucher Codes";
+  } catch(e) {
+    box.textContent = "Error: " + e.message;
+  }
+};
+
+window.createVoucher = async function() {
+  const code = document.getElementById("voucherCode").value.trim().toUpperCase();
+  const discount_type = document.getElementById("voucherType").value;
+  const discount_value = Number(document.getElementById("voucherValue").value);
+  const msg = document.getElementById("voucherMessage");
+
+  if (!/^[A-Z0-9_-]{3,32}$/.test(code) || !discount_value ||
+      discount_value <= 0 ||
+      (discount_type === "percent" && discount_value > 100)) {
+    msg.textContent = "Invalid Code or Discount";
+    return;
+  }
+
+  msg.textContent = "Creating...";
+  try {
+    await callOrdersApi("admin_voucher_create", {
+      code, discount_type, discount_value
+    });
+    msg.textContent = "Voucher Created Successfully";
+    loadVouchers();
+  } catch(e) {
+    msg.textContent = "Error: " + e.message;
+  }
+};
+
+window.toggleVoucher = async function(id, active) {
+  try {
+    await callOrdersApi("admin_voucher_toggle", {id, active});
+    loadVouchers();
+  } catch(e) {
+    alert(e.message);
+  }
 };
   </script>
 </body>
