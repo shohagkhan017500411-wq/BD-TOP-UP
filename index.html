@@ -189,7 +189,35 @@ header{position:relative}
   line-height: 1.8;
   font-size: 14px;
   margin-top: 22px;
-  } 
+  }  
+  #loginPage .google-login {
+  position: static;
+  width: 100%;
+  max-width: 320px;
+  background: white;
+  color: #222;
+  border: 0;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.google-g {
+  font-size: 25px;
+  font-weight: bold;
+  color: #4285f4;
+}
+
+body:not(.authenticated) #loginPage {
+  display: flex;
+}
+
+body:not(.authenticated) > header,
+body:not(.authenticated) > main,
+body:not(.authenticated) > nav,
+body:not(.authenticated) > section {
+  display: none !important;
+}
  </style> 
 
 </head>
