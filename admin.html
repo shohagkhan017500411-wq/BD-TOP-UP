@@ -339,7 +339,30 @@ window.updateOrderStatus = async function(id, status) {
     loadAdminOrders(name);
     return;
   }
+if (name === "Voucher Codes") {
+  document.getElementById("pageContent").innerHTML = `
+    <h3>🎟️ Voucher Codes</h3>
+    <div class="card">
+      <label>Voucher Code</label>
+      <input id="voucherCode" placeholder="যেমন BD10">
 
+      <p>Discount Type</p>
+      <select id="voucherType" style="width:100%;padding:12px">
+        <option value="fixed">Fixed Amount (৳)</option>
+        <option value="percent">Percentage (%)</option>
+      </select>
+
+      <p>Discount Value</p>
+      <input id="voucherValue" type="number" placeholder="যেমন 10">
+
+      <button style="margin-top:12px" onclick="createVoucher()">Create Voucher</button>
+      <p id="voucherMessage" class="muted"></p>
+    </div>
+    <div id="voucherList"></div>
+  `;
+  loadVouchers();
+  return;
+}
   if (name === "Diamond Delivery") {
     document.getElementById("pageContent").innerHTML = `
       <h3>💎 Diamond Delivery</h3>
