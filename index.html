@@ -389,7 +389,7 @@ onAuthStateChanged(auth, user => {
     loginBtn.style.display = "none";
     userInfo.innerHTML = "Welcome, " + user.displayName +
       ' <button id="logoutBtn">Logout</button>';
-
+</script>
     document.getElementById("logoutBtn").onclick = async () => {
       await signOut(auth);
     };
