@@ -239,11 +239,10 @@ header{position:relative}
   font-size: 25px;
   font-weight: bold;
   color: #4285f4;
-}
 
-body:not(.authenticated) #loginPage {
+ body.auth-ready:not(.authenticated) #loginPage {
   display: flex;
-}
+  }
 
 body:not(.authenticated) > header,
 body:not(.authenticated) > main,
