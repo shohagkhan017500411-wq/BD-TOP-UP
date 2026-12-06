@@ -170,7 +170,9 @@ nav a{
 @keyframes introOut{
  to{opacity:0;visibility:hidden;pointer-events:none}
 }
-
+body.skip-intro #intro{
+  display:none !important;
+  }
 @media(min-width:600px){
  .grid{grid-template-columns:repeat(3,1fr)}
  .game img{height:155px}
