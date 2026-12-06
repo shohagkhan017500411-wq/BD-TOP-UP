@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -158,7 +158,10 @@ footer{
  flex-direction:column;
  overflow:hidden;
  background:radial-gradient(ellipse at center,#480909,#100204 55%,#020203);
- animation:introOut 1s ease 9s forwards;
+}
+
+#intro.hidden{
+ display:none!important;
 }
 
 .intro-logo{
@@ -225,17 +228,7 @@ footer{
  to{opacity:1;transform:translateY(0)}
 }
 
-@keyframes introOut{
- to{opacity:0;visibility:hidden;pointer-events:none}
-}
-
-/* Offer already seen: skip animation */
-
-body.skip-intro #intro{
- display:none !important;
-}
-
-/* Login page */
+/* Login Page */
 
 #loginPage{
  position:fixed;
@@ -283,6 +276,11 @@ body.skip-intro #intro{
  border-radius:10px;
  font-size:16px;
  font-weight:bold;
+ cursor:pointer;
+}
+
+#loginPage .google-login:disabled{
+ opacity:.6;
 }
 
 .google-g{
@@ -291,10 +289,14 @@ body.skip-intro #intro{
  color:#4285f4;
 }
 
-/* Authentication visibility */
+/* Page Visibility */
 
 body:not(.auth-ready) #siteContent{
- display:none !important;
+ display:none!important;
+}
+
+body.auth-ready:not(.authenticated) #siteContent{
+ display:none!important;
 }
 
 body.auth-ready.authenticated #siteContent{
@@ -302,11 +304,7 @@ body.auth-ready.authenticated #siteContent{
 }
 
 body.auth-ready.authenticated #loginPage{
- display:none;
-}
-
-body.auth-ready:not(.authenticated) #siteContent{
- display:none !important;
+ display:none!important;
 }
 
 body.auth-ready:not(.authenticated) #loginPage{
@@ -322,25 +320,7 @@ body.auth-ready:not(.authenticated) #loginPage{
 
 <body>
 
-<!-- Offer and animation control -->
-<script>
-(function(){
- const offerSeen =
-   sessionStorage.getItem("bdtopup_offer_seen") === "1";
-
- if(offerSeen){
-   document.body.classList.add("skip-intro");
-   return;
- }
-
- setTimeout(function(){
-   sessionStorage.setItem("bdtopup_offer_seen","1");
-   window.location.replace("offer.html");
- },10000);
-})();
-</script>
-
-<!-- Opening animation -->
+<!-- Opening Animation -->
 <div id="intro">
  <div class="intro-glow"></div>
 
@@ -360,29 +340,29 @@ body.auth-ready:not(.authenticated) #loginPage{
  </div>
 </div>
 
-<!-- Login page -->
+<!-- Login Page -->
 <div id="loginPage">
 
  <img src="launchericon-512x512.png"
       alt="BD TOP UP Logo"
       class="login-logo">
 
- <h2>Google দিয়ে লগইন করুন</h2>
+ <h2>Sign in with Google</h2>
 
  <button id="googleLoginBtn" class="google-login">
   <span class="google-g">G</span>
-  Google দিয়ে লগইন করুন
+  Continue with Google
  </button>
 
  <p class="login-description">
-  BD TOP UP-এ স্বাগতম! আপনার Google অ্যাকাউন্ট দিয়ে
-  নিরাপদে লগইন করুন। সহজে পছন্দের সার্ভিস অর্ডার করুন,
-  অর্ডারের অবস্থা দেখুন এবং আপনার অ্যাকাউন্ট পরিচালনা করুন।
+  Welcome to BD TOP UP! Sign in securely with your Google
+  account. Order your favorite services, track your orders,
+  and manage your account easily.
  </p>
 
 </div>
 
-<!-- Main website -->
+<!-- Main Website -->
 <div id="siteContent">
 
 <header style="display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left;padding:10px 15px;">
@@ -408,11 +388,11 @@ body.auth-ready:not(.authenticated) #loginPage{
 ">
  <div>
   <strong>ADVERTISEMENT</strong>
-  <p style="margin:6px 0;">বিজ্ঞাপনের জায়গা</p>
+  <p style="margin:6px 0;">Advertisement Space</p>
  </div>
 </div>
 
-<!-- Five top boxes -->
+<!-- Five Top Boxes -->
 <div class="flower-wallpaper">
  <span style="width:48px;height:48px;border:1px solid #ddd;border-radius:10px;display:flex;align-items:center;justify-content:center;">🌚</span>
  <span style="width:48px;height:48px;border:1px solid #ddd;border-radius:10px;display:flex;align-items:center;justify-content:center;">🌚</span>
@@ -437,7 +417,7 @@ body.auth-ready:not(.authenticated) #loginPage{
 
  <div class="game" onclick="openGame('Free Fire - 200 Like')">
   <img src="images/Screenshot_2026_1204_002916.png" alt="Free Fire Like">
-  <h3>Free Fire - 200 Like প্রতিদিন</h3>
+  <h3>Free Fire - 200 Likes Daily</h3>
  </div>
 
  <div class="game" onclick="openGame('New Level Up Pass')">
@@ -470,17 +450,16 @@ body.auth-ready:not(.authenticated) #loginPage{
 <section class="panel">
  <h2>About BD TOP UP</h2>
  <p>
-  BD TOP UP হলো একটি অনলাইন গেম টপ-আপ প্ল্যাটফর্ম।
-  এখানে Free Fire, PUBG MOBILE এবং অন্যান্য জনপ্রিয়
-  গেমের টপ-আপ ও গেমিং সার্ভিস পাওয়া যাবে।
-  সহজ ব্যবহার, সুন্দর ডিজাইন এবং নির্ভরযোগ্য সেবা
-  দেওয়াই আমাদের লক্ষ্য।
+  BD TOP UP is an online game top-up platform.
+  We aim to provide Free Fire and other popular gaming
+  top-up services with a simple experience, attractive
+  design, and reliable service.
  </p>
 </section>
 
 </main>
 
-<!-- Bottom navigation -->
+<!-- Bottom Navigation -->
 <nav>
  <a href="#home">⌂<br>Home</a>
  <a href="orders.html">▣<br>Orders</a>
@@ -502,7 +481,7 @@ body.auth-ready:not(.authenticated) #loginPage{
 
 <script>
 function openGame(name){
- alert(name+' — বিস্তারিত পেজ শিগগিরই তৈরি হবে।');
+ alert(name + " — Details page coming soon.");
 }
 </script>
 
@@ -531,24 +510,70 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 
+const intro = document.getElementById("intro");
 const loginBtn = document.getElementById("googleLoginBtn");
 
-loginBtn.addEventListener("click", async function(){
+let currentUser = null;
+let authReady = false;
+let introFinished = false;
+let redirectingToOffer = false;
+
+const offerSeen =
+ sessionStorage.getItem("bdtopup_offer_seen") === "1";
+
+/* Skip intro if offer was already viewed in this session */
+if(offerSeen){
+ intro.classList.add("hidden");
+ introFinished = true;
+}else{
+ setTimeout(function(){
+  intro.classList.add("hidden");
+  introFinished = true;
+  continueApp();
+ },10000);
+}
+
+/* Continue only after Firebase and intro are ready */
+function continueApp(){
+ if(!authReady || !introFinished) return;
+
+ if(currentUser){
+  document.body.classList.add("authenticated");
+
+  if(!offerSeen && !redirectingToOffer){
+   redirectingToOffer = true;
+   sessionStorage.setItem("bdtopup_offer_seen","1");
+   window.location.replace("offer.html");
+  }
+ }else{
+  document.body.classList.remove("authenticated");
+ }
+
+ document.body.classList.add("auth-ready");
+}
+
+/* Google Login */
+loginBtn.addEventListener("click",async function(){
  loginBtn.disabled = true;
+ loginBtn.textContent = "Signing in...";
 
  try{
   await signInWithPopup(auth,provider);
  }catch(error){
   alert("Google Login Error: " + error.message);
   loginBtn.disabled = false;
+  loginBtn.innerHTML = '<span class="google-g">G</span> Continue with Google';
  }
 });
 
+/* Firebase Login Status */
 onAuthStateChanged(auth,function(user){
- document.body.classList.toggle("authenticated",!!user);
- document.body.classList.add("auth-ready");
+ currentUser = user;
+ authReady = true;
+ continueApp();
 });
 
+/* Service Worker */
 if("serviceWorker" in navigator){
  window.addEventListener("load",function(){
   navigator.serviceWorker.register("./pwabuilder-sw%20(2).js")
