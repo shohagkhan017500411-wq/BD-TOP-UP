@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD TOP UP Supplier API</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:white;font-family:Arial,sans-serif}
+header{background:#142139;padding:18px;color:#ffd34e;font-weight:bold}
+main{max-width:720px;margin:auto;padding:16px}
+.card{background:#172640;padding:18px;border-radius:13px;margin:14px 0}
+button{border:0;border-radius:9px;padding:13px 16px;background:#ffd34e;color:#111;font-weight:bold;margin:6px 6px 6px 0}
+button:disabled{opacity:.5}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#08101d;padding:14px;border-radius:9px;color:#bce4ff}
+.muted{color:#aab8ce;line-height:1.5}
+</style>
+</head>
+<body>
+
+<header>BD TOP UP — Supplier API Check</header>
+
+<main>
+<section class="card">
+<h2>Admin Google Login</h2>
+<p class="muted">অনুমোদিত Admin অ্যাকাউন্ট দিয়ে লগইন করো।</p>
+<button id="login">Login with Google</button>
+<button id="logout" hidden>Logout</button>
+<p id="authStatus" class="muted">লগইন করা হয়নি।</p>
+</section>
+
+<section class="card">
+<h3>FreFireTopup API Check</h3>
+<p class="muted">শুধু Wallet Balance ও Products দেখা যাবে। কোনো অর্ডার তৈরি হবে না।</p>
+<button id="balance" disabled>Check Balance</button>
+<button id="products" disabled>Load Products</button>
+<p id="resultStatus" class="muted"></p>
+<pre id="output">ফলাফল এখানে দেখা যাবে।</pre>
+</section>
+
+<p class="muted">API Key এই ফাইলে নেই। এটি Supabase Secret থেকে সার্ভারে ব্যবহৃত হয়।</p>
+</main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+getAuth,GoogleAuthProvider,signInWithPopup,
+onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+authDomain:"bd-top-up-7cc7b.firebaseapp.com",
+projectId:"bd-top-up-7cc7b",
+storageBucket:"bd-top-up-7cc7b.firebasestorage.app",
+messagingSenderId:"106650467176",
+appId:"1:106650467176:web:204865206e7a9e3ad2b4dd"
+};
+
+const ADMIN_EMAIL="shohagkhan017500411@gmail.com";
+const ENDPOINT="https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/frefiretopup-readonly";
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const provider=new GoogleAuthProvider();
+
+const login=document.getElementById("login");
+const logout=document.getElementById("logout");
+const balance=document.getElementById("balance");
+const products=document.getElementById("products");
+const authStatus=document.getElementById("authStatus");
+const resultStatus=document.getElementById("resultStatus");
+const output=document.getElementById("output");
+
+login.onclick=async()=>{
+try{
+authStatus.textContent="লগইন হচ্ছে...";
+await signInWithPopup(auth,provider);
+}catch(e){
+authStatus.textContent="Login Error: "+e.message;
+}
+};
+
+logout.onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,user=>{
+const allowed=!!user &&
+(user.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase() &&
+user.emailVerified;
+
+if(user&&!allowed){
+signOut(auth);
+authStatus.textContent="এই অ্যাকাউন্টের Admin অনুমতি নেই।";
+return;
+}
+
+authStatus.textContent=allowed?
+"Logged in: "+user.email:"লগইন করা হয়নি।";
+
+login.hidden=allowed;
+logout.hidden=!allowed;
+balance.disabled=!allowed;
+products.disabled=!allowed;
+});
+
+async function check(action){
+try{
+const user=auth.currentUser;
+if(!user)throw new Error("প্রথমে Admin Login করো।");
+
+resultStatus.textContent="তথ্য আনা হচ্ছে...";
+balance.disabled=true;
+products.disabled=true;
+
+const token=await user.getIdToken();
+
+const response=await fetch(ENDPOINT,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+token
+},
+body:JSON.stringify({action})
+});
+
+const data=await response.json().catch(()=>({
+error:"Invalid server response"
+}));
+
+output.textContent=JSON.stringify(data,null,2);
+
+if(!response.ok)
+throw new Error(data.error||"HTTP "+response.status);
+
+if(data.ok===false)
+throw new Error("Supplier API error: HTTP "+data.supplier_status);
+
+resultStatus.textContent="সফলভাবে তথ্য পাওয়া গেছে।";
+
+}catch(e){
+resultStatus.textContent="সমস্যা: "+e.message;
+}finally{
+const user=auth.currentUser;
+const allowed=!!user &&
+(user.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase();
+
+balance.disabled=!allowed;
+products.disabled=!allowed;
+}
+}
+
+balance.onclick=()=>check("balance");
+products.onclick=()=>check("products");
+</script>
+</body>
+</html>
