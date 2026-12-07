@@ -1,195 +1,154 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rocket Payment - BD TOP UP</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#f2f4f8;
- font-family:Arial,sans-serif;
- color:#172033;
-}
-.header{
- background:#8b168f;
- color:white;
- text-align:center;
- padding:20px;
- border-radius:0 0 20px 20px;
-}
-.logo{
- width:115px;
- height:65px;
- object-fit:contain;
- background:white;
- border-radius:10px;
- padding:5px;
-}
-.container{
- max-width:450px;
- margin:20px auto;
- padding:15px;
-}
-.card{
- background:white;
- padding:20px;
- border-radius:15px;
- box-shadow:0 3px 14px #0001;
-}
-h2{
- text-align:center;
- color:#8b168f;
-}
-.amount{
- text-align:center;
- color:#8b168f;
- font-size:32px;
- font-weight:bold;
- margin:20px 0;
-}
-label{
- display:block;
- font-weight:bold;
- margin-top:18px;
-}
-.number{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:8px;
- background:#f4f4f4;
- padding:12px;
- border-radius:9px;
- margin-top:8px;
-}
+body{margin:0;background:#f2f4f8;font-family:Arial,sans-serif;color:#172033}
+.header{background:#8b168f;color:white;text-align:center;padding:20px;border-radius:0 0 20px 20px}
+.logo{width:115px;height:65px;margin:auto;display:flex;align-items:center;justify-content:center;background:white;border-radius:10px;color:#8b168f;font-size:25px;font-weight:bold}
+.container{max-width:450px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:15px;box-shadow:0 3px 14px #0001}
+h2{text-align:center;color:#8b168f}
+.amount{text-align:center;color:#8b168f;font-size:32px;font-weight:bold;margin:20px 0}
+label{display:block;font-weight:bold;margin-top:18px}
+.number{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f4f4f4;padding:12px;border-radius:9px;margin-top:8px}
 .number strong{font-size:19px}
-.copy{
- border:0;
- background:#8b168f;
- color:white;
- padding:10px 15px;
- border-radius:8px;
- font-weight:bold;
-}
-input{
- width:100%;
- padding:14px;
- border:1px solid #ccc;
- border-radius:9px;
- font-size:16px;
- margin-top:8px;
-}
-.primary{
- width:100%;
- border:0;
- border-radius:10px;
- padding:15px;
- background:#8b168f;
- color:white;
- font-size:17px;
- font-weight:bold;
- margin-top:20px;
-}
-.back{
- width:100%;
- border:0;
- border-radius:10px;
- padding:13px;
- background:#555;
- color:white;
- font-size:15px;
- margin-top:10px;
-}
-.note{
- color:#777;
- font-size:12px;
- line-height:1.6;
- margin-top:16px;
-}
+button{border:0;border-radius:9px;padding:13px;cursor:pointer;font-weight:bold}
+.copy,.primary{background:#8b168f;color:white}
+input{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;font-size:16px;margin-top:8px}
+.primary,.back{width:100%;padding:15px;font-size:16px;margin-top:20px}
+.back{background:#555;color:white;margin-top:10px}
+.note{color:#777;font-size:12px;line-height:1.6;margin-top:16px}
+.status{text-align:center;color:#8b168f;font-weight:bold;margin-top:15px}
+.hidden{display:none}
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 </head>
-
 <body>
-
 <div class="header">
- <div class="logo" style="margin:auto;display:flex;align-items:center;justify-content:center;color:#8b168f;font-size:25px;font-weight:bold">
-  ROCKET
- </div>
- <h2 style="color:white">Rocket Payment</h2>
+<div class="logo">ROCKET</div>
+<h2 style="color:white">Rocket Payment</h2>
 </div>
+<div class="container"><div class="card">
+<h2 id="heading">Payment Amount</h2>
+<div class="amount" id="amount">৳ 0</div>
 
-<div class="container">
-<div class="card">
-
- <h2>Payment Amount</h2>
- <div class="amount" id="amount">৳ 0</div>
-
- <label>Rocket Number</label>
- <div class="number">
-  <strong id="paymentNumber">01793798125</strong>
-  <button class="copy" onclick="copyNumber()">COPY</button>
- </div>
-
- <label>Transaction ID</label>
- <input id="trx" type="text" placeholder="Enter Transaction ID">
-
- <button class="primary" onclick="confirmOrder()">
-  CONFIRM ORDER
- </button>
-
- <button class="back" onclick="location.href='add-money.html'">
-  BACK
- </button>
-
- <p class="note" id="message">
- Demo interface only. No payment will be processed.
- Do not send money.
- </p>
-
+<div id="numberArea">
+<label>Rocket Number</label>
+<div class="number">
+<strong id="paymentNumber">01793798125</strong>
+<button class="copy" onclick="copyNumber()">COPY</button>
 </div>
 </div>
+
+<label id="referenceLabel">Transaction ID</label>
+<input id="trx" type="text" placeholder="Enter Transaction ID" maxlength="100">
+
+<div id="loginMessage" class="hidden">
+<p>Please login with Google to submit your demo request.</p>
+<button class="primary" onclick="googleLogin()">Continue with Google</button>
+</div>
+
+<button class="primary" id="confirmButton" onclick="confirmOrder()">CONFIRM ORDER</button>
+<button class="back" onclick="location.href='add-money.html'">BACK</button>
+<p class="note" id="message"> interface only. No payment will be processed. Do not send money.</p>
+<div class="status" id="status"></div>
+</div></div>
 
 <script>
-const params = new URLSearchParams(location.search);
+const firebaseConfig={
+ apiKey:"AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+ authDomain:"bd-top-up-7cc7b.firebaseapp.com",
+ projectId:"bd-top-up-7cc7b",
+ storageBucket:"bd-top-up-7cc7b.firebasestorage.app",
+ messagingSenderId:"106650467176",
+ appId:"1:106650467176:web:204865206e7a9e3ad2b4dd",
+ measurementId:"G-H6S8HE3CNV"
+};
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 
-const amount =
- params.get("price") ||
- sessionStorage.getItem("bdWalletTopupAmount") ||
- "0";
+const params=new URLSearchParams(location.search);
+const walletAmount=sessionStorage.getItem("bdWalletTopupAmount");
+const walletMode=walletAmount!==null;
+const amount=params.get("price")||walletAmount||"0";
+document.getElementById("amount").textContent="৳ "+Number(amount).toLocaleString("en-IN");
 
-document.getElementById("amount").textContent =
- "৳ " + Number(amount).toLocaleString("en-IN");
+if(walletMode){
+ document.getElementById("heading").textContent="Add Money Request";
+ document.getElementById("numberArea").classList.add("hidden");
+ document.getElementById("referenceLabel").textContent="Demo Reference";
+ document.getElementById("trx").placeholder="Enter a demo reference";
+ document.getElementById("message").textContent=
+ "Demo only. Do not send money. This creates a pending demo request only. No real payment or wallet credit is made.";
+}
 
 function copyNumber(){
- const number =
-  document.getElementById("paymentNumber").textContent;
-
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(number)
-   .then(()=>alert("Number copied!"))
-   .catch(()=>alert("Copy failed. Please copy manually."));
- }else{
-  alert("Please copy manually: "+number);
- }
+ const number=document.getElementById("paymentNumber").textContent;
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(number).then(()=>alert("Number copied!")).catch(()=>alert("Copy failed."));
+ }else alert("Please copy manually: "+number);
 }
-
-function confirmOrder(){
- const trx = document.getElementById("trx").value.trim();
- const message = document.getElementById("message");
-
- if(!trx){
-  message.textContent = "Please enter Transaction ID.";
+function getUser(){
+ const auth=firebase.auth();
+ if(auth.currentUser)return Promise.resolve(auth.currentUser);
+ return new Promise(resolve=>{
+  const unsub=auth.onAuthStateChanged(user=>{unsub();resolve(user);});
+ });
+}
+async function createWalletRequest(user,reference){
+ const token=await user.getIdToken();
+ const response=await fetch("https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/bd-topup-orders",{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+  body:JSON.stringify({
+   action:"create_wallet_topup_request",
+   amount:Number(amount),
+   payment_method:"Rocket",
+   transaction_reference:reference
+  })
+ });
+ const result=await response.json();
+ if(!response.ok||!result.ok)throw new Error(result.error||"Request could not be created");
+ document.getElementById("status").textContent="Demo request submitted. Status: Pending. Redirecting...";
+ sessionStorage.removeItem("bdWalletTopupAmount");
+ setTimeout(()=>location.href="orders.html",1500);
+}
+let busy=false;
+async function confirmOrder(){
+ if(busy)return;
+ const reference=document.getElementById("trx").value.trim();
+ const status=document.getElementById("status");
+ if(!reference){status.textContent=walletMode?"Enter a demo reference.":"Please enter Transaction ID.";return;}
+ if(!Number.isFinite(Number(amount))||Number(amount)<=0){status.textContent="Invalid amount. Go back and enter a valid amount.";return;}
+ if(!walletMode){
+  status.textContent="Demo only: no payment was verified and no order was submitted.";
   return;
  }
-
- message.textContent =
-  "Demo only: no payment was verified and no order was submitted.";
+ busy=true;document.getElementById("confirmButton").disabled=true;
+ try{
+  const user=await getUser();
+  if(!user){
+   document.getElementById("loginMessage").classList.remove("hidden");
+   status.textContent="Please login with Google.";
+   busy=false;document.getElementById("confirmButton").disabled=false;return;
+  }
+  await createWalletRequest(user,reference);
+ }catch(error){
+  status.textContent="Request failed: "+error.message;
+  busy=false;document.getElementById("confirmButton").disabled=false;
+ }
+}
+async function googleLogin(){
+ try{
+  await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());
+  document.getElementById("loginMessage").classList.add("hidden");
+  busy=false;await confirmOrder();
+ }catch(error){document.getElementById("status").textContent="Google Login failed: "+error.message;}
 }
 </script>
-
 </body>
 </html>
