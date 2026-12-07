@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -69,49 +68,67 @@ Admin Dashboard Demo — Wallet Credit is for demo use only.
 
 <h3>Admin Menu</h3>
 <div class="grid">
+
 <div class="option" onclick="showPage('Dashboard')">
 <div class="ico">📊</div><h3>Dashboard</h3>
 </div>
+
 <div class="option" onclick="showPage('New Orders')">
 <div class="ico">🛒</div><h3>New Orders</h3>
 </div>
+
 <div class="option" onclick="showPage('Pending Orders')">
 <div class="ico">⏳</div><h3>Pending Orders</h3>
 </div>
+
 <div class="option" onclick="showPage('Payment Verification')">
 <div class="ico">💳</div><h3>Payment Verification</h3>
-</div> 
-  <div class="option" onclick="showPage('Supplier Products')">
-  <div class="ico">📦</div>
-  <h3>Supplier Products</h3>
-  </div>
+</div>
+
+<div class="option" onclick="showPage('Supplier Approval Queue')">
+<div class="ico">🛡️</div><h3>Supplier Approval Queue</h3>
+</div>
+
+<div class="option" onclick="showPage('Supplier Products')">
+<div class="ico">📦</div><h3>Supplier Products</h3>
+</div>
+
 <div class="option" onclick="showPage('Diamond Delivery')">
 <div class="ico">💎</div><h3>Diamond Delivery</h3>
 </div>
+
 <div class="option" onclick="showPage('Processing Orders')">
 <div class="ico">🔄</div><h3>Processing Orders</h3>
 </div>
+
 <div class="option" onclick="showPage('Completed Orders')">
 <div class="ico">✅</div><h3>Completed Orders</h3>
 </div>
+
 <div class="option" onclick="showPage('Customers')">
 <div class="ico">👥</div><h3>Customers</h3>
 </div>
+
 <div class="option" onclick="showPage('Sales Report')">
 <div class="ico">📈</div><h3>Sales Report</h3>
 </div>
+
 <div class="option" onclick="showPage('Add Money Requests')">
 <div class="ico">➕</div><h3>Add Money Requests</h3>
 </div>
+
 <div class="option" onclick="showPage('Send Money')">
 <div class="ico">💰</div><h3>Send Money</h3>
 </div>
+
 <div class="option" onclick="showPage('Voucher Codes')">
 <div class="ico">🎟️</div><h3>Voucher Codes</h3>
 </div>
+
 <div class="option" onclick="showPage('Settings')">
 <div class="ico">⚙️</div><h3>Settings</h3>
 </div>
+
 </div>
 
 <section class="card" id="pageContent" style="margin-top:18px">
@@ -180,528 +197,511 @@ logoutBtn.style.display="block";
 document.getElementById("adminEmail").textContent="Admin: "+user.email;
 });
 
-const ORDERS_API = "https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/bd-topup-orders";
+const ORDERS_API="https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/bd-topup-orders";
 
-function escapeOrderText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, ch => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[ch]));
+function escapeOrderText(value){
+return String(value??"").replace(/[&<>"']/g,ch=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[ch]));
 }
 
-async function callOrdersApi(action, extra = {}) {
-  const user = auth.currentUser;
+async function callOrdersApi(action,extra={}){
+const user=auth.currentUser;
+if(!user)throw new Error("প্রথমে Admin Google Login করুন।");
 
-  if (!user) throw new Error("প্রথমে Admin Google Login করুন।");
+const token=await user.getIdToken();
 
-  const token = await user.getIdToken();
+const response=await fetch(ORDERS_API,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+token
+},
+body:JSON.stringify({action,...extra})
+});
 
-  const response = await fetch(ORDERS_API, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": "Bearer " + token
-    },
-    body: JSON.stringify({ action, ...extra })
-  });
+const result=await response.json().catch(()=>({}));
 
-  const result = await response.json().catch(() => ({}));
-
-  if (!response.ok || !result.ok) {
-    throw new Error(result.error || "অর্ডার লোড করা যায়নি।");
-  }
-
-  return result;
+if(!response.ok||!result.ok){
+throw new Error(result.error||"অর্ডার লোড করা যায়নি।");
 }
 
-function orderStatusLabel(status) {
-  const labels = {
-    awaiting_price: "New Order",
-    pending: "Pending",
-    payment_review: "Payment Review",
-    processing: "Processing",
-    completed: "Completed",
-    rejected: "Rejected",
-    cancelled: "Cancelled"
-  };
-
-  return labels[status] || status;
+return result;
 }
 
-async function loadAdminOrders(pageName) {
-  const host = document.getElementById("pageContent");
-
-  host.innerHTML =
-    "<h3>" + escapeOrderText(pageName) +
-    "</h3><p class='muted'>অর্ডার লোড হচ্ছে...</p>";
-
-  try {
-    const result = await callOrdersApi("admin_list");
-    const all = result.orders || [];
-
-    const filters = {
-      "New Orders": ["awaiting_price"],
-      "Pending Orders": ["pending", "payment_review"],
-      "Payment Verification": ["payment_review"],
-      "Processing Orders": ["processing"],
-      "Completed Orders": ["completed"]
-    };
-
-    const allowed = filters[pageName];
-    const orders = allowed
-      ? all.filter(o => allowed.includes(o.status))
-      : all;
-
-    const total = orders.reduce(
-      (sum, o) => sum + Number(o.amount_bdt || 0), 0
-    );
-
-    let html =
-      "<h3>" + escapeOrderText(pageName) + "</h3>" +
-      "<p class='muted'>মোট " + orders.length +
-      "টি অর্ডার · মোট মূল্য ৳" +
-      total.toLocaleString("en-IN") + "</p>";
-
-    if (!orders.length) {
-      html += "<div class='card'><p class='muted'>এখনো কোনো অর্ডার নেই।</p></div>";
-    }
-
-    orders.forEach(o => {
-      html += `
-        <div class="card" style="border:1px solid #2b3d5b;margin:12px 0;padding:14px">
-          <b>Order #${escapeOrderText(String(o.id).slice(0,8))}</b>
-          <p class="muted">
-            Player UID: ${escapeOrderText(o.game_uid)}<br>
-            Nickname: ${escapeOrderText(o.game_nickname || "—")}<br>
-            Package: ${escapeOrderText(o.package_name)}<br>
-            Diamonds: ${escapeOrderText(o.diamonds)}<br>
-            Amount: ৳${escapeOrderText(o.amount_bdt ?? "Not set")}<br>
-            Payment: ${escapeOrderText(o.payment_method || "—")}<br>
-            Transaction ID: ${escapeOrderText(o.transaction_id || "—")}<br>
-            Status: ${escapeOrderText(orderStatusLabel(o.status))}<br>
-            Created: ${escapeOrderText(new Date(o.created_at).toLocaleString())}
-          </p>
-          ${o.admin_note ? "<p>Admin Note: " + escapeOrderText(o.admin_note) + "</p>" : ""}
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            ${o.status === "awaiting_price"
-              ? `<button onclick="updateOrderStatus('${escapeOrderText(o.id)}','pending')">Set Pending</button>`
-              : ""}
-            ${["pending","payment_review"].includes(o.status)
-              ? `<button onclick="updateOrderStatus('${escapeOrderText(o.id)}','processing')">Approve / Processing</button>
-                 <button style="background:#d9534f;color:white" onclick="updateOrderStatus('${escapeOrderText(o.id)}','rejected')">Reject</button>`
-              : ""}
-            ${o.status === "processing"
-              ? `<button onclick="updateOrderStatus('${escapeOrderText(o.id)}','completed')">Mark Completed</button>`
-              : ""}
-          </div>
-        </div>
-      `;
-    });
-
-    html += `<button onclick="showPage('${escapeOrderText(pageName)}')">Refresh</button>`;
-    host.innerHTML = html;
-
-  } catch (error) {
-    host.innerHTML =
-      "<h3>" + escapeOrderText(pageName) + "</h3>" +
-      "<p class='muted'>অর্ডার লোড হয়নি: " +
-      escapeOrderText(error.message) + "</p>" +
-      `<button onclick="showPage('${escapeOrderText(pageName)}')">Try Again</button>`;
-  }
+function orderStatusLabel(status){
+const labels={
+awaiting_price:"New Order",
+pending:"Pending",
+payment_review:"Payment Review",
+supplier_ready:"Verified — Awaiting Supplier Review",
+processing:"Processing",
+completed:"Completed",
+rejected:"Rejected",
+cancelled:"Cancelled"
+};
+return labels[status]||status;
 }
 
-window.updateOrderStatus = async function(id, status) {
-  if (!confirm("এই অর্ডারের Status পরিবর্তন করবে?")) return;
+async function loadAdminOrders(pageName){
+const host=document.getElementById("pageContent");
 
-  try {
-    const result = await callOrdersApi("admin_update", { id, status });
+host.innerHTML="<h3>"+escapeOrderText(pageName)+
+"</h3><p class='muted'>অর্ডার লোড হচ্ছে...</p>";
 
-    if (!result.order || result.order.status !== status) {
-      throw new Error("Status পরিবর্তন নিশ্চিত করা যায়নি।");
-    }
+try{
+const result=await callOrdersApi("admin_list");
+const all=result.orders||[];
 
-    alert("অর্ডারের Status সফলভাবে আপডেট হয়েছে।");
-
-    if (status === "completed") {
-      showPage("Completed Orders");
-    } else if (status === "processing") {
-      showPage("Processing Orders");
-    } else {
-      showPage("Pending Orders");
-    }
-  } catch (error) {
-    alert("Update হয়নি: " + error.message);
-  }
+const filters={
+"New Orders":["awaiting_price"],
+"Pending Orders":["pending","payment_review"],
+"Payment Verification":["payment_review"],
+"Supplier Approval Queue":["supplier_ready"],
+"Processing Orders":["processing"],
+"Completed Orders":["completed"]
 };
 
-window.showPage = function(name) {
-  const orderPages = [
-    "New Orders",
-    "Pending Orders",
-    "Payment Verification",
-    "Processing Orders",
-    "Completed Orders"
-  ];
+const allowed=filters[pageName];
+const orders=allowed?all.filter(o=>allowed.includes(o.status)):all;
 
-  if (orderPages.includes(name)) {
-    loadAdminOrders(name);
-    return;
-  }
+const total=orders.reduce(
+(sum,o)=>sum+Number(o.amount_bdt||0),0
+);
 
-  if (name === "Add Money Requests") {
-    loadWalletTopupRequests();
-    return;
-  }
+let html="<h3>"+escapeOrderText(pageName)+"</h3>"+
+"<p class='muted'>মোট "+orders.length+
+"টি অর্ডার · মোট মূল্য ৳"+
+total.toLocaleString("en-IN")+"</p>";
 
-  if (name === "Send Money") {
-    document.getElementById("pageContent").innerHTML = `
-      <h3>💰 Send Money</h3>
-      <p class="muted">Demo Wallet Credit Only</p>
-      <div class="card">
-        <label>Order ID</label>
-        <input id="walletOrderId" type="text" placeholder="Enter Order ID">
-        <label>Amount</label>
-        <input id="walletAmount" type="number" min="1" placeholder="Enter Amount">
-        <button onclick="sendWalletMoney()" style="width:100%;margin-top:15px">
-          SEND MONEY
-        </button>
-        <p id="walletMessage" class="muted"></p>
-      </div>
-    `;
-    return;
-  }
+if(!orders.length){
+html+="<div class='card'><p class='muted'>এখনো কোনো অর্ডার নেই।</p></div>";
+}
 
-  if (name === "Voucher Codes") {
-    document.getElementById("pageContent").innerHTML = `
-      <h3>🎟️ Voucher Codes</h3>
-      <div class="card">
-        <label>Voucher Code</label>
-        <input id="voucherCode" placeholder="যেমন BD10">
-        <p>Discount Type</p>
-        <select id="voucherType">
-          <option value="fixed">Fixed Amount (৳)</option>
-          <option value="percent">Percentage (%)</option>
-        </select>
-        <p>Discount Value</p>
-        <input id="voucherValue" type="number" placeholder="যেমন 10">
-        <button style="margin-top:12px" onclick="createVoucher()">Create Voucher</button>
-        <p id="voucherMessage" class="muted"></p>
-      </div>
-      <div id="voucherList"></div>
-    `;
-    loadVouchers();
-    return;
-  } if (name === "Supplier Products") {
-  document.getElementById("pageContent").innerHTML = `
-    <h3>📦 FreFireTopup Supplier</h3>
-    <p class="muted">
-      শুধু Wallet Balance ও Products দেখা যাবে।
-      এখানে কোনো অর্ডার পাঠানো বা টাকা কাটা হবে না।
-    </p>
+orders.forEach(o=>{
+html+=`
+<div class="card" style="border:1px solid #2b3d5b;margin:12px 0;padding:14px">
+<b>Order #${escapeOrderText(String(o.id).slice(0,8))}</b>
 
-    <div class="card">
-      <button onclick="loadSupplierInfo('balance')">
-        Wallet Balance
-      </button>
+<p class="muted">
+Player UID: ${escapeOrderText(o.game_uid)}<br>
+Nickname: ${escapeOrderText(o.game_nickname||"—")}<br>
+Package: ${escapeOrderText(o.package_name)}<br>
+Diamonds: ${escapeOrderText(o.diamonds)}<br>
+Amount: ৳${escapeOrderText(o.amount_bdt??"Not set")}<br>
+Payment: ${escapeOrderText(o.payment_method||"—")}<br>
+Transaction ID: ${escapeOrderText(o.transaction_id||"—")}<br>
+Status: ${escapeOrderText(orderStatusLabel(o.status))}<br>
+Created: ${escapeOrderText(new Date(o.created_at).toLocaleString())}
+</p>
 
-      <button onclick="loadSupplierInfo('products')">
-        Load Products
-      </button>
+${o.admin_note?"<p>Admin Note: "+escapeOrderText(o.admin_note)+"</p>":""}
 
-      <p id="supplierInfoStatus" class="muted"></p>
-      <div id="supplierInfoResult"></div>
-    </div>
-  `;
-  return;
-  }
+<div style="display:flex;gap:8px;flex-wrap:wrap">
 
-  if (name === "Diamond Delivery") {
-    document.getElementById("pageContent").innerHTML = `
-      <h3>💎 Diamond Delivery</h3>
-      <label>Game UID</label>
-      <input id="deliveryUID" type="number" placeholder="Enter Game UID">
-      <h4>Select Package</h4>
-      <div id="diamondPackages">
-        ${[
-          "25 Diamonds",
-          "50 Diamonds",
-          "115 Diamonds",
-          "240 Diamonds",
-          "480 Diamonds",
-          "610 Diamonds",
-          "850 Diamonds",
-          "1240 Diamonds",
-          "2530 Diamonds",
-          "5060 Diamonds",
-          "10120 Diamonds",
-          "1x Weekly",
-          "1x Monthly"
-        ].map((p, i) => `
-          <button onclick="selectDiamondPackage(${i}, this)"
-            style="margin:5px;padding:12px;border-radius:8px;">
-            ${p}
-          </button>
-        `).join("")}
-      </div>
-      <button onclick="confirmDiamondDemo()" style="margin-top:18px;padding:12px 25px;">
-        CONFIRM
-      </button>
-      <p id="deliveryMessage"></p>
-    `;
-    return;
-  }
+${o.status==="awaiting_price"
+? `<button onclick="updateOrderStatus('${escapeOrderText(o.id)}','pending')">Set Pending</button>`
+: ""}
 
-  document.getElementById("pageContent").innerHTML =
-    "<h3>" + escapeOrderText(name) +
-    "</h3><p class='muted'>এই অপশনটি এখনো Demo।</p>";
+${["pending","payment_review"].includes(o.status)
+? `<button onclick="updateOrderStatus('${escapeOrderText(o.id)}','supplier_ready')">Payment Verified → Approval Queue</button>
+<button style="background:#d9534f;color:white" onclick="updateOrderStatus('${escapeOrderText(o.id)}','rejected')">Reject</button>`
+: ""}
+
+${o.status==="supplier_ready"
+? `<p class="muted">পেমেন্ট যাচাই হয়েছে। Supplier-এ এখনো কোনো অর্ডার পাঠানো হয়নি।</p>
+<button onclick="updateOrderStatus('${escapeOrderText(o.id)}','processing')">Move to Processing</button>`
+: ""}
+
+${o.status==="processing"
+? `<button onclick="updateOrderStatus('${escapeOrderText(o.id)}','completed')">Mark Completed</button>`
+: ""}
+
+</div>
+</div>
+`;
+});
+
+html+=`<button onclick="showPage('${escapeOrderText(pageName)}')">Refresh</button>`;
+host.innerHTML=html;
+
+}catch(error){
+host.innerHTML="<h3>"+escapeOrderText(pageName)+"</h3>"+
+"<p class='muted'>অর্ডার লোড হয়নি: "+
+escapeOrderText(error.message)+"</p>"+
+`<button onclick="showPage('${escapeOrderText(pageName)}')">Try Again</button>`;
+}
+}
+
+window.updateOrderStatus=async function(id,newStatus){
+if(!confirm("এই অর্ডারের Status পরিবর্তন করবে?"))return;
+
+try{
+const result=await callOrdersApi("admin_update",{id,status:newStatus});
+
+if(!result.order||result.order.status!==newStatus){
+throw new Error("Status পরিবর্তন নিশ্চিত করা যায়নি।");
+}
+
+alert("অর্ডারের Status সফলভাবে আপডেট হয়েছে।");
+
+if(newStatus==="completed"){
+showPage("Completed Orders");
+}else if(newStatus==="processing"){
+showPage("Processing Orders");
+}else if(newStatus==="supplier_ready"){
+showPage("Supplier Approval Queue");
+}else{
+showPage("Pending Orders");
+}
+
+}catch(error){
+alert("Update হয়নি: "+error.message);
+}
 };
 
-window.selectedDiamondPackage = "";
+window.showPage=function(name){
 
-window.selectDiamondPackage = function(index, button) {
-  window.selectedDiamondPackage =
-    document.getElementById("diamondPackages")
-      .children[index].innerText;
+const orderPages=[
+"New Orders",
+"Pending Orders",
+"Payment Verification",
+"Supplier Approval Queue",
+"Processing Orders",
+"Completed Orders"
+];
 
-  document.querySelectorAll("#diamondPackages button")
-    .forEach(b => b.style.background = "");
+if(orderPages.includes(name)){
+loadAdminOrders(name);
+return;
+}
 
-  button.style.background = "#d4af37";
+if(name==="Add Money Requests"){
+loadWalletTopupRequests();
+return;
+}
+
+if(name==="Send Money"){
+document.getElementById("pageContent").innerHTML=`
+<h3>💰 Send Money</h3>
+<p class="muted">Demo Wallet Credit Only</p>
+<div class="card">
+<label>Order ID</label>
+<input id="walletOrderId" type="text" placeholder="Enter Order ID">
+<label>Amount</label>
+<input id="walletAmount" type="number" min="1" placeholder="Enter Amount">
+<button onclick="sendWalletMoney()" style="width:100%;margin-top:15px">
+SEND MONEY
+</button>
+<p id="walletMessage" class="muted"></p>
+</div>`;
+return;
+}
+
+if(name==="Voucher Codes"){
+document.getElementById("pageContent").innerHTML=`
+<h3>🎟️ Voucher Codes</h3>
+<div class="card">
+<label>Voucher Code</label>
+<input id="voucherCode" placeholder="যেমন BD10">
+<p>Discount Type</p>
+<select id="voucherType">
+<option value="fixed">Fixed Amount (৳)</option>
+<option value="percent">Percentage (%)</option>
+</select>
+<p>Discount Value</p>
+<input id="voucherValue" type="number" placeholder="যেমন 10">
+<button style="margin-top:12px" onclick="createVoucher()">Create Voucher</button>
+<p id="voucherMessage" class="muted"></p>
+</div>
+<div id="voucherList"></div>`;
+loadVouchers();
+return;
+}
+
+if(name==="Supplier Products"){
+document.getElementById("pageContent").innerHTML=`
+<h3>📦 FreFireTopup Supplier</h3>
+<p class="muted">
+শুধু Wallet Balance ও Products দেখা যাবে।
+এখানে কোনো অর্ডার পাঠানো বা টাকা কাটা হবে না।
+</p>
+<div class="card">
+<button onclick="loadSupplierInfo('balance')">Wallet Balance</button>
+<button onclick="loadSupplierInfo('products')">Load Products</button>
+<p id="supplierInfoStatus" class="muted"></p>
+<div id="supplierInfoResult"></div>
+</div>`;
+return;
+}
+
+if(name==="Diamond Delivery"){
+document.getElementById("pageContent").innerHTML=`
+<h3>💎 Diamond Delivery</h3>
+<label>Game UID</label>
+<input id="deliveryUID" type="number" placeholder="Enter Game UID">
+<h4>Select Package</h4>
+<div id="diamondPackages">
+${[
+"25 Diamonds","50 Diamonds","115 Diamonds",
+"240 Diamonds","480 Diamonds","610 Diamonds",
+"850 Diamonds","1240 Diamonds","2530 Diamonds",
+"5060 Diamonds","10120 Diamonds","1x Weekly","1x Monthly"
+].map((p,i)=>`
+<button onclick="selectDiamondPackage(${i},this)"
+style="margin:5px;padding:12px;border-radius:8px">
+${p}
+</button>`).join("")}
+</div>
+<button onclick="confirmDiamondDemo()" style="margin-top:18px;padding:12px 25px">
+CONFIRM
+</button>
+<p id="deliveryMessage"></p>`;
+return;
+}
+
+document.getElementById("pageContent").innerHTML=
+"<h3>"+escapeOrderText(name)+
+"</h3><p class='muted'>এই অপশনটি এখনো Demo।</p>";
 };
 
-window.confirmDiamondDemo = function() {
-  const uid = document.getElementById("deliveryUID").value;
-  const message = document.getElementById("deliveryMessage");
+window.selectedDiamondPackage="";
 
-  if (!uid || !window.selectedDiamondPackage) {
-    message.innerText = "Game UID এবং Package নির্বাচন করুন।";
-    return;
-  }
+window.selectDiamondPackage=function(index,button){
+window.selectedDiamondPackage=
+document.getElementById("diamondPackages").children[index].innerText;
 
-  message.innerText =
-    "ডেমো কনফার্মেশন হয়েছে। বাস্তবে ডায়মন্ড পাঠানো হয়নি।";
-}; 
-  window.loadSupplierInfo = async function(action) {
-  const statusBox = document.getElementById("supplierInfoStatus");
-  const resultBox = document.getElementById("supplierInfoResult");
+document.querySelectorAll("#diamondPackages button")
+.forEach(b=>b.style.background="");
 
-  if (!statusBox || !resultBox) return;
-
-  statusBox.textContent = "লোড হচ্ছে...";
-  resultBox.innerHTML = "";
-
-  try {
-    const user = auth.currentUser;
-    if (!user) throw new Error("Admin Login করুন।");
-
-    const token = await user.getIdToken();
-
-    const response = await fetch(
-      "https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/frefiretopup-readonly",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + token
-        },
-        body: JSON.stringify({ action })
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok || !data.ok) {
-      throw new Error(data.error || "Supplier API Error");
-    }
-
-    statusBox.textContent = "তথ্য সফলভাবে পাওয়া গেছে।";
-
-    resultBox.innerHTML =
-      "<pre style='white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1220;padding:12px;border-radius:8px;color:#dce8f7'>" +
-      escapeOrderText(JSON.stringify(data.data, null, 2)) +
-      "</pre>";
-
-  } catch (error) {
-    statusBox.textContent = "লোড হয়নি: " + error.message;
-  }
+button.style.background="#d4af37";
 };
 
-window.loadVouchers = async function() {
-  const box = document.getElementById("voucherList");
-  if (!box) return;
+window.confirmDiamondDemo=function(){
+const uid=document.getElementById("deliveryUID").value;
+const message=document.getElementById("deliveryMessage");
 
-  box.innerHTML = "Loading...";
+if(!uid||!window.selectedDiamondPackage){
+message.innerText="Game UID এবং Package নির্বাচন করুন।";
+return;
+}
 
-  try {
-    const r = await callOrdersApi("admin_voucher_list");
-    box.innerHTML = (r.vouchers || []).map(v => `
-      <div class="card">
-        <b>${escapeOrderText(v.code)}</b>
-        <p class="muted">
-          Discount: ${escapeOrderText(v.discount_value)}
-          ${v.discount_type === "percent" ? "%" : "৳"}<br>
-          Status: ${v.active ? "Active" : "Inactive"}
-        </p>
-        <button onclick="toggleVoucher('${v.id}',${!v.active})">
-          ${v.active ? "Deactivate" : "Activate"}
-        </button>
-      </div>
-    `).join("") || "No Voucher Codes";
-  } catch(e) {
-    box.textContent = "Error: " + e.message;
-  }
+message.innerText="ডেমো কনফার্মেশন হয়েছে। বাস্তবে ডায়মন্ড পাঠানো হয়নি।";
 };
 
-window.createVoucher = async function() {
-  const code = document.getElementById("voucherCode").value.trim().toUpperCase();
-  const discount_type = document.getElementById("voucherType").value;
-  const discount_value = Number(document.getElementById("voucherValue").value);
-  const msg = document.getElementById("voucherMessage");
+window.loadSupplierInfo=async function(action){
+const statusBox=document.getElementById("supplierInfoStatus");
+const resultBox=document.getElementById("supplierInfoResult");
 
-  if (!/^[A-Z0-9_-]{3,32}$/.test(code) || !discount_value ||
-      discount_value <= 0 ||
-      (discount_type === "percent" && discount_value > 100)) {
-    msg.textContent = "Invalid Code or Discount";
-    return;
-  }
+if(!statusBox||!resultBox)return;
 
-  msg.textContent = "Creating...";
-  try {
-    await callOrdersApi("admin_voucher_create", {
-      code, discount_type, discount_value
-    });
-    msg.textContent = "Voucher Created Successfully";
-    loadVouchers();
-  } catch(e) {
-    msg.textContent = "Error: " + e.message;
-  }
+statusBox.textContent="লোড হচ্ছে...";
+resultBox.innerHTML="";
+
+try{
+const user=auth.currentUser;
+if(!user)throw new Error("Admin Login করুন।");
+
+const token=await user.getIdToken();
+
+const response=await fetch(
+"https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/frefiretopup-readonly",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+token
+},
+body:JSON.stringify({action})
+}
+);
+
+const data=await response.json();
+
+if(!response.ok||!data.ok){
+throw new Error(data.error||"Supplier API Error");
+}
+
+statusBox.textContent="তথ্য সফলভাবে পাওয়া গেছে।";
+
+resultBox.innerHTML=
+"<pre style='white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1220;padding:12px;border-radius:8px;color:#dce8f7'>"+
+escapeOrderText(JSON.stringify(data.data,null,2))+
+"</pre>";
+
+}catch(error){
+statusBox.textContent="লোড হয়নি: "+error.message;
+}
 };
 
-window.toggleVoucher = async function(id, active) {
-  try {
-    await callOrdersApi("admin_voucher_toggle", {id, active});
-    loadVouchers();
-  } catch(e) {
-    alert(e.message);
-  }
+window.loadVouchers=async function(){
+const box=document.getElementById("voucherList");
+if(!box)return;
+
+box.innerHTML="Loading...";
+
+try{
+const r=await callOrdersApi("admin_voucher_list");
+
+box.innerHTML=(r.vouchers||[]).map(v=>`
+<div class="card">
+<b>${escapeOrderText(v.code)}</b>
+<p class="muted">
+Discount: ${escapeOrderText(v.discount_value)}
+${v.discount_type==="percent"?"%":"৳"}<br>
+Status: ${v.active?"Active":"Inactive"}
+</p>
+<button onclick="toggleVoucher('${v.id}',${!v.active})">
+${v.active?"Deactivate":"Activate"}
+</button>
+</div>`).join("")||"No Voucher Codes";
+
+}catch(e){
+box.textContent="Error: "+e.message;
+}
+};
+
+window.createVoucher=async function(){
+const code=document.getElementById("voucherCode").value.trim().toUpperCase();
+const discount_type=document.getElementById("voucherType").value;
+const discount_value=Number(document.getElementById("voucherValue").value);
+const msg=document.getElementById("voucherMessage");
+
+if(!/^[A-Z0-9_-]{3,32}$/.test(code)||!discount_value||
+discount_value<=0||
+(discount_type==="percent"&&discount_value>100)){
+msg.textContent="Invalid Code or Discount";
+return;
+}
+
+msg.textContent="Creating...";
+
+try{
+await callOrdersApi("admin_voucher_create",{
+code,discount_type,discount_value
+});
+msg.textContent="Voucher Created Successfully";
+loadVouchers();
+}catch(e){
+msg.textContent="Error: "+e.message;
+}
+};
+
+window.toggleVoucher=async function(id,active){
+try{
+await callOrdersApi("admin_voucher_toggle",{id,active});
+loadVouchers();
+}catch(e){
+alert(e.message);
+}
 };
 
 /* ADD MONEY REQUESTS */
-window.loadWalletTopupRequests = async function() {
-  const host = document.getElementById("pageContent");
-  host.innerHTML =
-    "<h3>Add Money Requests</h3><p class='muted'>Loading...</p>";
+window.loadWalletTopupRequests=async function(){
+const host=document.getElementById("pageContent");
+host.innerHTML="<h3>Add Money Requests</h3><p class='muted'>Loading...</p>";
 
-  try {
-    const result = await callOrdersApi("admin_wallet_topup_list");
-    const requests = result.requests || [];
+try{
+const result=await callOrdersApi("admin_wallet_topup_list");
+const requests=result.requests||[];
 
-    let html = `<h3>Add Money Requests</h3>
-      <p class="muted">Total: ${requests.length} requests</p>`;
+let html=`<h3>Add Money Requests</h3>
+<p class="muted">Total: ${requests.length} requests</p>`;
 
-    if (!requests.length) {
-      html += "<div class='card'><p class='muted'>No Add Money Requests yet.</p></div>";
-    }
+if(!requests.length){
+html+="<div class='card'><p class='muted'>No Add Money Requests yet.</p></div>";
+}
 
-    requests.forEach(r => {
-      html += `
-        <div class="card" style="border:1px solid #2b3d5b;margin:12px 0;padding:14px">
-          <b>Request #${escapeOrderText(String(r.id).slice(0,8))}</b>
-          <p class="muted">
-            Request ID: <span style="word-break:break-all">${escapeOrderText(r.id)}</span><br>
-            Amount: ৳${escapeOrderText(r.amount)}<br>
-            Method: ${escapeOrderText(r.payment_method)}<br>
-            Transaction Reference: ${escapeOrderText(r.transaction_reference)}<br>
-            Status: ${escapeOrderText(r.status)}<br>
-            Created: ${escapeOrderText(new Date(r.created_at).toLocaleString())}
-          </p>
-          ${r.status === "pending"
-            ? `<button onclick="prepareWalletCredit('${escapeOrderText(r.id)}',${Number(r.amount)})">Select Request</button>`
-            : "<p class='muted'>Already processed</p>"}
-        </div>`;
-    });
+requests.forEach(r=>{
+html+=`
+<div class="card" style="border:1px solid #2b3d5b;margin:12px 0;padding:14px">
+<b>Request #${escapeOrderText(String(r.id).slice(0,8))}</b>
+<p class="muted">
+Request ID: <span style="word-break:break-all">${escapeOrderText(r.id)}</span><br>
+Amount: ৳${escapeOrderText(r.amount)}<br>
+Method: ${escapeOrderText(r.payment_method)}<br>
+Transaction Reference: ${escapeOrderText(r.transaction_reference)}<br>
+Status: ${escapeOrderText(r.status)}<br>
+Created: ${escapeOrderText(new Date(r.created_at).toLocaleString())}
+</p>
+${r.status==="pending"
+? `<button onclick="prepareWalletCredit('${escapeOrderText(r.id)}',${Number(r.amount)})">Select Request</button>`
+: "<p class='muted'>Already processed</p>"}
+</div>`;
+});
 
-    html += `<button onclick="loadWalletTopupRequests()">Refresh</button>`;
-    host.innerHTML = html;
+html+=`<button onclick="loadWalletTopupRequests()">Refresh</button>`;
+host.innerHTML=html;
 
-  } catch (error) {
-    host.innerHTML =
-      "<h3>Add Money Requests</h3><p class='muted'>Request লোড হয়নি: " +
-      escapeOrderText(error.message) + "</p>" +
-      '<button onclick="loadWalletTopupRequests()">Try Again</button>';
-  }
+}catch(error){
+host.innerHTML="<h3>Add Money Requests</h3><p class='muted'>Request লোড হয়নি: "+
+escapeOrderText(error.message)+"</p>"+
+'<button onclick="loadWalletTopupRequests()">Try Again</button>';
+}
 };
 
-window.prepareWalletCredit = function(id, amount) {
-  showPage("Send Money");
+window.prepareWalletCredit=function(id,amount){
+showPage("Send Money");
 
-  setTimeout(() => {
-    const idBox = document.getElementById("walletOrderId");
-    const amountBox = document.getElementById("walletAmount");
-    const message = document.getElementById("walletMessage");
+setTimeout(()=>{
+const idBox=document.getElementById("walletOrderId");
+const amountBox=document.getElementById("walletAmount");
+const message=document.getElementById("walletMessage");
 
-    if (idBox) idBox.value = id;
-    if (amountBox) amountBox.value = amount;
-    if (message) {
-      message.textContent =
-        "Selected Add Money Request. Confirm the exact amount.";
-    }
-  }, 0);
+if(idBox)idBox.value=id;
+if(amountBox)amountBox.value=amount;
+if(message)message.textContent="Selected Add Money Request. Confirm the exact amount.";
+},0);
 };
 
 /* SEND MONEY: DEMO WALLET CREDIT */
-window.sendWalletMoney = async function() {
-  const orderId =
-    document.getElementById("walletOrderId").value.trim();
+window.sendWalletMoney=async function(){
+const orderId=document.getElementById("walletOrderId").value.trim();
+const amount=Number(document.getElementById("walletAmount").value);
+const message=document.getElementById("walletMessage");
 
-  const amount =
-    Number(document.getElementById("walletAmount").value);
+if(!orderId||!Number.isFinite(amount)||amount<=0){
+message.textContent="Enter valid Order ID and Amount.";
+return;
+}
 
-  const message =
-    document.getElementById("walletMessage");
+if(!confirm("Demo Wallet-এ ৳"+amount+
+" যোগ করতে চাও? বাস্তব টাকা পাঠানো হবে না।"))return;
 
-  if (!orderId || !Number.isFinite(amount) || amount <= 0) {
-    message.textContent = "Enter valid Order ID and Amount.";
-    return;
-  }
+try{
+const user=auth.currentUser;
+if(!user)throw new Error("Admin login required.");
 
-  if (!confirm("Demo Wallet-এ ৳" + amount +
-    " যোগ করতে চাও? বাস্তব টাকা পাঠানো হবে না।")) return;
+const token=await user.getIdToken();
 
-  try {
-    const user = auth.currentUser;
-    if (!user) throw new Error("Admin login required.");
+const response=await fetch(ORDERS_API,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+token
+},
+body:JSON.stringify({
+action:"admin_send_wallet_money",
+order_id:orderId,
+amount:amount
+})
+});
 
-    const token = await user.getIdToken();
+const result=await response.json();
 
-    const response = await fetch(ORDERS_API, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + token
-      },
-      body: JSON.stringify({
-        action: "admin_send_wallet_money",
-        order_id: orderId,
-        amount: amount
-      })
-    });
+if(!response.ok||!result.ok){
+throw new Error(result.error||"Request failed");
+}
 
-    const result = await response.json();
+message.textContent="Demo Wallet balance updated successfully.";
 
-    if (!response.ok || !result.ok) {
-      throw new Error(result.error || "Request failed");
-    }
-
-    message.textContent =
-      "Demo Wallet balance updated successfully.";
-
-  } catch (error) {
-    message.textContent = "Error: " + error.message;
-  }
+}catch(error){
+message.textContent="Error: "+error.message;
+}
 };
 </script>
 </body>
