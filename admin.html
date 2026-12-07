@@ -342,6 +342,32 @@ window.updateOrderStatus = async function(id, status) {
   if (orderPages.includes(name)) {
     loadAdminOrders(name);
     return;
+  }  if (name === "Send Money") {
+  document.getElementById("pageContent").innerHTML = `
+    <h3>💰 Send Money</h3>
+    <p class="muted">Demo Wallet Credit Only</p>
+
+    <div class="card">
+      <label>Order ID</label>
+      <input id="walletOrderId"
+        type="text"
+        placeholder="Enter Order ID">
+
+      <label>Amount</label>
+      <input id="walletAmount"
+        type="number"
+        min="1"
+        placeholder="Enter Amount">
+
+      <button onclick="sendWalletMoney()"
+        style="width:100%;margin-top:15px">
+        SEND MONEY
+      </button>
+
+      <p id="walletMessage" class="muted"></p>
+    </div>
+  `;
+  return;
   }
 if (name === "Voucher Codes") {
   document.getElementById("pageContent").innerHTML = `
