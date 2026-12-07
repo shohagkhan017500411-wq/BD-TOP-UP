@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rocket Payment - BD TOP UP</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#f2f4f8;
+ font-family:Arial,sans-serif;
+ color:#172033;
+}
+.header{
+ background:#8b168f;
+ color:white;
+ text-align:center;
+ padding:20px;
+ border-radius:0 0 20px 20px;
+}
+.logo{
+ width:115px;
+ height:65px;
+ object-fit:contain;
+ background:white;
+ border-radius:10px;
+ padding:5px;
+}
+.container{
+ max-width:450px;
+ margin:20px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:15px;
+ box-shadow:0 3px 14px #0001;
+}
+h2{
+ text-align:center;
+ color:#8b168f;
+}
+.amount{
+ text-align:center;
+ color:#8b168f;
+ font-size:32px;
+ font-weight:bold;
+ margin:20px 0;
+}
+label{
+ display:block;
+ font-weight:bold;
+ margin-top:18px;
+}
+.number{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ background:#f4f4f4;
+ padding:12px;
+ border-radius:9px;
+ margin-top:8px;
+}
+.number strong{font-size:19px}
+.copy{
+ border:0;
+ background:#8b168f;
+ color:white;
+ padding:10px 15px;
+ border-radius:8px;
+ font-weight:bold;
+}
+input{
+ width:100%;
+ padding:14px;
+ border:1px solid #ccc;
+ border-radius:9px;
+ font-size:16px;
+ margin-top:8px;
+}
+.primary{
+ width:100%;
+ border:0;
+ border-radius:10px;
+ padding:15px;
+ background:#8b168f;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ margin-top:20px;
+}
+.back{
+ width:100%;
+ border:0;
+ border-radius:10px;
+ padding:13px;
+ background:#555;
+ color:white;
+ font-size:15px;
+ margin-top:10px;
+}
+.note{
+ color:#777;
+ font-size:12px;
+ line-height:1.6;
+ margin-top:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <div class="logo" style="margin:auto;display:flex;align-items:center;justify-content:center;color:#8b168f;font-size:25px;font-weight:bold">
+  ROCKET
+ </div>
+ <h2 style="color:white">Rocket Payment</h2>
+</div>
+
+<div class="container">
+<div class="card">
+
+ <h2>Payment Amount</h2>
+ <div class="amount" id="amount">৳ 0</div>
+
+ <label>Rocket Number</label>
+ <div class="number">
+  <strong id="paymentNumber">01793798125</strong>
+  <button class="copy" onclick="copyNumber()">COPY</button>
+ </div>
+
+ <label>Transaction ID</label>
+ <input id="trx" type="text" placeholder="Enter Transaction ID">
+
+ <button class="primary" onclick="confirmOrder()">
+  CONFIRM ORDER
+ </button>
+
+ <button class="back" onclick="location.href='add-money.html'">
+  BACK
+ </button>
+
+ <p class="note" id="message">
+ Demo interface only. No payment will be processed.
+ Do not send money.
+ </p>
+
+</div>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+
+const amount =
+ params.get("price") ||
+ sessionStorage.getItem("bdWalletTopupAmount") ||
+ "0";
+
+document.getElementById("amount").textContent =
+ "৳ " + Number(amount).toLocaleString("en-IN");
+
+function copyNumber(){
+ const number =
+  document.getElementById("paymentNumber").textContent;
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(number)
+   .then(()=>alert("Number copied!"))
+   .catch(()=>alert("Copy failed. Please copy manually."));
+ }else{
+  alert("Please copy manually: "+number);
+ }
+}
+
+function confirmOrder(){
+ const trx = document.getElementById("trx").value.trim();
+ const message = document.getElementById("message");
+
+ if(!trx){
+  message.textContent = "Please enter Transaction ID.";
+  return;
+ }
+
+ message.textContent =
+  "Demo only: no payment was verified and no order was submitted.";
+}
+</script>
+
+</body>
+</html>
