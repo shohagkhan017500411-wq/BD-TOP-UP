@@ -479,13 +479,21 @@ window.loadDiamondDeliveryPackages = async function(){
 
   try {
     const result = await callSupplierApi("products");
-    const payload = result.data;
+let payload = result;
+    let products = [];
 
-    const products = Array.isArray(payload) ? payload :
-      Array.isArray(payload?.data) ? payload.data :
-      Array.isArray(payload?.products) ? payload.products :
-      Array.isArray(payload?.items) ? payload.items : [];
+    for(let i = 0; i < 5; i++){
+      if(Array.isArray(payload)){
+        products = payload;
+        break;
+      }
+      if(!payload || typeof payload !== "object") break;
 
+      payload = payload.data ??
+                payload.products ??
+                payload.items ??
+                payload.result;
+  }
     if(!products.length){
       statusBox.textContent = "কোনো Supplier Package পাওয়া যায়নি।";
       return;
