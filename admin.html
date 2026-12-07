@@ -394,6 +394,28 @@ window.showPage = function(name) {
     `;
     loadVouchers();
     return;
+  } if (name === "Supplier Products") {
+  document.getElementById("pageContent").innerHTML = `
+    <h3>📦 FreFireTopup Supplier</h3>
+    <p class="muted">
+      শুধু Wallet Balance ও Products দেখা যাবে।
+      এখানে কোনো অর্ডার পাঠানো বা টাকা কাটা হবে না।
+    </p>
+
+    <div class="card">
+      <button onclick="loadSupplierInfo('balance')">
+        Wallet Balance
+      </button>
+
+      <button onclick="loadSupplierInfo('products')">
+        Load Products
+      </button>
+
+      <p id="supplierInfoStatus" class="muted"></p>
+      <div id="supplierInfoResult"></div>
+    </div>
+  `;
+  return;
   }
 
   if (name === "Diamond Delivery") {
