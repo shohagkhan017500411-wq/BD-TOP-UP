@@ -23,8 +23,7 @@ button{background:#171717;color:white;border:0;padding:14px;border-radius:9px;wi
 .payment-card{padding:15px 8px;border:1px solid #ddd;border-radius:12px;background:white;color:#222}
 .payment-card.selected{border:2px solid #171717}
 .payment-name{display:block;font-weight:bold;margin-bottom:12px}
-.payment-logos{display:flex;justify-content:center;gap:6px;align-items:center}
-.brand-logo{font-size:11px;font-weight:bold;color:white;padding:7px 6px;border-radius:6px}
+.brand-logo{display:inline-block;font-size:11px;font-weight:bold;color:white;padding:7px 8px;border-radius:6px}
 .bkash-logo{background:#d12053}
 .nagad-logo{background:#f07824}
 .rocket-logo{background:#753b9d}
@@ -38,23 +37,11 @@ footer{text-align:center;padding:20px;color:#777}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">BD TOP UP</div>
- <a class="back" href="index.html">⌂ Home</a>
-</header>
+<header><div class="logo">BD TOP UP</div><a class="back" href="index.html">⌂ Home</a></header>
 <main>
-
 <section id="mainPage">
- <section class="hero">
-  <h1>🎟️ FF UNIPIN VOUCHER</h1>
-  <p>Free Fire Top-Up | UNIPIN VOUCHER</p>
- </section>
-
- <section class="panel">
-  <h2>১. Account Info</h2>
-  <input id="playerId" placeholder="আপনার Free Fire Player ID">
- </section>
-
+ <section class="hero"><h1>🎟️ FF UNIPIN VOUCHER</h1><p>Free Fire Top-Up | UNIPIN VOUCHER</p></section>
+ <section class="panel"><h2>১. Account Info</h2><input id="playerId" placeholder="আপনার Free Fire Player ID"></section>
  <section class="panel">
   <h2>২. Select Recharge</h2>
   <div class="grid">
@@ -73,299 +60,167 @@ footer{text-align:center;padding:20px;color:#777}
    <div class="package" onclick="selectPackage(this,'1x Monthly',760)">📅<b>1x Monthly</b><span>৳760</span></div>
   </div>
  </section>
-
  <section class="panel">
   <h2>৩. Select Payment Method</h2>
-  <div class="payment-options"> 
-   <button class="payment-card" id="autoCard" onclick="selectAuto()">
-  <span class="payment-name">Auto Payment</span>
-  <div class="payment-logos">
-    <span class="brand-logo bkash-logo">bKash</span>
-    <span class="brand-logo nagad-logo">Nagad</span>
-    <span class="brand-logo rocket-logo">Rocket</span>
+  <div class="payment-options">
+   <button class="payment-card" id="bkashCard" onclick="selectAuto('bKash')"><span class="payment-name">bKash</span><span class="brand-logo bkash-logo">bKash</span></button>
+   <button class="payment-card" id="nagadCard" onclick="selectAuto('Nagad')"><span class="payment-name">Nagad</span><span class="brand-logo nagad-logo">Nagad</span></button>
+   <button class="payment-card" id="rocketCard" onclick="selectAuto('Rocket')"><span class="payment-name">Rocket</span><span class="brand-logo rocket-logo">Rocket</span></button>
+   <button class="payment-card" id="walletCard" onclick="selectWallet()"><span style="font-size:25px">👛</span><span class="payment-name">BD TOP UP</span><strong>৳ 0.00</strong></button>
   </div>
-</button>
-
-<button class="payment-card" id="walletCard" onclick="selectWallet()">
-  <span style="font-size:25px">👛</span>
-  <span class="payment-name">BD TOP UP</span>
-  <strong>৳ 0.00</strong>
-</button>
-
-<div class="voucher-box" style="margin:15px 0">
-  <h3>🎟️ Voucher Code</h3>
-  <input id="voucherCode" placeholder="Enter Voucher Code">
-  <button onclick="applyVoucher()">Apply Code</button>
-  <button onclick="removeVoucher()">Remove</button>
-  <p id="voucherMessage"></p>
-</div>
-<p>Original Price: ৳<span id="originalPrice">0</span></p>
-<p>Discount: ৳<span id="discountPrice">0</span></p>
-<p><b>Final Price: ৳<span id="finalPrice">0</span></b></p>
-
+  <div class="voucher-box" style="margin:15px 0">
+   <h3>🎟️ Voucher Code</h3>
+   <input id="voucherCode" placeholder="Enter Voucher Code">
+   <button onclick="applyVoucher()">Apply Code</button>
+   <button onclick="removeVoucher()">Remove</button>
+   <p id="voucherMessage"></p>
+  </div>
+  <p>Original Price: ৳<span id="originalPrice">0</span></p>
+  <p>Discount: ৳<span id="discountPrice">0</span></p>
+  <p><b>Final Price: ৳<span id="finalPrice">0</span></b></p>
   <p id="selectedPayment">কোনো পেমেন্ট পদ্ধতি নির্বাচন করা হয়নি</p>
  </section>
-
  <section class="panel">
   <h2>৪. Order Summary</h2>
-  <p>Game: FF UNIPIN VOUCHER</p>
-  <p id="selectedPackage">Package: Not selected</p>
-  <p id="selectedMethod">Payment: Not selected</p>
+  <p>Game: FF UNIPIN VOUCHER</p><p id="selectedPackage">Package: Not selected</p><p id="selectedMethod">Payment: Not selected</p>
   <button onclick="buyNow()">Buy Now</button>
  </section>
-
- <section class="panel">
-  <h2>৫. Rules & Conditions</h2>
-  <p class="note">
-   ১. Player ID সঠিকভাবে লিখুন।<br>
-   ২. অর্ডারের আগে তথ্য যাচাই করুন।<br>
-   ৩. এই প্রোটোটাইপে আসল পেমেন্ট হয় না।
-  </p>
- </section>
-</section>
-
-<section class="panel hidden" id="providerPage">
- <h2>Select Mobile Banking</h2>
- <div class="payment-options">
-  <button class="payment-card" onclick="location.href='bkash.html'"><span class="brand-logo bkash-logo">bKash</span></button>
-  <button class="payment-card" onclick="chooseProvider('Nagad')"><span class="brand-logo nagad-logo">Nagad</span></button>
-  <button class="payment-card" onclick="chooseProvider('Rocket')"><span class="brand-logo rocket-logo">Rocket</span></button>
- </div>
- <button class="home-btn" onclick="showMain()">Back</button>
+ <section class="panel"><h2>৫. Rules & Conditions</h2><p class="note">১. Player ID সঠিকভাবে লিখুন।<br>২. অর্ডারের আগে তথ্য যাচাই করুন।<br>৩. এই প্রোটোটাইপে আসল পেমেন্ট হয় না।</p></section>
 </section>
 
 <section class="panel hidden" id="invoicePage">
- <h2 id="invoiceTitle">Payment Invoice</h2>
- <p>Invoice ID:</p>
- <b id="invoiceId"></b>
- <h1 id="invoiceAmount">৳ 0.00</h1>
- <p>Selected Payment Method</p>
- <div class="invoice-number" id="invoiceMethod"></div>
- <p class="note">এটি একটি প্রোটোটাইপ ইনভয়েস। কোনো টাকা পাঠাবেন না।</p>
- <button class="verify-btn" onclick="verifyPayment()">VERIFY</button>
- <button class="home-btn" onclick="showMain()">Back</button>
+ <h2 id="invoiceTitle">Payment Invoice</h2><p>Invoice ID:</p><b id="invoiceId"></b>
+ <h1 id="invoiceAmount">Prototype</h1><p>Selected Payment Method</p><div class="invoice-number" id="invoiceMethod"></div>
+ <p class="note">এটি একটি প্রোটোটাইপ ইনভয়েস। কোনো টাকা পাঠাবেন না। এখানে আসল পেমেন্ট বা যাচাই হয় না।</p>
+ <button class="verify-btn" onclick="verifyPayment()">VERIFY (DEMO)</button><button class="home-btn" onclick="showMain()">Back</button>
 </section>
 
 <section class="panel hidden" id="reviewPage">
- <h2 style="text-align:center">Payment Under Review</h2>
- <p class="status">এটি প্রোটোটাইপের নমুনা অবস্থা। কোনো পেমেন্ট জমা বা যাচাই হয়নি।</p>
- <hr>
- <p>Order ID: <b id="reviewOrderId"></b></p>
- <p>Game: FF UNIPIN VOUCHER</p>
- <p>Package: <span id="reviewPackage"></span></p>
- <p>Payment: <span id="reviewMethod"></span></p>
- <p>Status: Prototype</p>
+ <h2 style="text-align:center">Payment Under Review</h2><p class="status">এটি প্রোটোটাইপের নমুনা অবস্থা। কোনো পেমেন্ট জমা বা যাচাই হয়নি।</p><hr>
+ <p>Order ID: <b id="reviewOrderId"></b></p><p>Game: FF UNIPIN VOUCHER</p><p>Package: <span id="reviewPackage"></span></p><p>Payment: <span id="reviewMethod"></span></p><p>Status: Prototype</p>
  <button class="home-btn" onclick="showMain()">⌂ Home</button>
 </section>
 </main>
 <footer>© 2026 BD TOP UP</footer>
-
 <script>
-let packageName = '';
-let paymentName = '';
-let orderId = '';
-let packagePrice = 0;
-let discountAmount = 0;
-let appliedVoucher = null;
+let packageName='';
+let paymentName='';
+let orderId='';
+let packagePrice=0;
+let discountAmount=0;
+let appliedVoucher=null;
 
-const VOUCHER_API =
- 'https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/bd-topup-orders';
+const VOUCHER_API='https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/bd-topup-orders';
 
-function hideAll() {
- ['mainPage','providerPage','invoicePage','reviewPage'].forEach(id => {
-  document.getElementById(id).classList.add('hidden');
- });
+function hideAll(){
+ ['mainPage','invoicePage','reviewPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
 }
-
-function showMain() {
+function showMain(){
  hideAll();
  document.getElementById('mainPage').classList.remove('hidden');
  window.scrollTo(0,0);
 }
-
-function updatePrice() {
- const finalPrice = Math.max(0, packagePrice - discountAmount);
-
- document.getElementById('originalPrice').textContent = packagePrice;
- document.getElementById('discountPrice').textContent = discountAmount;
- document.getElementById('finalPrice').textContent = finalPrice;
-
- document.getElementById('selectedPackage').textContent =
-  packageName
-   ? 'Package: ' + packageName + ' — ৳' + finalPrice
-   : 'Package: Not selected';
+function updatePrice(){
+ const finalPrice=Math.max(0,packagePrice-discountAmount);
+ document.getElementById('originalPrice').textContent=packagePrice;
+ document.getElementById('discountPrice').textContent=discountAmount;
+ document.getElementById('finalPrice').textContent=finalPrice;
+ document.getElementById('selectedPackage').textContent=packageName?'Package: '+packageName+' — ৳'+finalPrice:'Package: Not selected';
 }
-
-function selectPackage(el,name,price) {
- document.querySelectorAll('.package').forEach(x =>
-  x.classList.remove('selected')
- );
+function selectPackage(el,name,price){
+ document.querySelectorAll('.package').forEach(x=>x.classList.remove('selected'));
  el.classList.add('selected');
-
- packageName = name;
- packagePrice = Number(price);
- discountAmount = 0;
- appliedVoucher = null;
-
- document.getElementById('voucherMessage').textContent =
-  'Package selected. Apply your voucher code.';
-
+ packageName=name;
+ packagePrice=Number(price);
+ discountAmount=0;
+ appliedVoucher=null;
+ document.getElementById('voucherMessage').textContent='Package selected. Apply your voucher code.';
  updatePrice();
 }
-
-async function applyVoucher() {
- const code = document.getElementById('voucherCode')
-  .value.trim().toUpperCase();
- const msg = document.getElementById('voucherMessage');
-
- if (!packageName) {
-  msg.textContent = 'Please select a package first.';
-  return;
- }
-
- if (!code) {
-  msg.textContent = 'Enter Voucher Code.';
-  return;
- }
-
- msg.textContent = 'Checking voucher...';
-
- try {
-  const response = await fetch(VOUCHER_API, {
-   method: 'POST',
-   headers: {'Content-Type':'application/json'},
-   body: JSON.stringify({
-    action: 'validate_voucher',
-    code: code
-   })
+async function applyVoucher(){
+ const code=document.getElementById('voucherCode').value.trim().toUpperCase();
+ const msg=document.getElementById('voucherMessage');
+ if(!packageName){msg.textContent='Please select a package first.';return;}
+ if(!code){msg.textContent='Enter Voucher Code.';return;}
+ msg.textContent='Checking voucher...';
+ try{
+  const response=await fetch(VOUCHER_API,{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({action:'validate_voucher',code:code})
   });
-
-  const result = await response.json();
-
-  if (!response.ok || !result.ok || !result.voucher) {
-   throw new Error(result.error || 'Invalid Voucher Code');
-  }
-
-  const voucher = result.voucher;
-  let discount = 0;
-
-  if (voucher.discount_type === 'percent') {
-   discount = packagePrice * Number(voucher.discount_value) / 100;
-  } else {
-   discount = Number(voucher.discount_value);
-  }
-
-  discountAmount = Math.min(
-   packagePrice,
-   Math.max(0, Math.floor(discount))
-  );
-
-  appliedVoucher = code;
+  const result=await response.json();
+  if(!response.ok||!result.ok||!result.voucher)throw new Error(result.error||'Invalid Voucher Code');
+  const voucher=result.voucher;
+  let discount=0;
+  if(voucher.discount_type==='percent')discount=packagePrice*Number(voucher.discount_value)/100;
+  else discount=Number(voucher.discount_value);
+  discountAmount=Math.min(packagePrice,Math.max(0,Math.floor(discount)));
+  appliedVoucher=code;
   updatePrice();
-
-  msg.textContent =
-   'Voucher Applied! You saved ৳' + discountAmount;
-
- } catch (error) {
-  discountAmount = 0;
-  appliedVoucher = null;
+  msg.textContent='Voucher Applied! You saved ৳'+discountAmount;
+ }catch(error){
+  discountAmount=0;
+  appliedVoucher=null;
   updatePrice();
-  msg.textContent = error.message;
+  msg.textContent=error.message;
  }
 }
-
-function removeVoucher() {
- discountAmount = 0;
- appliedVoucher = null;
- document.getElementById('voucherCode').value = '';
- document.getElementById('voucherMessage').textContent =
-  'Voucher removed.';
+function removeVoucher(){
+ discountAmount=0;
+ appliedVoucher=null;
+ document.getElementById('voucherCode').value='';
+ document.getElementById('voucherMessage').textContent='Voucher removed.';
  updatePrice();
 }
-
-function selectAuto() {
- paymentName = 'Auto Payment';
- document.getElementById('autoCard').classList.add('selected');
- document.getElementById('walletCard').classList.remove('selected');
- document.getElementById('selectedMethod').textContent =
-  'Payment: Auto Payment';
- document.getElementById('selectedPayment').textContent =
-  'Selected: Auto Payment';
+function selectAuto(provider){
+ paymentName=provider;
+ ['bkashCard','nagadCard','rocketCard','walletCard'].forEach(id=>document.getElementById(id).classList.remove('selected'));
+ const selectedId=provider==='bKash'?'bkashCard':provider==='Nagad'?'nagadCard':'rocketCard';
+ document.getElementById(selectedId).classList.add('selected');
+ document.getElementById('selectedMethod').textContent='Payment: '+provider;
+ document.getElementById('selectedPayment').textContent='Selected: '+provider;
 }
-
-function selectWallet() {
- paymentName = 'BD TOP UP Wallet';
+function selectWallet(){
+ paymentName='BD TOP UP Wallet';
+ ['bkashCard','nagadCard','rocketCard'].forEach(id=>document.getElementById(id).classList.remove('selected'));
  document.getElementById('walletCard').classList.add('selected');
- document.getElementById('autoCard').classList.remove('selected');
- document.getElementById('selectedMethod').textContent =
-  'Payment: ' + paymentName;
- document.getElementById('selectedPayment').textContent =
-  'Selected: Wallet';
+ document.getElementById('selectedMethod').textContent='Payment: '+paymentName;
+ document.getElementById('selectedPayment').textContent='Selected: Wallet';
 }
-
-function buyNow() {
- const playerId = document.getElementById('playerId').value.trim();
-
- if (!playerId) {
-  alert('Enter Player ID');
-  return;
- }
-
- if (!packageName) {
-  alert('Select a package');
-  return;
- }
-
- if (!paymentName) {
-  alert('Select payment method');
-  return;
- }
-
- if (paymentName === 'BD TOP UP Wallet') {
-  alert('Wallet is not available yet.');
-  return;
- }
-
- sessionStorage.setItem('bdPlayerId', playerId);
- sessionStorage.setItem('bdPackage', packageName);
- sessionStorage.setItem(
-  'bdPrice',
-  String(Math.max(0, packagePrice - discountAmount))
- );
- sessionStorage.setItem('bdVoucher', appliedVoucher || '');
-
- hideAll();
- document.getElementById('providerPage').classList.remove('hidden');
- window.scrollTo(0,0);
+function buyNow(){
+ const playerId=document.getElementById('playerId').value.trim();
+ if(!playerId){alert('Enter Player ID');return;}
+ if(!packageName){alert('Select a package');return;}
+ if(!paymentName){alert('Select payment method');return;}
+ if(paymentName==='BD TOP UP Wallet'){alert('Wallet is not available yet.');return;}
+ const finalPrice=Math.max(0,packagePrice-discountAmount);
+ sessionStorage.setItem('bdPlayerId',playerId);
+ sessionStorage.setItem('bdPackage',packageName);
+ sessionStorage.setItem('bdPrice',String(finalPrice));
+ sessionStorage.setItem('bdVoucher',appliedVoucher||'');
+ chooseProvider(paymentName);
 }
-
-function chooseProvider(provider) {
- paymentName = provider;
- orderId = 'BD-' + Date.now().toString().slice(-8);
-
- document.getElementById('invoiceTitle').textContent =
-  provider + ' Payment Invoice';
- document.getElementById('invoiceId').textContent = orderId;
- document.getElementById('invoiceMethod').textContent = provider;
- document.getElementById('invoiceAmount').textContent =
-  '৳ ' + Math.max(0, packagePrice - discountAmount);
-
+function chooseProvider(provider){
+ paymentName=provider;
+ orderId='BD-'+Date.now().toString().slice(-8);
+ document.getElementById('invoiceTitle').textContent=provider+' Payment Invoice';
+ document.getElementById('invoiceId').textContent=orderId;
+ document.getElementById('invoiceMethod').textContent=provider;
+ document.getElementById('invoiceAmount').textContent='৳ '+Math.max(0,packagePrice-discountAmount)+' (Demo only)';
  hideAll();
  document.getElementById('invoicePage').classList.remove('hidden');
  window.scrollTo(0,0);
 }
-
-function verifyPayment() {
- document.getElementById('reviewOrderId').textContent = orderId;
- document.getElementById('reviewPackage').textContent = packageName;
- document.getElementById('reviewMethod').textContent = paymentName;
-
+function verifyPayment(){
+ document.getElementById('reviewOrderId').textContent=orderId;
+ document.getElementById('reviewPackage').textContent=packageName;
+ document.getElementById('reviewMethod').textContent=paymentName;
  hideAll();
  document.getElementById('reviewPage').classList.remove('hidden');
  window.scrollTo(0,0);
 }
-
 updatePrice();
 </script>
 </body>
-  </html>
+</html>
