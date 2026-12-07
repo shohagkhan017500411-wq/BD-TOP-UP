@@ -4,444 +4,165 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Fire - BD TOP UP</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#f3f4f6;color:#171717;
- font-family:Arial,sans-serif
-}
-header{
- background:white;padding:17px;
- display:flex;justify-content:space-between;
- align-items:center;box-shadow:0 2px 8px #0001
-}
+body{margin:0;background:#f3f4f6;color:#171717;font-family:Arial,sans-serif}
+header{background:white;padding:17px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #0001}
 .logo{font-size:23px;font-weight:900}
 main{max-width:700px;margin:auto;padding:15px}
-.hero{
- background:#171717;color:white;padding:24px;
- border-radius:15px;margin:10px 0 20px
-}
-.panel{
- background:white;padding:17px;
- border-radius:12px;margin:15px 0
-}
+.hero{background:#171717;color:white;padding:24px;border-radius:15px;margin:10px 0 20px}
+.panel{background:white;padding:17px;border-radius:12px;margin:15px 0}
 h2{font-size:19px;margin:0 0 15px}
-input{
- width:100%;padding:14px;border:1px solid #ddd;
- border-radius:8px;font-size:15px
-}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:10px
-}
-.package{
- background:#f7f7f7;border:2px solid transparent;
- border-radius:10px;padding:15px;text-align:center;
- cursor:pointer
-}
-.package.selected{
- border-color:#171717;background:#eee
-}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.package{background:#f7f7f7;border:2px solid transparent;border-radius:10px;padding:15px;text-align:center;cursor:pointer}
+.package.selected{border-color:#171717;background:#eee}
 .package b{display:block;margin:8px 0}
-button{
- background:#171717;color:white;border:0;
- padding:14px;border-radius:9px;width:100%;
- font-size:16px;cursor:pointer
-}
-.payment-options{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:10px
-}
-.payment-card{
- padding:15px 8px;border:1px solid #ddd;
- border-radius:12px;background:white;color:#222
-}
+button{background:#171717;color:white;border:0;padding:14px;border-radius:9px;width:100%;font-size:16px;cursor:pointer}
+.payment-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.payment-card{padding:15px 8px;border:1px solid #ddd;border-radius:12px;background:white;color:#222}
 .payment-card.selected{border:2px solid #171717}
-.payment-name{
- display:block;font-weight:bold;margin-bottom:12px
-}
-.payment-logos{
- display:flex;justify-content:center;
- gap:6px;align-items:center
-}
-.brand-logo{
- font-size:11px;font-weight:bold;color:white;
- padding:7px 6px;border-radius:6px
-}
+.payment-name{display:block;font-weight:bold;margin-bottom:12px}
+.brand-logo{display:inline-block;font-size:11px;font-weight:bold;color:white;padding:7px 8px;border-radius:6px}
 .bkash-logo{background:#d12053}
 .nagad-logo{background:#f07824}
 .rocket-logo{background:#753b9d}
-.sub-options{
- display:grid;grid-template-columns:1fr 1fr;
- gap:10px;margin-top:12px
-}
-.sub-option{
- background:white;color:#222;border:1px solid #ddd
-}
-.sub-option.selected{border:2px solid #171717}
-.invoice-number{
- background:#f5f5f5;padding:13px;
- border-radius:9px;font-weight:bold
-}
-.copy-btn{
- width:auto;background:#555;padding:10px 14px;
- font-size:14px
-}
+.invoice-number{background:#f5f5f5;padding:13px;border-radius:9px;font-weight:bold}
 .verify-btn,.home-btn{margin-top:12px}
-.status{
- text-align:center;color:#9a6a00;line-height:1.6
-}
+.status{text-align:center;color:#9a6a00;line-height:1.6}
 .note{color:#777;font-size:13px;line-height:1.6}
 .hidden{display:none!important}
 .back{color:#171717;text-decoration:none}
 footer{text-align:center;padding:20px;color:#777}
-@media(max-width:360px){
- .payment-options{grid-template-columns:1fr 1fr}
-}
+@media(max-width:360px){.payment-options{grid-template-columns:1fr 1fr}}
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="logo">BD TOP UP</div>
- <a class="back" href="index.html">⌂ Home</a>
-</header>
-
+<header><div class="logo">BD TOP UP</div><a class="back" href="index.html">⌂ Home</a></header>
 <main>
-
-<!-- PAGE 1 -->
 <section id="mainPage">
-
- <section class="hero">
-  <h1>🔥 Free Fire</h1>
-  <p>Diamond Top-Up | ID CODE</p>
- </section>
-
- <section class="panel">
-  <h2>১. Account Info</h2>
-  <input id="playerId"
-   placeholder="আপনার Free Fire Player ID">
- </section>
-
+ <section class="hero"><h1>🔥 Free Fire</h1><p>Diamond Top-Up | ID CODE</p></section>
+ <section class="panel"><h2>১. Account Info</h2><input id="playerId" placeholder="আপনার Free Fire Player ID"></section>
  <section class="panel">
   <h2>২. Select Recharge</h2>
-
-<div class="grid">
-  <div class="package" onclick="selectPackage(this,'25 Diamonds',20)">
-    💎<b>25 Diamonds</b><span>৳20</span>
+  <div class="grid">
+   <div class="package" onclick="selectPackage(this,'25 Diamonds',20)">💎<b>25 Diamonds</b><span>৳20</span></div>
+   <div class="package" onclick="selectPackage(this,'50 Diamonds',35)">💎<b>50 Diamonds</b><span>৳35</span></div>
+   <div class="package" onclick="selectPackage(this,'115 Diamonds',70)">💎<b>115 Diamonds</b><span>৳70</span></div>
+   <div class="package" onclick="selectPackage(this,'240 Diamonds',140)">💎<b>240 Diamonds</b><span>৳140</span></div>
+   <div class="package" onclick="selectPackage(this,'480 Diamonds',300)">💎<b>480 Diamonds</b><span>৳300</span></div>
+   <div class="package" onclick="selectPackage(this,'610 Diamonds',400)">💎<b>610 Diamonds</b><span>৳400</span></div>
+   <div class="package" onclick="selectPackage(this,'850 Diamonds',550)">💎<b>850 Diamonds</b><span>৳550</span></div>
+   <div class="package" onclick="selectPackage(this,'1240 Diamonds',780)">💎<b>1240 Diamonds</b><span>৳780</span></div>
+   <div class="package" onclick="selectPackage(this,'2530 Diamonds',1580)">💎<b>2530 Diamonds</b><span>৳1,580</span></div>
+   <div class="package" onclick="selectPackage(this,'5060 Diamonds',3160)">💎<b>5060 Diamonds</b><span>৳3,160</span></div>
+   <div class="package" onclick="selectPackage(this,'10120 Diamonds',6330)">💎<b>10120 Diamonds</b><span>৳6,330</span></div>
+   <div class="package" onclick="selectPackage(this,'1x Weekly',145)">📅<b>1x Weekly</b><span>৳145</span></div>
+   <div class="package" onclick="selectPackage(this,'1x Monthly',760)">📅<b>1x Monthly</b><span>৳760</span></div>
   </div>
-  <div class="package" onclick="selectPackage(this,'50 Diamonds',35)">
-    💎<b>50 Diamonds</b><span>৳35</span>
-  </div>
-  <div class="package" onclick="selectPackage(this,'115 Diamonds',70)">
-    💎<b>115 Diamonds</b><span>৳70</span>
-  </div>
-  <div class="package" onclick="selectPackage(this,'240 Diamonds',140)">
-    💎<b>240 Diamonds</b><span>৳140</span>
-  </div>
-  <div class="package" onclick="selectPackage(this,'480 Diamonds',300)">
-    💎<b>480 Diamonds</b><span>৳300</span>
-  </div>
-  <div class="package" onclick="selectPackage(this,'610 Diamonds',400)">
-    💎<b>610 Diamonds</b><span>৳400</span>
-  </div>
-  <div class="package" onclick="selectPackage(this,'850 Diamonds',550)">
-    💎<b>850 Diamonds</b><span>৳550</span>
-  </div>
-  <div class="package" onclick="selectPackage(this,'1240 Diamonds',780)">
-    💎<b>1240 Diamonds</b><span>৳780</span>
-  </div>
-  <div class="package" onclick="selectPackage(this,'2530 Diamonds',1580)">
-    💎<b>2530 Diamonds</b><span>৳1,580</span>
-  </div>
-  <div class="package" onclick="selectPackage(this,'5060 Diamonds',3160)">
-    💎<b>5060 Diamonds</b><span>৳3,160</span>
-  </div>
-  <div class="package" onclick="selectPackage(this,'10120 Diamonds',6330)">
-    💎<b>10120 Diamonds</b><span>৳6,330</span>
-  </div>
-  <div class="package" onclick="selectPackage(this,'1x Weekly',145)">
-    📅<b>1x Weekly</b><span>৳145</span>
-  </div>
-  <div class="package" onclick="selectPackage(this,'1x Monthly',760)">
-    📅<b>1x Monthly</b><span>৳760</span>
-  </div>
-</div> 
  </section>
  <section class="panel">
   <h2>৩. Select Payment Method</h2>
-
   <div class="payment-options">
-
-   <button class="payment-card" id="autoCard"
-    onclick="selectAuto()">
-    <span class="payment-name">Auto Payment</span>
-    <div class="payment-logos">
-     <span class="brand-logo bkash-logo">bKash</span>
-     <span class="brand-logo nagad-logo">Nagad</span>
-     <span class="brand-logo rocket-logo">Rocket</span>
-    </div>
-   </button>
-
-   <button class="payment-card" id="walletCard"
-    onclick="selectWallet()">
-    <span style="font-size:25px">👛</span>
-    <span class="payment-name">BD TOP UP</span>
-    <strong>৳ 0.00</strong>
-   </button>
-
+   <button class="payment-card" id="bkashCard" onclick="selectAuto('bKash')"><span class="payment-name">bKash</span><span class="brand-logo bkash-logo">bKash</span></button>
+   <button class="payment-card" id="nagadCard" onclick="selectAuto('Nagad')"><span class="payment-name">Nagad</span><span class="brand-logo nagad-logo">Nagad</span></button>
+   <button class="payment-card" id="rocketCard" onclick="selectAuto('Rocket')"><span class="payment-name">Rocket</span><span class="brand-logo rocket-logo">Rocket</span></button>
+   <button class="payment-card" id="walletCard" onclick="selectWallet()"><span style="font-size:25px">👛</span><span class="payment-name">BD TOP UP</span><strong>৳ 0.00</strong></button>
   </div>
-
-  <p id="selectedPayment">
-   কোনো পেমেন্ট পদ্ধতি নির্বাচন করা হয়নি
-  </p>
+  <p id="selectedPayment">কোনো পেমেন্ট পদ্ধতি নির্বাচন করা হয়নি</p>
  </section>
-
  <section class="panel">
   <h2>৪. Order Summary</h2>
-  <p>Game: Free Fire</p>
-  <p id="selectedPackage">Package: Not selected</p>
-  <p id="selectedMethod">Payment: Not selected</p>
+  <p>Game: Free Fire</p><p id="selectedPackage">Package: Not selected</p><p id="selectedMethod">Payment: Not selected</p>
   <button onclick="buyNow()">Buy Now</button>
  </section>
-
- <section class="panel">
-  <h2>৫. Rules & Conditions</h2>
-  <p class="note">
-   ১. Player ID সঠিকভাবে লিখুন।<br>
-   ২. অর্ডারের আগে তথ্য যাচাই করুন।<br>
-   ৩. এই প্রোটোটাইপে আসল পেমেন্ট হয় না।
-  </p>
- </section>
-
+ <section class="panel"><h2>৫. Rules & Conditions</h2><p class="note">১. Player ID সঠিকভাবে লিখুন।<br>২. অর্ডারের আগে তথ্য যাচাই করুন।<br>৩. এই প্রোটোটাইপে আসল পেমেন্ট হয় না।</p></section>
 </section>
 
-<!-- PAGE 2: MOBILE BANKING -->
-<section class="panel hidden" id="providerPage">
- <h2>Select Mobile Banking</h2>
-
- <div class="payment-options">
-
-  <button class="payment-card"
-   onclick="location.href='bkash.html'">
-   <span class="brand-logo bkash-logo">bKash</span>
-  </button>
-
-  <button class="payment-card"
-   onclick="chooseProvider('Nagad')">
-   <span class="brand-logo nagad-logo">Nagad</span>
-  </button>
-
-  <button class="payment-card"
-   onclick="chooseProvider('Rocket')">
-   <span class="brand-logo rocket-logo">Rocket</span>
-  </button>
-
- </div>
-
- <button class="home-btn" onclick="showMain()">
-  Back
- </button>
-</section>
-
-<!-- PAGE 3: INVOICE -->
 <section class="panel hidden" id="invoicePage">
-
  <h2 id="invoiceTitle">Payment Invoice</h2>
-
- <p>Invoice ID:</p>
- <b id="invoiceId"></b>
-
- <h1 id="invoiceAmount">৳ 0.00</h1>
-
- <p>Selected Payment Method</p>
- <div class="invoice-number" id="invoiceMethod"></div>
-
- <p class="note">
-  এটি একটি প্রোটোটাইপ ইনভয়েস। কোনো টাকা পাঠাবেন না।
- </p>
-
- <button class="verify-btn" onclick="verifyPayment()">
-  VERIFY
- </button>
-
- <button class="home-btn" onclick="showMain()">
-  Back
- </button>
+ <p>Invoice ID:</p><b id="invoiceId"></b>
+ <h1 id="invoiceAmount">Prototype</h1>
+ <p>Selected Payment Method</p><div class="invoice-number" id="invoiceMethod"></div>
+ <p class="note">এটি একটি প্রোটোটাইপ ইনভয়েস। কোনো টাকা পাঠাবেন না। এখানে আসল পেমেন্ট বা যাচাই হয় না।</p>
+ <button class="verify-btn" onclick="verifyPayment()">VERIFY (DEMO)</button>
+ <button class="home-btn" onclick="showMain()">Back</button>
 </section>
 
-<!-- PAGE 4: STATUS -->
 <section class="panel hidden" id="reviewPage">
-
- <h2 style="text-align:center">
-  Payment Under Review
- </h2>
-
- <p class="status">
-  এটি প্রোটোটাইপের নমুনা অবস্থা।
-  কোনো পেমেন্ট জমা বা যাচাই হয়নি।
- </p>
-
- <hr>
-
- <p>Order ID: <b id="reviewOrderId"></b></p>
- <p>Game: Free Fire</p>
- <p>Package: <span id="reviewPackage"></span></p>
- <p>Payment: <span id="reviewMethod"></span></p>
- <p>Status: Prototype</p>
-
- <button class="home-btn" onclick="showMain()">
-  ⌂ Home
- </button>
+ <h2 style="text-align:center">Payment Under Review</h2>
+ <p class="status">এটি প্রোটোটাইপের নমুনা অবস্থা। কোনো পেমেন্ট জমা বা যাচাই হয়নি।</p><hr>
+ <p>Order ID: <b id="reviewOrderId"></b></p><p>Game: Free Fire</p><p>Package: <span id="reviewPackage"></span></p><p>Payment: <span id="reviewMethod"></span></p><p>Status: Prototype</p>
+ <button class="home-btn" onclick="showMain()">⌂ Home</button>
 </section>
-
 </main>
-
 <footer>© 2026 BD TOP UP</footer>
-
 <script>
 let packageName='';
 let paymentName='';
 let orderId='';
+let packagePrice=0;
 
 function hideAll(){
- document.getElementById('mainPage').classList.add('hidden');
- document.getElementById('providerPage').classList.add('hidden');
- document.getElementById('invoicePage').classList.add('hidden');
- document.getElementById('reviewPage').classList.add('hidden');
+ ['mainPage','invoicePage','reviewPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
 }
-
 function showMain(){
  hideAll();
  document.getElementById('mainPage').classList.remove('hidden');
  window.scrollTo(0,0);
 }
-
-function selectPackage(el,name){
- document.querySelectorAll('.package')
- .forEach(x=>x.classList.remove('selected'));
-
+function selectPackage(el,name,price){
+ document.querySelectorAll('.package').forEach(x=>x.classList.remove('selected'));
  el.classList.add('selected');
  packageName=name;
-
- document.getElementById('selectedPackage')
- .textContent='Package: '+name;
+ packagePrice=Number(price);
+ document.getElementById('selectedPackage').textContent='Package: '+name+' — ৳'+packagePrice;
 }
-
-function selectAuto(){
- paymentName='Auto Payment';
-
- document.getElementById('autoCard')
- .classList.add('selected');
-
- document.getElementById('walletCard')
- .classList.remove('selected');
-
- document.getElementById('selectedMethod')
- .textContent='Payment: Auto Payment';
-
- document.getElementById('selectedPayment')
- .textContent='নির্বাচিত: Auto Payment';
+function selectAuto(provider){
+ paymentName=provider;
+ ['bkashCard','nagadCard','rocketCard','walletCard'].forEach(id=>document.getElementById(id).classList.remove('selected'));
+ const selectedId=provider==='bKash'?'bkashCard':provider==='Nagad'?'nagadCard':'rocketCard';
+ document.getElementById(selectedId).classList.add('selected');
+ document.getElementById('selectedMethod').textContent='Payment: '+provider;
+ document.getElementById('selectedPayment').textContent='Selected: '+provider;
 }
-
 function selectWallet(){
  paymentName='BD TOP UP Wallet';
-
- document.getElementById('walletCard')
- .classList.add('selected');
-
- document.getElementById('autoCard')
- .classList.remove('selected');
-
- document.getElementById('selectedMethod')
- .textContent='Payment: '+paymentName;
-
- document.getElementById('selectedPayment')
- .textContent='নির্বাচিত: Wallet';
+ ['bkashCard','nagadCard','rocketCard'].forEach(id=>document.getElementById(id).classList.remove('selected'));
+ document.getElementById('walletCard').classList.add('selected');
+ document.getElementById('selectedMethod').textContent='Payment: '+paymentName;
+ document.getElementById('selectedPayment').textContent='Selected: Wallet';
 }
-
 function buyNow(){
  const playerId=document.getElementById('playerId').value.trim();
-
- if(!playerId){
-  alert('Player ID লিখুন');
-  return;
- }
-
- if(!packageName){
-  alert('একটি প্যাকেজ নির্বাচন করুন');
-  return;
- }
-
- if(!paymentName){
-  alert('পেমেন্ট পদ্ধতি নির্বাচন করুন');
-  return;
- }
-
- if(paymentName==='BD TOP UP Wallet'){
-  alert('Wallet সুবিধাটি এখনো চালু হয়নি');
-  return;
- }
-
- const selected = document.querySelector('.package.selected');
- if(!selected){
-  alert('একটি প্যাকেজ নির্বাচন করুন');
-  return;
- }
-
- const priceText = selected.querySelector('span').textContent;
- const price = priceText.replace(/[^\d]/g,'');
-sessionStorage.setItem('bdPlayerId', playerId);
-sessionStorage.setItem('bdPackage', packageName);
- sessionStorage.setItem('bdPrice',price);
-
- hideAll();
- document.getElementById('providerPage').classList.remove('hidden');
- window.scrollTo(0,0);
- }
-
+ if(!playerId){alert('Player ID লিখুন');return;}
+ if(!packageName){alert('একটি প্যাকেজ নির্বাচন করুন');return;}
+ if(!paymentName){alert('পেমেন্ট পদ্ধতি নির্বাচন করুন');return;}
+ if(paymentName==='BD TOP UP Wallet'){alert('Wallet সুবিধাটি এখনো চালু হয়নি');return;}
+ sessionStorage.setItem('bdPlayerId',playerId);
+ sessionStorage.setItem('bdPackage',packageName);
+ sessionStorage.setItem('bdPrice',String(packagePrice));
+ chooseProvider(paymentName);
+}
 function chooseProvider(provider){
  paymentName=provider;
  orderId='BD-'+Date.now().toString().slice(-8);
-
- document.getElementById('invoiceTitle')
- .textContent=provider+' Payment Invoice';
-
- document.getElementById('invoiceId')
- .textContent=orderId;
-
- document.getElementById('invoiceMethod')
- .textContent=provider;
-
- document.getElementById('invoiceAmount')
- .textContent='প্রোটোটাইপ';
-
+ document.getElementById('invoiceTitle').textContent=provider+' Payment Invoice';
+ document.getElementById('invoiceId').textContent=orderId;
+ document.getElementById('invoiceMethod').textContent=provider;
+ document.getElementById('invoiceAmount').textContent='৳ '+packagePrice+' (Demo only)';
  hideAll();
- document.getElementById('invoicePage')
- .classList.remove('hidden');
-
+ document.getElementById('invoicePage').classList.remove('hidden');
  window.scrollTo(0,0);
 }
-
 function verifyPayment(){
- document.getElementById('reviewOrderId')
- .textContent=orderId;
-
- document.getElementById('reviewPackage')
- .textContent=packageName;
-
- document.getElementById('reviewMethod')
- .textContent=paymentName;
-
+ document.getElementById('reviewOrderId').textContent=orderId;
+ document.getElementById('reviewPackage').textContent=packageName;
+ document.getElementById('reviewMethod').textContent=paymentName;
  hideAll();
- document.getElementById('reviewPage')
- .classList.remove('hidden');
-
+ document.getElementById('reviewPage').classList.remove('hidden');
  window.scrollTo(0,0);
 }
 </script>
-
 </body>
-   </html>
+</html>
