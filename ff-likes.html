@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Fire - 200 Like Daily | BD TOP UP</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:15px;
+  background:#f4f5f9;
+  color:#222;
+  font-family:Arial,sans-serif;
+}
+.container{
+  max-width:500px;
+  margin:auto;
+}
+.card{
+  background:#fff;
+  padding:16px;
+  border-radius:12px;
+  margin-bottom:14px;
+  box-shadow:0 2px 8px #0000000d;
+}
+h2{
+  font-size:20px;
+  margin:5px 0 18px;
+}
+h3{
+  font-size:16px;
+  margin:0 0 14px;
+}
+label{
+  display:block;
+  font-size:14px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+input{
+  width:100%;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  font-size:15px;
+}
+.packages{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.package{
+  border:1px solid #ddd;
+  border-radius:9px;
+  padding:13px 8px;
+  text-align:center;
+  cursor:pointer;
+  background:white;
+}
+.package.selected{
+  border:2px solid #16834a;
+  background:#effaf3;
+}
+.package strong{
+  display:block;
+  font-size:16px;
+  margin-bottom:6px;
+}
+.package span{
+  color:#16834a;
+  font-weight:bold;
+}
+.package small{
+  display:block;
+  color:#666;
+  margin-top:5px;
+}
+.payments{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.payment{
+  border:1px solid #ddd;
+  border-radius:8px;
+  padding:13px;
+  text-align:center;
+  cursor:pointer;
+  font-weight:bold;
+}
+.payment.selected{
+  border:2px solid #16834a;
+  background:#effaf3;
+}
+.buy{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:9px;
+  background:#16834a;
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:0 0 14px;
+}
+.rules{
+  font-size:13px;
+  line-height:1.8;
+  color:#333;
+}
+.rules p{margin:8px 0}
+.notice{
+  background:#fff8e8;
+  padding:10px;
+  border-radius:8px;
+  color:#75551b;
+  font-size:12px;
+  line-height:1.6;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="card">
+  <h2>Free Fire - 200 Like প্রতিদিন</h2>
+  <h3>Account Info</h3>
+  <label for="playerId">Player Id</label>
+  <input id="playerId" type="text"
+    inputmode="numeric"
+    placeholder="Enter Player ID">
+</div>
+
+<div class="card">
+  <h3>Select Recharge</h3>
+  <div class="packages">
+
+    <div class="package" data-price="20"
+      data-name="200 Likes" data-duration="Instant Delivery">
+      <strong>200 Likes</strong>
+      <span>৳20</span>
+      <small>Instant Delivery</small>
+    </div>
+
+    <div class="package" data-price="35"
+      data-name="400 Likes" data-duration="2 Days">
+      <strong>400 Likes</strong>
+      <span>৳35</span>
+      <small>2 Days Package</small>
+    </div>
+
+    <div class="package" data-price="55"
+      data-name="600 Likes" data-duration="3 Days">
+      <strong>600 Likes</strong>
+      <span>৳55</span>
+      <small>3 Days Package</small>
+    </div>
+
+    <div class="package" data-price="125"
+      data-name="1400 Likes" data-duration="7 Days">
+      <strong>1400 Likes</strong>
+      <span>৳125</span>
+      <small>7 Days Package</small>
+    </div>
+
+    <div class="package" data-price="250"
+      data-name="3000 Likes" data-duration="15 Days">
+      <strong>3000 Likes</strong>
+      <span>৳250</span>
+      <small>15 Days Package</small>
+    </div>
+
+    <div class="package" data-price="475"
+      data-name="6000 Likes" data-duration="1 Month">
+      <strong>6000 Likes</strong>
+      <span>৳475</span>
+      <small>1 Month Package</small>
+    </div>
+
+    <div class="package" data-price="900"
+      data-name="12000 Likes" data-duration="2 Months">
+      <strong>12000 Likes</strong>
+      <span>৳900</span>
+      <small>2 Month Package</small>
+    </div>
+
+  </div>
+</div>
+
+<div class="card">
+  <h3>Select Payment</h3>
+  <div class="payments">
+    <div class="payment" data-method="bKash">bKash</div>
+    <div class="payment" data-method="Nagad">Nagad</div>
+    <div class="payment" data-method="Rocket">Rocket</div>
+    <div class="payment" data-method="BD TOP UP Wallet">
+      BD TOP UP Wallet
+    </div>
+  </div>
+</div>
+
+<button class="buy" onclick="buyNow()">BUY NOW</button>
+
+<div class="card rules">
+  <h3>Rules &amp; Conditions</h3>
+
+  <p>📢 অর্ডার করার আগে ভালোভাবে পড়ে নিন!</p>
+  <p>✅ এক আইডিতে প্রতিদিন একবার অর্ডার করতে পারবেন।</p>
+  <p>❌ একই দিনে একই আইডিতে বারবার অর্ডার করলে টাকা ফেরত দেওয়া হবে না।</p>
+
+  <hr>
+
+  <p>👍 <b>Likes Package সংক্রান্ত গুরুত্বপূর্ণ তথ্য:</b></p>
+
+  <p>⚡ 200 Likes ⇨ Instant Delivery</p>
+  <p>➡️ Instant package অর্ডার করার পর সাথে সাথে লাইক চলে যাবে।</p>
+  <p>➡️ আইডিতে ঢুকে থাকলে বের হয়ে আবার ঢুকলে লাইক যোগ হয়ে যাবে।</p>
+
+  <p>📦 400 Likes ⇨ 2 Days Package</p>
+  <p>➡️ মোট ৪০০ লাইক সম্পূর্ণ পেতে ২ দিন সময় লাগবে।</p>
+  <p>➡️ প্রতিদিন ২০০ করে লাইক ডেলিভারি হবে।</p>
+
+  <p>📦 600 Likes ⇨ 3 Days Package</p>
+  <p>➡️ মোট ৬০০ লাইক সম্পূর্ণ পেতে ৩ দিন সময় লাগবে।</p>
+  <p>➡️ প্রতিদিন ২০০ করে লাইক ডেলিভারি হবে।</p>
+
+  <p>📦 1400 Likes ⇨ 7 Days Package</p>
+  <p>➡️ মোট ১৪০০ লাইক সম্পূর্ণ পেতে ৭ দিন সময় লাগবে।</p>
+  <p>➡️ প্রতিদিন ২০০ করে লাইক ডেলিভারি হবে।</p>
+
+  <p>📦 3000 Likes ⇨ 15 Days Package</p>
+  <p>➡️ মোট ৩০০০ লাইক সম্পূর্ণ পেতে ১৫ দিন সময় লাগবে।</p>
+  <p>➡️ প্রতিদিন ২০০ করে লাইক ডেলিভারি হবে।</p>
+
+  <p>📦 6000 Likes ⇨ 1 Month Package</p>
+  <p>➡️ মোট ৬০০০ লাইক সম্পূর্ণ পেতে ৩০ দিন সময় লাগবে।</p>
+  <p>➡️ প্রতিদিন ২০০ করে লাইক ডেলিভারি হবে।</p>
+
+  <p>📦 12000 Likes ⇨ 2 Month Package</p>
+  <p>➡️ মোট ১২০০০ লাইক সম্পূর্ণ পেতে ৬০ দিন সময় লাগবে।</p>
+  <p>➡️ প্রতিদিন ২০০ করে লাইক ডেলিভারি হবে।</p>
+
+  <hr>
+
+  <p>⚠️ <b>ডেলিভারি নিয়ম:</b></p>
+  <p>Instant package সাথে সাথে ডেলিভারি হবে। Long-term package গুলোতে প্রতিদিন নির্দিষ্ট পরিমাণ লাইক ডেলিভারি হবে।</p>
+
+  <p>📩 <b>লাইক না পেলে করণীয়:</b></p>
+  <p>নির্ধারিত সময়ের মধ্যে লাইক না পেলে আমাদের Customer Support-এ যোগাযোগ করুন।</p>
+
+  <p>📞 <b>সাপোর্ট সময়:</b></p>
+  <p>বাংলাদেশ সময় সকাল ৯:০০ – রাত ১২:০০ (9 AM – 12 AM)</p>
+</div>
+
+<div class="notice">
+  এটি অর্ডার পেজের প্রাথমিক UI। BUY NOW এখনো লাইভ পেমেন্ট বা Admin Order API-তে সংযুক্ত নয়।
+</div>
+
+</div>
+
+<script>
+let selectedPackage = null;
+let selectedPayment = null;
+
+document.querySelectorAll(".package").forEach(item=>{
+  item.addEventListener("click",()=>{
+    document.querySelectorAll(".package")
+      .forEach(p=>p.classList.remove("selected"));
+    item.classList.add("selected");
+    selectedPackage = item;
+  });
+});
+
+document.querySelectorAll(".payment").forEach(item=>{
+  item.addEventListener("click",()=>{
+    document.querySelectorAll(".payment")
+      .forEach(p=>p.classList.remove("selected"));
+    item.classList.add("selected");
+    selectedPayment = item.dataset.method;
+  });
+});
+
+function buyNow(){
+  const uid = document.getElementById("playerId").value.trim();
+
+  if(!uid){
+    alert("Please enter Player ID");
+    return;
+  }
+
+  if(!/^[0-9]{5,20}$/.test(uid)){
+    alert("Please enter a valid Player ID");
+    return;
+  }
+
+  if(!selectedPackage){
+    alert("Please select a recharge package");
+    return;
+  }
+
+  if(!selectedPayment){
+    alert("Please select a payment method");
+    return;
+  }
+
+  alert(
+    "আপনার নির্বাচিত প্যাকেজ:\n"+
+    selectedPackage.dataset.name+
+    "\nAmount: ৳"+selectedPackage.dataset.price+
+    "\nPayment: "+selectedPayment+
+    "\n\nঅর্ডার API সংযুক্ত না থাকায় এখনো অর্ডার জমা হয়নি।"
+  );
+}
+</script>
+
+</body>
+  </html>
