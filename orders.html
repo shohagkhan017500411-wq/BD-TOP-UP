@@ -1,229 +1,162 @@
-
-
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Orders - BD TOP UP</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f5f6fa;
- color:#171717;
- padding-bottom:30px;
-}
-header{
- background:#101d35;
- color:white;
- padding:18px;
- display:flex;
- align-items:center;
- gap:15px;
-}
-header a{
- color:white;
- text-decoration:none;
- font-size:24px;
-}
-header h2{margin:0;font-size:21px}
-.container{
- max-width:650px;
- margin:auto;
- padding:15px;
-}
-.clock{
- background:#101d35;
- color:white;
- text-align:center;
- padding:22px;
- border-radius:14px;
- margin:15px 0;
-}
-#time{
- color:#ffd54a;
- font-size:30px;
- font-weight:bold;
-}
-#date{margin:8px 0}
-.order-box{
- background:white;
- padding:18px;
- border-radius:12px;
- margin-top:15px;
- box-shadow:0 2px 8px #0001;
-}
-.order-box h3{margin-top:0}
-.empty{
- text-align:center;
- padding:35px 15px;
- background:white;
- border-radius:12px;
- margin-top:15px;
- color:#777;
-}
+body{margin:0;background:#f5f6fa;font-family:Arial;color:#171717;padding-bottom:70px}
+header{background:#101d35;color:white;padding:18px;display:flex;gap:15px}
+header a{color:white;text-decoration:none;font-size:24px}
+header h2{margin:0}
+.container{max-width:650px;margin:auto;padding:15px}
+.clock{background:#101d35;color:white;text-align:center;padding:20px;border-radius:14px;margin:15px 0}
+#time{font-size:28px;color:#ffd54a;font-weight:bold}
+.section-title{font-size:17px;margin:24px 2px 10px}
+.order-card{background:white;padding:15px;border-radius:12px;margin:10px 0;box-shadow:0 2px 8px #0001}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.status{font-size:12px;padding:6px 9px;border-radius:20px;background:#fff1cf;color:#805600}
+.completed,.approved{background:#dcfce7;color:#166534}
+.processing{background:#dbeafe;color:#1d4ed8}
+.rejected,.cancelled{background:#fee2e2;color:#991b1b}
+.meta{font-size:13px;color:#666;margin:9px 0}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+button{padding:8px 12px;border:1px solid #142747;border-radius:8px;background:white;color:#142747;font-weight:bold}
+.details{display:none;background:#f7f8fb;padding:12px;border-radius:8px;margin-top:12px;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.details.open{display:block}
+.empty{background:white;text-align:center;padding:22px;color:#777;border-radius:10px}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:#080d18;padding:12px 0}
+.bottom-nav a{color:white;text-align:center;text-decoration:none;font-size:13px}
 </style>
 </head>
-
 <body>
-
-<header>
- <a href="index.html">←</a>
- <h2>My Orders</h2>
-</header>
+<header><a href="index.html">←</a><h2>My Orders</h2></header>
 
 <div class="container">
-
- <div class="clock">
-  <div id="time">00:00:00 AM</div>
-  <div id="date"></div>
-  <small>বাংলাদেশ সময় 🇧🇩</small>
- </div>
-
- <div class="order-box">
-  <h3>📦 Order History</h3>
- <div id="ordersList">
-  <p>অর্ডার লোড হচ্ছে...</p>
- </div>
- </div>
-
+<div class="clock">
+<div id="time">00:00:00 AM</div>
+<div id="date"></div>
+<small>Bangladesh Time 🇧🇩</small>
+</div>
+<div id="ordersList">Loading orders...</div>
 </div>
 
 <script>
-function updateClock(){
- const now=new Date();
-
- document.getElementById("time").textContent=
- new Intl.DateTimeFormat("en-US",{
-  timeZone:"Asia/Dhaka",
-  hour:"2-digit",
-  minute:"2-digit",
-  second:"2-digit",
-  hour12:true
- }).format(now);
-
- document.getElementById("date").textContent=
- new Intl.DateTimeFormat("bn-BD",{
-  timeZone:"Asia/Dhaka",
-  weekday:"long",
-  year:"numeric",
-  month:"long",
-  day:"numeric"
- }).format(now);
+function clock(){
+const n=new Date();
+document.getElementById("time").textContent=
+new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(n);
+document.getElementById("date").textContent=
+new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dhaka",dateStyle:"full"}).format(n);
 }
-updateClock();
-setInterval(updateClock,1000);
-</script>  
- <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+clock();setInterval(clock,1000);
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
-  authDomain: "bd-top-up-7cc7b.firebaseapp.com",
-  projectId: "bd-top-up-7cc7b",
-  storageBucket: "bd-top-up-7cc7b.firebasestorage.app",
-  messagingSenderId: "106650467176",
-  appId: "1:106650467176:web:204865206e7a9e3ad2b4dd"
+const firebaseConfig={
+apiKey:"AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+authDomain:"bd-top-up-7cc7b.firebaseapp.com",
+projectId:"bd-top-up-7cc7b",
+storageBucket:"bd-top-up-7cc7b.firebasestorage.app",
+messagingSenderId:"106650467176",
+appId:"1:106650467176:web:204865206e7a9e3ad2b4dd"
 };
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 
-if (!firebase.apps.length) {
-  firebase.initializeApp(firebaseConfig);
+function esc(v){
+return String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function money(v){return "৳"+Number(v||0).toFixed(2).replace(/\.00$/,"")}
+function date(v){return v?new Date(v).toLocaleString("en-GB",{timeZone:"Asia/Dhaka"}):"—"}
+function line(k,v){return `<div>${esc(k)}: <b>${esc(v)}</b></div>`}
+function toggleDetails(id){document.getElementById(id)?.classList.toggle("open")}
+function card(title,status,summary,amount,details){
+const id="d"+Math.random().toString(36).slice(2);
+const cls=String(status||"pending").toLowerCase().replace(/[^a-z]/g,"");
+return `<div class="order-card">
+<div class="top"><b>${esc(title)}</b><span class="status ${cls}">${esc(String(status||"pending").replace(/_/g," "))}</span></div>
+<div class="meta">${esc(summary)}</div>
+<div class="price"><b>${esc(amount)}</b><button onclick="toggleDetails('${id}')">View Details</button></div>
+<div class="details" id="${id}">${details}</div>
+</div>`;
 }
 
-async function loadCustomerOrders(user) {
-  const box = document.getElementById("ordersList");
-
-  try {
-    const token = await user.getIdToken();
-    const response = await fetch(
-      "https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/bd-topup-orders",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + token
-        },
-        body: JSON.stringify({ action: "list" }),
-        cache: "no-store"
-      }
-    );
-
-    const result = await response.json();
-    if (!response.ok || !result.ok) throw new Error();
-
-    const orders = result.orders || [];
-    if (!orders.length) {
-      box.innerHTML = "<p>তোমার কোনো অর্ডার এখনো নেই।</p>";
-      return;
-    }
-
-    box.innerHTML = orders.map(order => `
-      <div style="padding:14px;border-bottom:1px solid #ddd">
-        <b>${order.package_name || "Package"}</b>
-        <p>Game UID: ${order.game_uid || ""}</p>
-        <p>Status: <strong>${order.status || "pending"}</strong></p>
-      </div>
-    `).join("");
-
-  } catch (error) {
-    box.innerHTML = "<p>অর্ডার লোড করা যায়নি। আবার চেষ্টা করো।</p>";
-  }
-}
-
-let currentOrdersUser = null;
-let ordersRefreshTimer = null;
-
-firebase.auth().onAuthStateChanged(user => {
-  const box = document.getElementById("ordersList");
-  currentOrdersUser = user;
-
-  if (ordersRefreshTimer) clearInterval(ordersRefreshTimer);
-
-  if (!user) {
-    box.innerHTML = "<p>অর্ডার দেখতে Google দিয়ে লগইন করুন।</p>";
-    return;
-  }
-
-  loadCustomerOrders(user);
-
-  ordersRefreshTimer = setInterval(() => {
-    if (currentOrdersUser) {
-      loadCustomerOrders(currentOrdersUser);
-    }
-  }, 15000);
+async function loadOrders(user){
+const box=document.getElementById("ordersList");
+try{
+const token=await user.getIdToken();
+const response=await fetch("https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/bd-topup-orders",{
+method:"POST",
+headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+body:JSON.stringify({action:"customer_orders"}),
+cache:"no-store"
 });
- </script>
-<style>
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  display: flex;
-  justify-content: space-around;
-  background: #080d18;
-  padding: 12px 0;
-  z-index: 999;
+const r=await response.json();
+if(!response.ok||!r.ok)throw Error(r.error||"REQUEST_FAILED");
+
+const games=r.orders||[];
+const vouchers=r.product_orders||[];
+const topups=r.topup_requests||[];
+
+const gameHTML=games.length?games.map(o=>card(
+"Free Fire UID Top Up - "+o.package_name,o.status,
+"UID: "+o.game_uid+" · Order ID: "+o.id,money(o.amount_bdt),
+line("Order ID",o.id)+line("Game UID",o.game_uid)+
+line("Player Name",o.game_nickname)+line("Package",o.package_name)+
+line("Diamonds",o.diamonds)+line("Price",money(o.amount_bdt))+
+line("Payment Method",o.payment_method)+line("Date",date(o.created_at))+
+line("Status",o.status)+line("Admin Note",o.admin_note)
+)).join(""):'<div class="empty">No Free Fire UID Top Up orders yet.</div>';
+
+const voucherHTML=vouchers.length?vouchers.map(o=>card(
+o.product_name||"FF UNIPIN VOUCHER",o.status,
+"Order ID: "+o.id,money(o.amount_bdt),
+line("Order ID",o.id)+line("Product",o.product_name)+
+line("Product Code",o.product_code)+line("Package",o.package_name)+
+line("Customer Reference",o.customer_reference)+
+line("Voucher Code",o.voucher_code)+line("Price",money(o.amount_bdt))+
+line("Date",date(o.created_at))+line("Status",o.status)
+)).join(""):'<div class="empty">No FF UNIPIN VOUCHER orders yet.</div>';
+
+const moneyHTML=topups.length?topups.map(o=>card(
+"Wallet Add Money Request",o.status,
+"Request ID: "+o.id+" · "+o.payment_method,money(o.amount),
+line("Request ID",o.id)+line("Request Type","Add Money")+
+line("Amount",money(o.amount))+line("Payment Method",o.payment_method)+
+line("Demo Reference",o.transaction_reference)+
+line("Date",date(o.created_at))+line("Status",o.status)+
+line("Admin Note",o.admin_note)
+)).join(""):'<div class="empty">No Add Money requests yet.</div>';
+
+box.innerHTML=
+'<h3 class="section-title">Free Fire UID Top Up</h3>'+gameHTML+
+'<h3 class="section-title">FF UNIPIN VOUCHER</h3>'+voucherHTML+
+'<h3 class="section-title">Add Money</h3>'+moneyHTML;
+
+}catch(e){
+box.innerHTML='<div class="empty">Orders could not be loaded. Please refresh and try again.</div>';
 }
-.bottom-nav a {
-  color: white;
-  text-align: center;
-  text-decoration: none;
-  font-size: 13px;
 }
-body { padding-bottom: 65px; }
-</style>
+
+firebase.auth().onAuthStateChanged(user=>{
+const box=document.getElementById("ordersList");
+if(!user){
+box.innerHTML='<div class="empty">Please sign in with Google to view your orders.</div>';
+return;
+}
+loadOrders(user);
+setInterval(()=>loadOrders(user),15000);
+});
+</script>
 
 <nav class="bottom-nav">
-  <a href="index.html">⌂<br>Home</a>
-  <a href="orders.html">▣<br>Orders</a>
-  <a href="support.html">☏<br>Support</a>
-  <a href="profile.html">♙<br>Profile</a>
- </nav>
+<a href="index.html">⌂<br>Home</a>
+<a href="orders.html">▣<br>Orders</a>
+<a href="support.html">☏<br>Support</a>
+<a href="profile.html">♙<br>Profile</a>
+</nav>
 </body>
 </html>
-         ꧁༒☬𝓜𝓓.𝓼𝓪𝓳𝓲𝓭 𝓴𝓱𝓪𝓷☬༒꧂
