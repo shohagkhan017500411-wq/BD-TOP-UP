@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Level Up Pass | BD TOP UP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:15px;background:#f4f5f9;color:#222;font-family:Arial,sans-serif}
+.container{max-width:500px;margin:auto}
+.card{background:white;padding:16px;border-radius:12px;margin-bottom:14px;box-shadow:0 2px 8px #0000000d}
+h2{font-size:20px;margin:5px 0 18px}
+h3{font-size:16px;margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:bold;margin-bottom:8px}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+.packages,.payments{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.package,.payment{border:1px solid #ddd;border-radius:9px;padding:14px 8px;text-align:center;cursor:pointer;background:white}
+.package.selected,.payment.selected{border:2px solid #16834a;background:#effaf3}
+.package strong{display:block;font-size:16px;margin-bottom:7px}
+.package span{color:#16834a;font-weight:bold}
+.buy{width:100%;padding:15px;border:0;border-radius:9px;background:#16834a;color:white;font-size:17px;font-weight:bold;cursor:pointer;margin:0 0 14px}
+.rules{font-size:13px;line-height:1.8;color:#333}
+.rules p{margin:8px 0}
+.notice{background:#fff8e8;padding:10px;border-radius:8px;color:#75551b;font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="card">
+<h2>New Level Up Pass</h2>
+<h3>Account Info</h3>
+<label for="playerId">Player Id</label>
+<input id="playerId" type="text" inputmode="numeric"
+placeholder="Enter Player ID">
+</div>
+
+<div class="card">
+<h3>Select Recharge</h3>
+<div class="packages">
+
+<div class="package" data-name="Level 6" data-price="40">
+<strong>Level 6</strong><span>৳40</span>
+</div>
+
+<div class="package" data-name="Level 10" data-price="70">
+<strong>Level 10</strong><span>৳70</span>
+</div>
+
+<div class="package" data-name="Level 15" data-price="70">
+<strong>Level 15</strong><span>৳70</span>
+</div>
+
+<div class="package" data-name="Level 20" data-price="70">
+<strong>Level 20</strong><span>৳70</span>
+</div>
+
+<div class="package" data-name="Level 25" data-price="70">
+<strong>Level 25</strong><span>৳70</span>
+</div>
+
+<div class="package" data-name="Level 30" data-price="100">
+<strong>Level 30</strong><span>৳100</span>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<h3>Select Payment</h3>
+<div class="payments">
+<div class="payment" data-method="bKash">bKash</div>
+<div class="payment" data-method="Nagad">Nagad</div>
+<div class="payment" data-method="Rocket">Rocket</div>
+<div class="payment" data-method="BD TOP UP Wallet">
+BD TOP UP Wallet
+</div>
+</div>
+</div>
+
+<button class="buy" onclick="buyNow()">BUY NOW</button>
+
+<div class="card rules">
+<h3>Rules &amp; Conditions</h3>
+
+<p>📢 অর্ডার করার আগে ভালোভাবে পড়ে নিন!</p>
+
+<p>✅ অর্ডার করার আগে আপনার Player ID ভালোভাবে যাচাই করুন।</p>
+
+<p>❌ ভুল Player ID দিলে অর্ডার সম্পন্ন নাও হতে পারে।</p>
+
+<p>✅ Level Up Package নির্বাচন করার আগে সঠিক Level নিশ্চিত করুন।</p>
+
+<p>📦 অর্ডার কনফার্ম করার পর ডেলিভারির জন্য অপেক্ষা করুন।</p>
+
+<p>📩 ডেলিভারি নিয়ে কোনো সমস্যা হলে Customer Support-এ যোগাযোগ করুন।</p>
+</div>
+
+<div class="notice">
+এটি অর্ডার পেজের প্রাথমিক UI। BUY NOW এখনো লাইভ পেমেন্ট বা Admin Order API-তে সংযুক্ত নয়।
+</div>
+
+</div>
+
+<script>
+let selectedPackage = null;
+let selectedPayment = null;
+
+document.querySelectorAll(".package").forEach(item=>{
+  item.addEventListener("click",()=>{
+    document.querySelectorAll(".package").forEach(p=>
+      p.classList.remove("selected")
+    );
+    item.classList.add("selected");
+    selectedPackage = item;
+  });
+});
+
+document.querySelectorAll(".payment").forEach(item=>{
+  item.addEventListener("click",()=>{
+    document.querySelectorAll(".payment").forEach(p=>
+      p.classList.remove("selected")
+    );
+    item.classList.add("selected");
+    selectedPayment = item.dataset.method;
+  });
+});
+
+function buyNow(){
+  const uid = document.getElementById("playerId").value.trim();
+
+  if(!uid){
+    alert("Please enter Player ID");
+    return;
+  }
+
+  if(!/^[0-9]{5,20}$/.test(uid)){
+    alert("Please enter a valid Player ID");
+    return;
+  }
+
+  if(!selectedPackage){
+    alert("Please select a recharge package");
+    return;
+  }
+
+  if(!selectedPayment){
+    alert("Please select a payment method");
+    return;
+  }
+
+  alert(
+    "Package: " + selectedPackage.dataset.name +
+    "\nAmount: ৳" + selectedPackage.dataset.price +
+    "\nPayment: " + selectedPayment +
+    "\n\nএটি পরীক্ষামূলক পেজ। এখনো অর্ডার জমা হয়নি।"
+  );
+}
+</script>
+</body>
+  </html>
