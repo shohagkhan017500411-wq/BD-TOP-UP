@@ -33,6 +33,7 @@ input{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;font-size:
 <div class="logo">ROCKET</div>
 <h2 style="color:white">Rocket Payment</h2>
 </div>
+
 <div class="container"><div class="card">
 <h2 id="heading">Payment Amount</h2>
 <div class="amount" id="amount">৳ 0</div>
@@ -46,16 +47,17 @@ input{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;font-size:
 </div>
 
 <label id="referenceLabel">Transaction ID</label>
-<input id="trx" type="text" placeholder="Enter Transaction ID" maxlength="100">
+<input id="trx" type="text" placeholder="Enter Transaction ID" maxlength="100" autocomplete="off">
 
 <div id="loginMessage" class="hidden">
-<p>Please login with Google to submit your demo request.</p>
+<p>Please login with Google to submit your request.</p>
 <button class="primary" onclick="googleLogin()">Continue with Google</button>
 </div>
 
-<button class="primary" id="confirmButton" onclick="confirmOrder()">CONFIRM ORDER</button>
+<button class="primary" id="confirmButton" onclick="confirmOrder()">VERIFY</button>
 <button class="back" onclick="location.href='add-money.html'">BACK</button>
-<p class="note" id="message"> interface only. No payment will be processed. Do not send money.</p>
+
+<p class="note" id="message">Manual review only. Never enter your PIN or OTP here.</p>
 <div class="status" id="status"></div>
 </div></div>
 
@@ -75,35 +77,46 @@ const params=new URLSearchParams(location.search);
 const walletAmount=sessionStorage.getItem("bdWalletTopupAmount");
 const walletMode=walletAmount!==null;
 const amount=params.get("price")||walletAmount||"0";
+
 document.getElementById("amount").textContent="৳ "+Number(amount).toLocaleString("en-IN");
 
 if(walletMode){
  document.getElementById("heading").textContent="Add Money Request";
- document.getElementById("numberArea").classList.add("hidden");
- document.getElementById("referenceLabel").textContent="Demo Reference";
- document.getElementById("trx").placeholder="Enter a demo reference";
+ document.getElementById("referenceLabel").textContent="Transaction ID";
+ document.getElementById("trx").placeholder="Enter Transaction ID";
  document.getElementById("message").textContent=
- "Demo only. Do not send money. This creates a pending demo request only. No real payment or wallet credit is made.";
+ "Demo request only. Admin must manually check the payment. No real payment is verified and no real wallet balance is added.";
 }
 
 function copyNumber(){
  const number=document.getElementById("paymentNumber").textContent;
  if(navigator.clipboard&&window.isSecureContext){
   navigator.clipboard.writeText(number).then(()=>alert("Number copied!")).catch(()=>alert("Copy failed."));
- }else alert("Please copy manually: "+number);
+ }else{
+  alert("Please copy manually: "+number);
+ }
 }
+
 function getUser(){
  const auth=firebase.auth();
  if(auth.currentUser)return Promise.resolve(auth.currentUser);
  return new Promise(resolve=>{
-  const unsub=auth.onAuthStateChanged(user=>{unsub();resolve(user);});
+  const unsub=auth.onAuthStateChanged(user=>{
+   unsub();
+   resolve(user);
+  });
  });
 }
+
 async function createWalletRequest(user,reference){
  const token=await user.getIdToken();
+
  const response=await fetch("https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/bd-topup-orders",{
   method:"POST",
-  headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+  headers:{
+   "Content-Type":"application/json",
+   "Authorization":"Bearer "+token
+  },
   body:JSON.stringify({
    action:"create_wallet_topup_request",
    amount:Number(amount),
@@ -111,43 +124,70 @@ async function createWalletRequest(user,reference){
    transaction_reference:reference
   })
  });
+
  const result=await response.json();
  if(!response.ok||!result.ok)throw new Error(result.error||"Request could not be created");
+
  document.getElementById("status").textContent="Demo request submitted. Status: Pending. Redirecting...";
  sessionStorage.removeItem("bdWalletTopupAmount");
  setTimeout(()=>location.href="orders.html",1500);
 }
+
 let busy=false;
+
 async function confirmOrder(){
  if(busy)return;
+
  const reference=document.getElementById("trx").value.trim();
  const status=document.getElementById("status");
- if(!reference){status.textContent=walletMode?"Enter a demo reference.":"Please enter Transaction ID.";return;}
- if(!Number.isFinite(Number(amount))||Number(amount)<=0){status.textContent="Invalid amount. Go back and enter a valid amount.";return;}
+
+ if(!reference){
+  status.textContent="Please enter Transaction ID.";
+  return;
+ }
+
+ if(!Number.isFinite(Number(amount))||Number(amount)<=0){
+  status.textContent="Invalid amount. Go back and enter a valid amount.";
+  return;
+ }
+
  if(!walletMode){
   status.textContent="Demo only: no payment was verified and no order was submitted.";
   return;
  }
- busy=true;document.getElementById("confirmButton").disabled=true;
+
+ busy=true;
+ document.getElementById("confirmButton").disabled=true;
+
  try{
   const user=await getUser();
+
   if(!user){
    document.getElementById("loginMessage").classList.remove("hidden");
    status.textContent="Please login with Google.";
-   busy=false;document.getElementById("confirmButton").disabled=false;return;
+   busy=false;
+   document.getElementById("confirmButton").disabled=false;
+   return;
   }
+
   await createWalletRequest(user,reference);
+
  }catch(error){
   status.textContent="Request failed: "+error.message;
-  busy=false;document.getElementById("confirmButton").disabled=false;
+  busy=false;
+  document.getElementById("confirmButton").disabled=false;
  }
 }
+
 async function googleLogin(){
  try{
   await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());
   document.getElementById("loginMessage").classList.add("hidden");
-  busy=false;await confirmOrder();
- }catch(error){document.getElementById("status").textContent="Google Login failed: "+error.message;}
+  busy=false;
+  await confirmOrder();
+ }catch(error){
+  document.getElementById("status").textContent="Google Login failed: "+error.message;
+ }
 }
 </script>
 </body>
