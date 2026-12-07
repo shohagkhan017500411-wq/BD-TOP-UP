@@ -483,6 +483,50 @@ window.confirmDiamondDemo = function() {
 
   message.innerText =
     "ডেমো কনফার্মেশন হয়েছে। বাস্তবে ডায়মন্ড পাঠানো হয়নি।";
+}; 
+  window.loadSupplierInfo = async function(action) {
+  const statusBox = document.getElementById("supplierInfoStatus");
+  const resultBox = document.getElementById("supplierInfoResult");
+
+  if (!statusBox || !resultBox) return;
+
+  statusBox.textContent = "লোড হচ্ছে...";
+  resultBox.innerHTML = "";
+
+  try {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Admin Login করুন।");
+
+    const token = await user.getIdToken();
+
+    const response = await fetch(
+      "https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/frefiretopup-readonly",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ action })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.ok) {
+      throw new Error(data.error || "Supplier API Error");
+    }
+
+    statusBox.textContent = "তথ্য সফলভাবে পাওয়া গেছে।";
+
+    resultBox.innerHTML =
+      "<pre style='white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1220;padding:12px;border-radius:8px;color:#dce8f7'>" +
+      escapeOrderText(JSON.stringify(data.data, null, 2)) +
+      "</pre>";
+
+  } catch (error) {
+    statusBox.textContent = "লোড হয়নি: " + error.message;
+  }
 };
 
 window.loadVouchers = async function() {
