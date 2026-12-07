@@ -8,66 +8,21 @@
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#f2f4f8;
- font-family:Arial,sans-serif;color:#172033;
-}
-.header{
- background:#101d3b;color:white;
- padding:22px 18px;
- border-radius:0 0 22px 22px;
-}
+body{margin:0;background:#f2f4f8;font-family:Arial,sans-serif;color:#172033}
+.header{background:#101d3b;color:white;padding:22px 18px;border-radius:0 0 22px 22px}
 .header h2{margin:0 0 8px}
-.balance{
- font-size:28px;font-weight:bold;margin-top:15px;
-}
-.container{
- padding:18px;max-width:500px;margin:auto;
-}
-.card{
- background:white;padding:16px;
- border-radius:15px;margin:12px 0;
- box-shadow:0 3px 12px #0000000d;
-}
-.methods{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
-}
-.method{
- border:2px solid #e5e7eb;
- border-radius:12px;padding:14px 5px;
- text-align:center;cursor:pointer;
- font-weight:bold;background:white;
-}
-.method.active{
- border-color:#1769e0;
- background:#eef5ff;
-}
-.method span{
- display:block;font-size:25px;margin-bottom:8px;
-}
-input{
- width:100%;padding:14px;
- border:1px solid #ddd;border-radius:10px;
- font-size:16px;margin-top:10px;
-}
-.amounts{
- display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;
-}
-.amounts button{
- padding:10px 14px;border:1px solid #ddd;
- background:white;border-radius:9px;
-}
-.primary{
- width:100%;padding:15px;
- background:#1769e0;color:white;border:0;
- border-radius:11px;font-size:17px;
- font-weight:bold;margin-top:15px;
-}
-.note{
- font-size:13px;color:#697386;line-height:1.6;
-}
+.balance{font-size:28px;font-weight:bold;margin-top:15px}
+.container{padding:18px;max-width:500px;margin:auto}
+.card{background:white;padding:16px;border-radius:15px;margin:12px 0;box-shadow:0 3px 12px #0000000d}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.method{border:2px solid #e5e7eb;border-radius:12px;padding:14px 5px;text-align:center;cursor:pointer;font-weight:bold;background:white}
+.method.active{border-color:#1769e0;background:#eef5ff}
+.method span{display:block;font-size:25px;margin-bottom:8px}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px;margin-top:10px}
+.amounts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.amounts button{padding:10px 14px;border:1px solid #ddd;background:white;border-radius:9px}
+.primary{width:100%;padding:15px;background:#1769e0;color:white;border:0;border-radius:11px;font-size:17px;font-weight:bold;margin-top:15px}
+.note{font-size:13px;color:#697386;line-height:1.6}
 </style>
 </head>
 
@@ -75,7 +30,7 @@ input{
 
 <div class="header">
  <h2>BD TOP UP</h2>
- <div>Shohag Khan</div>
+ <div id="addMoneyUserName">Guest User</div>
  <div class="balance" id="addMoneyWalletBalance">৳ 0.00</div>
  <small>Wallet Balance</small>
 </div>
@@ -86,7 +41,6 @@ input{
   <h3>Select Payment Method</h3>
 
   <div class="methods">
-
    <button class="method" onclick="choose(this,'bkash')">
     <span>🩷</span>bKash
    </button>
@@ -98,7 +52,6 @@ input{
    <button class="method" onclick="choose(this,'rocket')">
     <span>🟣</span>Rocket
    </button>
-
   </div>
  </div>
 
@@ -109,6 +62,7 @@ input{
    id="amount"
    type="number"
    min="1"
+   max="100000"
    step="1"
    placeholder="Enter Amount (BDT)"
   >
@@ -150,33 +104,84 @@ function setAmount(value){
 }
 
 function confirmMethod(){
-
- const amount = Number(
-  document.getElementById("amount").value
- );
-
+ const amount = Number(document.getElementById("amount").value);
  const message = document.getElementById("message");
 
  if(!selectedMethod){
-  message.textContent =
-   "Please select bKash, Nagad or Rocket.";
+  message.textContent = "Please select bKash, Nagad or Rocket.";
   return;
  }
 
- if(!Number.isFinite(amount) || amount < 1){
-  message.textContent = "Enter a valid amount.";
+ if(!Number.isInteger(amount) || amount < 1 || amount > 100000){
+  message.textContent = "Enter a valid amount between ৳1 and ৳100000.";
   return;
  }
 
- sessionStorage.setItem(
-  "bdWalletTopupAmount",
-  String(amount)
- );
+ sessionStorage.setItem("bdWalletTopupAmount", String(amount));
 
  location.href =
-  selectedMethod + ".html?price=" +
-  encodeURIComponent(amount);
+  selectedMethod + ".html?price=" + encodeURIComponent(amount);
 }
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+  authDomain: "bd-top-up-7cc7b.firebaseapp.com",
+  projectId: "bd-top-up-7cc7b",
+  storageBucket: "bd-top-up-7cc7b.firebasestorage.app",
+  messagingSenderId: "106650467176",
+  appId: "1:106650467176:web:204865206e7a9e3ad2b4dd",
+  measurementId: "G-H6S8HE3CNV"
+};
+
+const app = initializeApp(firebaseConfig, "addMoneyWalletApp");
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, async user => {
+  const balanceBox = document.getElementById("addMoneyWalletBalance");
+  const nameBox = document.getElementById("addMoneyUserName");
+
+  if (!user) {
+    nameBox.textContent = "Guest User";
+    balanceBox.textContent = "Please Login";
+    return;
+  }
+
+  nameBox.textContent = user.displayName || user.email || "Google User";
+
+  try {
+    const token = await user.getIdToken();
+
+    const response = await fetch(
+      "https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/bd-topup-orders",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ action: "wallet_balance" })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || "Balance unavailable");
+    }
+
+    balanceBox.textContent =
+      "৳ " + Number(result.balance || 0).toFixed(2);
+
+  } catch (error) {
+    balanceBox.textContent = "Unavailable";
+    console.error("Wallet balance error:", error);
+  }
+});
 </script>
 
 </body>
