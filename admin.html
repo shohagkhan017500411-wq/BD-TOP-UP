@@ -526,6 +526,58 @@ window.toggleVoucher = async function(id, active) {
     alert(e.message);
   }
 };
+  window.sendWalletMoney = async function() {
+  const orderId =
+    document.getElementById("walletOrderId").value.trim();
+
+  const amount =
+    Number(document.getElementById("walletAmount").value);
+
+  const message =
+    document.getElementById("walletMessage");
+
+  if (!orderId || !Number.isFinite(amount) || amount <= 0) {
+    message.textContent = "Enter valid Order ID and Amount.";
+    return;
+  }
+
+  if (!confirm("Demo Wallet-এ ৳" + amount +
+    " যোগ করতে চাও? বাস্তব টাকা পাঠানো হবে না।")) return;
+
+  try {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Admin login required.");
+
+    const token = await user.getIdToken();
+
+    const response = await fetch(
+      "https://pwmyasuhzqqggafddnwu.supabase.co/functions/v1/bd-topup-orders",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+          action: "admin_send_wallet_money",
+          order_id: orderId,
+          amount: amount
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || "Request failed");
+    }
+
+    message.textContent = "Demo Wallet balance updated successfully.";
+
+  } catch (error) {
+    message.textContent = "Error: " + error.message;
+  }
+};
   </script>
 </body>
 </html>
