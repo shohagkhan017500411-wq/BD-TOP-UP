@@ -501,11 +501,9 @@ let payload = result;
 
     window.diamondSupplierProducts = products;
     let available = 0;
-
-    listBox.innerHTML = products.map((p,i)=>{
+listBox.innerHTML = products.map((p,i)=>{
       const name = p.name || p.title || p.package_name ||
                    p.product_name || ("Package "+(i+1));
-      const id = p.package_id ?? p.id ?? p.product_id ?? "";
       const price = p.price ?? p.cost ?? p.amount ?? "—";
       const stock = p.in_stock ?? p.available ?? p.stock ?? p.status;
 
@@ -521,9 +519,33 @@ let payload = result;
           data-index="${i}"
           onclick="selectDiamondPackage(this)"
           ${unavailable ? "disabled" : ""}
-          style="display:block;width:100%;text-align:left;margin:7px 0;background:#213653;color:white;border:1px solid #52627b">
-          ${escapeOrderText(name)} · ৳${escapeOrderText(price)}
-          ${unavailable ? " · Out of stock" : ""}
+          style="
+            display:flex;
+            flex-direction:column;
+            align-items:flex-start;
+            gap:6px;
+            width:100%;
+            padding:14px;
+            margin:9px 0;
+            text-align:left;
+            background:#213653;
+            color:white;
+            border:1px solid #52627b;
+            border-radius:12px;
+            font-size:15px;
+            line-height:1.5;
+          ">
+          <span style="font-weight:bold;font-size:16px;">
+            💎 ${escapeOrderText(name)}
+          </span>
+          <span style="color:#ffd34e;font-weight:bold;">
+            Supplier Price: ৳${escapeOrderText(price)}
+          </span>
+          <span style="font-size:12px;color:${unavailable ? '#ff9999' : '#9ee6b0'};">
+            ${unavailable ? "Out of stock" : "Available"}
+          </span>
+        </button>`;
+    }).join("");
         </button>`;
     }).join("");
 
