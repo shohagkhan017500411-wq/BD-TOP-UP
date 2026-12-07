@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -65,6 +66,7 @@ button{
  font-weight:bold;
  cursor:pointer;
 }
+button:disabled{opacity:.6;cursor:not-allowed}
 .full{
  width:100%;
  margin-top:14px;
@@ -134,14 +136,12 @@ input{
 </head>
 
 <body>
-
 <header>BD TOP UP</header>
 
 <main class="container">
 
 <section id="selection">
 <div class="card">
-
 <h2>Select bKash Account</h2>
 
 <div class="options">
@@ -165,7 +165,6 @@ alt="bKash Merchant">
 <button class="full" onclick="location.href='index.html'">
 Home
 </button>
-
 </div>
 </section>
 
@@ -195,6 +194,7 @@ alt="bKash">
  type="text"
  placeholder="Enter Transaction ID"
  autocomplete="off"
+ maxlength="100"
 >
 
 <div id="loginMessage" class="hidden">
@@ -221,7 +221,6 @@ Never enter your PIN or OTP here.
 </p>
 
 </section>
-
 </main>
 
 <script>
@@ -255,7 +254,6 @@ document.getElementById("amount").textContent =
  "৳ " + Number(price).toLocaleString("en-IN");
 
 function openInvoice(type){
-
  const personal = type === "personal";
 
  selectedMethod = personal ? "Personal" : "Merchant";
@@ -283,14 +281,12 @@ function openInvoice(type){
 }
 
 function copyNumber(){
-
  const field = document.createElement("textarea");
  field.value = selectedNumber;
  document.body.appendChild(field);
  field.select();
  document.execCommand("copy");
  field.remove();
-
  alert("Number copied!");
 }
 
@@ -300,7 +296,6 @@ function goBack(){
 }
 
 async function getCurrentUser(){
-
  const auth = firebase.auth();
 
  if(auth.currentUser){
@@ -316,7 +311,6 @@ async function getCurrentUser(){
 }
 
 async function verifyPayment(){
-
  if(submitting) return;
 
  const trx = document.getElementById("trx").value.trim();
@@ -329,6 +323,13 @@ async function verifyPayment(){
 
  if(!trx){
   status.textContent = "Please enter Transaction ID.";
+  return;
+ }
+
+ const amount = Number(price);
+
+ if(!Number.isFinite(amount) || amount <= 0){
+  status.textContent = "Invalid amount. Please go back and select a package.";
   return;
  }
 
@@ -345,12 +346,12 @@ async function verifyPayment(){
  document.getElementById("verifyButton").disabled = true;
 
  try{
-
   const user = await getCurrentUser();
 
   if(!user){
    document.getElementById("loginMessage").classList.remove("hidden");
    status.textContent = "Please login with Google.";
+
    submitting = false;
    document.getElementById("verifyButton").disabled = false;
    return;
@@ -359,9 +360,8 @@ async function verifyPayment(){
   await createDemoOrder(user, playerId, packageName, trx);
 
  }catch(error){
-
   console.error(error);
-  status.textContent = "Server connection problem.";
+  status.textContent = "Server connection problem: " + error.message;
 
   submitting = false;
   document.getElementById("verifyButton").disabled = false;
@@ -369,9 +369,7 @@ async function verifyPayment(){
 }
 
 async function createDemoOrder(user, playerId, packageName, trx){
-
  const status = document.getElementById("status");
-
  const token = await user.getIdToken();
 
  const response = await fetch(
@@ -385,7 +383,10 @@ async function createDemoOrder(user, playerId, packageName, trx){
    body:JSON.stringify({
     action:"create",
     game_uid:playerId,
-    package_name:packageName
+    package_name:packageName,
+    payment_method:"bKash " + selectedMethod,
+    transaction_id:trx,
+    amount_bdt:Number(price)
    })
   }
  );
@@ -397,9 +398,9 @@ async function createDemoOrder(user, playerId, packageName, trx){
  }
 
  status.textContent =
-  "Demo request created. Redirecting in 3 seconds...";
+  "Demo request submitted for admin review. Redirecting in 3 seconds...";
 
- sessionStorage.setItem("bdDemoOrderStatus","Pending");
+ sessionStorage.setItem("bdDemoOrderStatus","Payment Review");
  sessionStorage.setItem("bdDemoPaymentMethod","bKash "+selectedMethod);
 
  setTimeout(()=>{
@@ -408,12 +409,10 @@ async function createDemoOrder(user, playerId, packageName, trx){
 }
 
 function googleLoginForOrder(){
-
  const provider = new firebase.auth.GoogleAuthProvider();
 
  firebase.auth().signInWithPopup(provider)
  .then(async result=>{
-
   document.getElementById("loginMessage").classList.add("hidden");
 
   const playerId = sessionStorage.getItem("bdPlayerId");
@@ -426,6 +425,12 @@ function googleLoginForOrder(){
    return;
   }
 
+  if(!playerId || !packageName){
+   document.getElementById("status").textContent =
+    "Free Fire UID and package information is missing.";
+   return;
+  }
+
   submitting = true;
   document.getElementById("verifyButton").disabled = true;
 
@@ -435,7 +440,8 @@ function googleLoginForOrder(){
  .catch(error=>{
   console.error(error);
   document.getElementById("status").textContent =
-   "Google Login failed.";
+   "Google Login failed: " + error.message;
+
   submitting = false;
   document.getElementById("verifyButton").disabled = false;
  });
@@ -443,4 +449,4 @@ function googleLoginForOrder(){
 </script>
 
 </body>
- </html>
+</html>
