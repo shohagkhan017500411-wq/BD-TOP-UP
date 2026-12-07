@@ -395,19 +395,14 @@ if(name==="Diamond Delivery"){
 document.getElementById("pageContent").innerHTML=`
 <h3>💎 Diamond Delivery</h3>
 <label>Game UID</label>
-<input id="deliveryUID" type="number" placeholder="Enter Game UID">
+<input id="deliveryUID" inputmode="numeric" placeholder="Enter Game UID">
 <h4>Select Package</h4>
-<div id="diamondPackages">
-${[
-"25 Diamonds","50 Diamonds","115 Diamonds","240 Diamonds",
-"480 Diamonds","610 Diamonds","850 Diamonds","1240 Diamonds",
-"2530 Diamonds","5060 Diamonds","10120 Diamonds","1x Weekly","1x Monthly"
-].map((p,i)=>`
-<button onclick="selectDiamondPackage(${i},this)" style="margin:5px;padding:12px;border-radius:8px">${p}</button>
-`).join("")}
-</div>
-<button onclick="confirmDiamondDemo()" style="margin-top:18px;padding:12px 25px">CONFIRM</button>
-<p id="deliveryMessage"></p>`;
+<p id="deliveryPackageStatus" class="muted">Supplier API থেকে প্যাকেজ লোড হচ্ছে...</p>
+<div id="diamondPackages"></div>
+<button id="deliveryConfirmBtn" onclick="confirmDiamondDemo()" disabled style="margin-top:18px;padding:12px 25px">CONFIRM</button>
+<p id="deliveryMessage" class="muted"></p>
+<div class="warning">লাইভ অর্ডার এখনো বন্ধ। CONFIRM শুধু ডেমো যাচাই করবে।</div>`;
+loadDiamondDeliveryPackages();
 return;
 }
 
