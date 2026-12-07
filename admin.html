@@ -462,27 +462,110 @@ statusBox.textContent="লোড হয়নি: "+error.message;
 }
 };
 
-window.selectedDiamondPackage="";
+window.selectedDiamondPackage = null;
+window.diamondSupplierProducts = [];
 
-window.selectDiamondPackage=function(index,button){
-window.selectedDiamondPackage=
-document.getElementById("diamondPackages").children[index].innerText;
+window.loadDiamondDeliveryPackages = async function(){
+  const statusBox = document.getElementById("deliveryPackageStatus");
+  const listBox = document.getElementById("diamondPackages");
+  const confirmBtn = document.getElementById("deliveryConfirmBtn");
 
-document.querySelectorAll("#diamondPackages button")
-.forEach(b=>b.style.background="");
+  if(!statusBox || !listBox) return;
 
-button.style.background="#d4af37";
+  window.selectedDiamondPackage = null;
+  confirmBtn.disabled = true;
+  statusBox.textContent = "Supplier packages লোড হচ্ছে...";
+  listBox.innerHTML = "";
+
+  try {
+    const result = await callSupplierApi("products");
+    const payload = result.data;
+
+    const products = Array.isArray(payload) ? payload :
+      Array.isArray(payload?.data) ? payload.data :
+      Array.isArray(payload?.products) ? payload.products :
+      Array.isArray(payload?.items) ? payload.items : [];
+
+    if(!products.length){
+      statusBox.textContent = "কোনো Supplier Package পাওয়া যায়নি।";
+      return;
+    }
+
+    window.diamondSupplierProducts = products;
+    let available = 0;
+
+    listBox.innerHTML = products.map((p,i)=>{
+      const name = p.name || p.title || p.package_name ||
+                   p.product_name || ("Package "+(i+1));
+      const id = p.package_id ?? p.id ?? p.product_id ?? "";
+      const price = p.price ?? p.cost ?? p.amount ?? "—";
+      const stock = p.in_stock ?? p.available ?? p.stock ?? p.status;
+
+      const unavailable =
+        stock === false || stock === 0 ||
+        ["out_of_stock","sold_out","unavailable"]
+          .includes(String(stock).toLowerCase());
+
+      if(!unavailable) available++;
+
+      return `
+        <button type="button"
+          data-index="${i}"
+          onclick="selectDiamondPackage(this)"
+          ${unavailable ? "disabled" : ""}
+          style="display:block;width:100%;text-align:left;margin:7px 0;background:#213653;color:white;border:1px solid #52627b">
+          ${escapeOrderText(name)} · ৳${escapeOrderText(price)}
+          ${unavailable ? " · Out of stock" : ""}
+        </button>`;
+    }).join("");
+
+    statusBox.textContent =
+      "মোট "+products.length+"টি প্যাকেজ · Available: "+available;
+
+  } catch(error) {
+    statusBox.textContent = "লোড হয়নি: "+error.message;
+  }
 };
 
-window.confirmDiamondDemo=function(){
-const uid=document.getElementById("deliveryUID").value;
-const message=document.getElementById("deliveryMessage");
+window.selectDiamondPackage = function(button){
+  const index = Number(button.dataset.index);
+  const p = window.diamondSupplierProducts[index];
+  if(!p) return;
 
-if(!uid||!window.selectedDiamondPackage){
-message.innerText="Game UID এবং Package নির্বাচন করুন।";
-return;
-}
-message.innerText="ডেমো কনফার্মেশন হয়েছে। বাস্তবে ডায়মন্ড পাঠানো হয়নি।";
+  const stock = p.in_stock ?? p.available ?? p.stock ?? p.status;
+  if(stock === false || stock === 0 ||
+     ["out_of_stock","sold_out","unavailable"]
+       .includes(String(stock).toLowerCase())) return;
+
+  window.selectedDiamondPackage = p;
+
+  document.querySelectorAll("#diamondPackages button")
+    .forEach(b=>b.style.outline="");
+
+  button.style.outline = "2px solid #ffd34e";
+  document.getElementById("deliveryConfirmBtn").disabled = false;
+};
+
+window.confirmDiamondDemo = function(){
+  const uid = document.getElementById("deliveryUID").value.trim();
+  const message = document.getElementById("deliveryMessage");
+
+  if(!/^\d{5,15}$/.test(uid)){
+    message.textContent = "সঠিক Game UID লিখুন (৫–১৫ সংখ্যা)।";
+    return;
+  }
+
+  if(!window.selectedDiamondPackage){
+    message.textContent = "একটি Package নির্বাচন করুন।";
+    return;
+  }
+
+  const p = window.selectedDiamondPackage;
+  const name = p.name || p.title || p.package_name || "Selected Package";
+
+  message.textContent =
+    "ডেমো যাচাই সম্পন্ন: UID "+uid+" · "+name+
+    ". Supplier-এ কোনো লাইভ অর্ডার পাঠানো হয়নি।";
 };
 
 window.loadSupplierInfo=async function(action){
