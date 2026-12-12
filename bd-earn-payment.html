@@ -1,74 +1,320 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BD EARN Payment</title>
+<title>BD TOP UP - Payment</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f5fa;font-family:Arial,sans-serif;color:#172033}
-header{background:#101c35;color:white;text-align:center;padding:20px;font-size:22px;font-weight:bold}
-.container{max-width:480px;margin:auto;padding:15px}
-.card{background:white;padding:18px;border-radius:15px;margin-bottom:15px;box-shadow:0 4px 15px #0001}
-h2{font-size:19px;margin:0 0 15px}
-.line{display:flex;justify-content:space-between;margin:14px 0;gap:10px}
-.method{border:2px solid #ddd;border-radius:10px;padding:15px;margin:10px 0;cursor:pointer;font-weight:bold}
-.method.active{border-color:#1769ff;background:#edf4ff}
-button{width:100%;border:0;background:#1769ff;color:white;padding:15px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
-small{color:#777}
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:#f3f5fa;
+  font-family:Arial,sans-serif;
+  color:#172033;
+}
+
+.payment-header{
+  background:#101c35;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 18px;
+  font-size:20px;
+  font-weight:bold;
+}
+
+.payment-header img{
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  border-radius:10px;
+}
+
+.container{
+  max-width:480px;
+  margin:auto;
+  padding:15px;
+}
+
+.card{
+  background:white;
+  padding:18px;
+  border-radius:15px;
+  margin-bottom:15px;
+  box-shadow:0 4px 15px #0001;
+}
+
+h2{
+  font-size:19px;
+  margin:0 0 15px;
+}
+
+.line{
+  display:flex;
+  justify-content:space-between;
+  margin:14px 0;
+  gap:10px;
+}
+
+.method{
+  border:2px solid #ddd;
+  border-radius:12px;
+  padding:15px;
+  margin:12px 0;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-weight:bold;
+}
+
+.method.active{
+  border-color:#1769ff;
+  background:#edf4ff;
+  color:#145bd1;
+}
+
+.method-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.method-icon{
+  width:42px;
+  height:42px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.bkash{background:#e2136e;}
+.nagad{background:#f58220;}
+.rocket{background:#8c3494;}
+
+button{
+  width:100%;
+  border:0;
+  background:#1769ff;
+  color:white;
+  padding:15px;
+  border-radius:10px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.copy-btn{
+  width:auto;
+  padding:8px 13px;
+  font-size:13px;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:9px;
+  margin:8px 0 15px;
+  font-size:15px;
+}
+
+small{
+  color:#777;
+}
+
+.hidden{
+  display:none;
+}
+
 </style>
 </head>
+
 <body>
 
-<header>BD EARN PAYMENT</header>
+<header class="payment-header">
+  <span>Payment Details</span>
+  <img src="launchericon-512x512.png"
+       alt="BD TOP UP Logo">
+</header>
 
 <div class="container">
-<div class="card">
-<h2>Order Details</h2>
-<div class="line"><span>Package</span><b id="package">-</b></div>
-<div class="line"><span>Name</span><b id="name">-</b></div>
-<div class="line"><span>Mobile</span><b id="mobile">-</b></div>
-<div class="line"><span>Total Amount</span><b id="price">-</b></div>
+
+<div class="card" id="orderCard">
+  <h2>Order Details</h2>
+
+  <div class="line">
+    <span>Package</span>
+    <b id="package">-</b>
+  </div>
+
+  <div class="line">
+    <span>Name</span>
+    <b id="name">-</b>
+  </div>
+
+  <div class="line">
+    <span>Mobile</span>
+    <b id="mobile">-</b>
+  </div>
+
+  <div class="line">
+    <span>Total Amount</span>
+    <b id="price">-</b>
+  </div>
 </div>
 
-<div class="card">
-<h2>Select Payment Method</h2>
+<div class="card" id="methodCard">
 
-<div class="method active" onclick="selectMethod('bKash',this)">bKash</div>
-<div class="method" onclick="selectMethod('Nagad',this)">Nagad</div>
-<div class="method" onclick="selectMethod('Rocket',this)">Rocket</div>
-<div class="method" onclick="selectMethod('BD TOP UP Wallet',this)">BD TOP UP Wallet</div>
+  <h2>Select Payment Method</h2>
 
-<button onclick="pay()">Continue</button>
-<p><small>পেমেন্ট নিশ্চিত করার আগে অর্ডারের তথ্য যাচাই করুন।</small></p>
+  <div class="method active"
+       onclick="selectMethod('bKash',this)">
+    <div class="method-left">
+      <div class="method-icon bkash">b</div>
+      <span>bKash</span>
+    </div>
+    <span>◯</span>
+  </div>
+
+  <div class="method"
+       onclick="selectMethod('Nagad',this)">
+    <div class="method-left">
+      <div class="method-icon nagad">N</div>
+      <span>Nagad</span>
+    </div>
+    <span>◯</span>
+  </div>
+
+  <div class="method"
+       onclick="selectMethod('Rocket',this)">
+    <div class="method-left">
+      <div class="method-icon rocket">R</div>
+      <span>Rocket</span>
+    </div>
+    <span>◯</span>
+  </div>
+
+  <button onclick="confirmMethod()">Confirm</button>
+
 </div>
+
+<div class="card hidden" id="paymentCard">
+
+  <h2 id="paymentTitle">Payment Details</h2>
+
+  <p>Payment Method</p>
+  <b id="selectedMethod">bKash Personal</b>
+
+  <p>Send Money Number</p>
+
+  <div class="line">
+    <b id="paymentNumber">01793798125</b>
+    <button class="copy-btn"
+      onclick="copyNumber()">Copy</button>
+  </div>
+
+  <div class="line">
+    <span>Total Amount</span>
+    <b id="paymentAmount">৳0</b>
+  </div>
+
+  <label><b>Transaction ID</b></label>
+  <input id="transactionId"
+         type="text"
+         placeholder="Enter Transaction ID">
+
+  <button onclick="confirmPayment()">
+    Confirm Payment
+  </button>
+
+  <p>
+    <small>
+      পেমেন্ট করার পর সঠিক Transaction ID দিন।
+    </small>
+  </p>
+
+</div>
+
 </div>
 
 <script>
-const order=JSON.parse(sessionStorage.getItem("bdEarnOrder")||"null");
+
+const order = JSON.parse(
+  sessionStorage.getItem("bdEarnOrder") || "null"
+);
 
 if(!order){
-alert("কোনো অর্ডার পাওয়া যায়নি। আবার অর্ডার করুন।");
-location.href="bd-earn.html";
+  alert("No order found. Please order again.");
+  location.href="bd-earn.html";
 }else{
-document.getElementById("package").textContent=order.package;
-document.getElementById("name").textContent=order.name;
-document.getElementById("mobile").textContent=order.mobile;
-document.getElementById("price").textContent="৳"+order.price;
+  document.getElementById("package").textContent=order.package;
+  document.getElementById("name").textContent=order.name;
+  document.getElementById("mobile").textContent=order.mobile;
+  document.getElementById("price").textContent="৳"+order.price;
+  document.getElementById("paymentAmount").textContent="৳"+order.price;
 }
 
 let method="bKash";
 
 function selectMethod(value,element){
-method=value;
-document.querySelectorAll(".method").forEach(x=>x.classList.remove("active"));
-element.classList.add("active");
+
+  method=value;
+
+  document.querySelectorAll(".method").forEach(x=>{
+    x.classList.remove("active");
+    x.lastElementChild.textContent="◯";
+  });
+
+  element.classList.add("active");
+  element.lastElementChild.textContent="✓";
 }
 
-function pay(){
-alert("আপনি "+method+" নির্বাচন করেছেন। আসল পেমেন্ট চালু করতে পেমেন্ট গেটওয়ে ও সার্ভার সংযোগ প্রয়োজন।");
+function confirmMethod(){
+
+  document.getElementById("methodCard").classList.add("hidden");
+  document.getElementById("orderCard").classList.add("hidden");
+  document.getElementById("paymentCard").classList.remove("hidden");
+
+  document.getElementById("selectedMethod").textContent=
+    method+" Personal";
+
+  document.getElementById("paymentTitle").textContent=
+    method+" Payment Details";
 }
+
+function copyNumber(){
+
+  navigator.clipboard.writeText("01793798125")
+    .then(()=>alert("Number Copied"))
+    .catch(()=>alert("Copy failed. Number: 01793798125"));
+}
+
+function confirmPayment(){
+
+  const trx=document.getElementById("transactionId").value.trim();
+
+  if(!trx){
+    alert("Please enter Transaction ID");
+    return;
+  }
+
+  alert("Payment information submitted. Manual verification is required.");
+
+  // প্রকৃত পেমেন্ট যাচাই ও অর্ডার জমা দেওয়ার সার্ভার সংযোগ এখনো প্রয়োজন।
+}
+
 </script>
 
 </body>
-  </html>
+</html>
