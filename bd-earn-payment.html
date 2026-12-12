@@ -302,17 +302,32 @@ function copyNumber(){
 
 function confirmPayment(){
 
-  const trx=document.getElementById("transactionId").value.trim();
+  const trx = document.getElementById("transactionId").value.trim();
 
   if(!trx){
     alert("Please enter Transaction ID");
     return;
   }
 
-  alert("Payment information submitted. Manual verification is required.");
+  const message =
+`BD TOP UP - New Payment Order
 
-  // প্রকৃত পেমেন্ট যাচাই ও অর্ডার জমা দেওয়ার সার্ভার সংযোগ এখনো প্রয়োজন।
-}
+Package: ${order.package}
+Amount: ৳${order.price}
+Customer Name: ${order.name}
+Customer Mobile: ${order.mobile}
+Payment Method: ${method} Personal
+Payment Number: 01793798125
+Transaction ID: ${trx}
+
+Please verify my payment.`;
+
+  const whatsappURL =
+    "https://wa.me/8801750041156?text=" +
+    encodeURIComponent(message);
+
+  window.location.href = whatsappURL;
+  }
 
 </script>
 
