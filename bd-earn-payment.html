@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BD EARN Payment</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5fa;font-family:Arial,sans-serif;color:#172033}
+header{background:#101c35;color:white;text-align:center;padding:20px;font-size:22px;font-weight:bold}
+.container{max-width:480px;margin:auto;padding:15px}
+.card{background:white;padding:18px;border-radius:15px;margin-bottom:15px;box-shadow:0 4px 15px #0001}
+h2{font-size:19px;margin:0 0 15px}
+.line{display:flex;justify-content:space-between;margin:14px 0;gap:10px}
+.method{border:2px solid #ddd;border-radius:10px;padding:15px;margin:10px 0;cursor:pointer;font-weight:bold}
+.method.active{border-color:#1769ff;background:#edf4ff}
+button{width:100%;border:0;background:#1769ff;color:white;padding:15px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
+small{color:#777}
+</style>
+</head>
+<body>
+
+<header>BD EARN PAYMENT</header>
+
+<div class="container">
+<div class="card">
+<h2>Order Details</h2>
+<div class="line"><span>Package</span><b id="package">-</b></div>
+<div class="line"><span>Name</span><b id="name">-</b></div>
+<div class="line"><span>Mobile</span><b id="mobile">-</b></div>
+<div class="line"><span>Total Amount</span><b id="price">-</b></div>
+</div>
+
+<div class="card">
+<h2>Select Payment Method</h2>
+
+<div class="method active" onclick="selectMethod('bKash',this)">bKash</div>
+<div class="method" onclick="selectMethod('Nagad',this)">Nagad</div>
+<div class="method" onclick="selectMethod('Rocket',this)">Rocket</div>
+<div class="method" onclick="selectMethod('BD TOP UP Wallet',this)">BD TOP UP Wallet</div>
+
+<button onclick="pay()">Continue</button>
+<p><small>পেমেন্ট নিশ্চিত করার আগে অর্ডারের তথ্য যাচাই করুন।</small></p>
+</div>
+</div>
+
+<script>
+const order=JSON.parse(sessionStorage.getItem("bdEarnOrder")||"null");
+
+if(!order){
+alert("কোনো অর্ডার পাওয়া যায়নি। আবার অর্ডার করুন।");
+location.href="bd-earn.html";
+}else{
+document.getElementById("package").textContent=order.package;
+document.getElementById("name").textContent=order.name;
+document.getElementById("mobile").textContent=order.mobile;
+document.getElementById("price").textContent="৳"+order.price;
+}
+
+let method="bKash";
+
+function selectMethod(value,element){
+method=value;
+document.querySelectorAll(".method").forEach(x=>x.classList.remove("active"));
+element.classList.add("active");
+}
+
+function pay(){
+alert("আপনি "+method+" নির্বাচন করেছেন। আসল পেমেন্ট চালু করতে পেমেন্ট গেটওয়ে ও সার্ভার সংযোগ প্রয়োজন।");
+}
+</script>
+
+</body>
+  </html>
