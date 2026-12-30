@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BD EARN</title>
 <style>
 *{box-sizing:border-box}
@@ -17,13 +18,16 @@ h2{font-size:19px;margin:0 0 15px}
 .price{font-size:22px;margin-top:8px}
 label{display:block;font-weight:bold;margin-top:12px}
 input{width:100%;padding:14px;border:1px solid #ddd;border-radius:9px;margin-top:7px;font-size:15px}
-.summary{display:flex;justify-content:space-between;margin:13px 0}
-button{width:100%;border:0;background:#1769ff;color:white;padding:15px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
+button{width:100%;border:0;background:#1769ff;color:white;padding:15px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:12px}
 small{color:#777}
+.summary{display:flex;justify-content:space-between;margin:13px 0}
+#photoPreview{display:none;width:100px;height:100px;object-fit:cover;border-radius:50%;margin:12px auto;border:3px solid #1769ff}
 </style>
 </head>
 <body>
+
 <header>BD EARN</header>
+
 <div class="container">
 
 <div class="card">
@@ -41,8 +45,14 @@ Forgot Password
 </div>
 
 <form id="orderForm">
+
 <div class="card">
 <h2>Account Information</h2>
+
+<label>Profile Photo</label>
+<input id="photo" type="file" accept="image/*" required>
+<img id="photoPreview" alt="Photo Preview">
+<small>ছবির সাইজ সর্বোচ্চ ১.৫ MB</small>
 
 <label>Your Full Name</label>
 <input id="name" type="text" placeholder="Enter your full name" required>
@@ -50,9 +60,10 @@ Forgot Password
 <label>Mobile Number</label>
 <input id="mobile" type="tel" placeholder="01XXXXXXXXX" required>
 
-<label>Password</label>
-<input id="password" type="password" placeholder="Choose a password" minlength="8" required>
-<small>নিজের নতুন পাসওয়ার্ড দিন। পুরোনো পাসওয়ার্ড দেবেন না।</small>
+<label>New Password</label>
+<input id="password" type="password" placeholder="Create a new password" minlength="8" required>
+<small>কমপক্ষে ৮ অক্ষরের নতুন পাসওয়ার্ড দিন।</small>
+
 </div>
 
 <div class="card">
@@ -67,6 +78,7 @@ Forgot Password
 </div>
 <button type="submit">অর্ডার করুন</button>
 </div>
+
 </form>
 </div>
 
@@ -77,38 +89,92 @@ let selectedPrice=600;
 function choose(name,price,element){
 selectedPackage=name;
 selectedPrice=price;
+
 document.querySelectorAll(".package").forEach(p=>p.classList.remove("active"));
 element.classList.add("active");
+
 document.getElementById("packageName").textContent=name;
 document.getElementById("total").textContent="৳"+price;
 }
 
+const photoInput=document.getElementById("photo");
+
+photoInput.addEventListener("change",function(){
+const file=this.files[0];
+const preview=document.getElementById("photoPreview");
+
+if(!file){
+preview.style.display="none";
+return;
+}
+
+if(!file.type.startsWith("image/")){
+alert("একটি ছবি নির্বাচন করুন");
+this.value="";
+return;
+}
+
+if(file.size>1500*1024){
+alert("ছবির সাইজ ১.৫ MB-এর কম হতে হবে");
+this.value="";
+preview.style.display="none";
+return;
+}
+
+const reader=new FileReader();
+reader.onload=function(){
+preview.src=reader.result;
+preview.style.display="block";
+};
+reader.readAsDataURL(file);
+});
+
 document.getElementById("orderForm").addEventListener("submit",function(e){
 e.preventDefault();
 
-let name=document.getElementById("name").value.trim();
-let mobile=document.getElementById("mobile").value.trim();
-let password=document.getElementById("password").value;
+const photoFile=photoInput.files[0];
+const name=document.getElementById("name").value.trim();
+const mobile=document.getElementById("mobile").value.trim();
+const password=document.getElementById("password").value;
+
+if(!photoFile){
+alert("প্রোফাইল ফটো নির্বাচন করুন");
+return;
+}
 
 if(!/^01[0-9]{9}$/.test(mobile)){
 alert("সঠিক মোবাইল নম্বর দিন");
 return;
 }
+
 if(password.length<8){
 alert("পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে");
 return;
 }
 
-/* Password সংরক্ষণ বা পেমেন্ট পেজে পাঠানো হচ্ছে না */
+// নিরাপত্তার জন্য পাসওয়ার্ড সংরক্ষণ বা পাঠানো হচ্ছে না।
+const reader=new FileReader();
+
+reader.onload=function(){
+try{
 sessionStorage.setItem("bdEarnOrder",JSON.stringify({
 package:selectedPackage,
 price:selectedPrice,
 name:name,
-mobile:mobile
+mobile:mobile,
+photo:reader.result
 }));
 
 location.href="bd-earn-payment.html";
+
+}catch(error){
+alert("ছবি সংরক্ষণ করা যায়নি। আরও ছোট ছবি দিন।");
+}
+};
+
+reader.readAsDataURL(photoFile);
 });
 </script>
+
 </body>
-  </html>
+</html>
