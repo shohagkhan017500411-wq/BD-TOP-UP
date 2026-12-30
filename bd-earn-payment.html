@@ -300,10 +300,8 @@ function copyNumber(){
     .catch(()=>alert("Copy failed. Number: 01793798125"));
 }
 
-function confirmPayment(){
-
+async function confirmPayment(){
   const trx = document.getElementById("transactionId").value.trim();
-
   if(!trx){
     alert("Please enter Transaction ID");
     return;
@@ -322,14 +320,60 @@ Transaction ID: ${trx}
 
 Please verify my payment.`;
 
-  const whatsappURL =
-    "https://wa.me/8801750041156?text=" +
-    encodeURIComponent(message);
+  try {
+    if(!order.photo || !order.photo.startsWith("data:image/")){
+      alert("Profile Photo পাওয়া যায়নি। আবার ছবি নির্বাচন করুন।");
+      return;
+    }
 
-  window.location.href = whatsappURL;
+    const parts = order.photo.split(",");
+    const mime = (parts[0].match(/data:(.*?);base64/) || [])[1] || "image/jpeg";
+    const binary = atob(parts[1]);
+    const bytes = new Uint8Array(binary.length);
+
+    for(let i=0;i<binary.length;i++){
+      bytes[i] = binary.charCodeAt(i);
+    }
+
+    const photoFile = new File(
+      [bytes],
+      "BD-EARN-Profile-Photo.jpg",
+      {type:mime}
+    );
+
+    if(
+      navigator.share &&
+      navigator.canShare &&
+      navigator.canShare({files:[photoFile]})
+    ){
+      await navigator.share({
+        title:"BD TOP UP - New Payment Order",
+        text:message,
+        files:[photoFile]
+      });
+      return;
+    }
+
+    const blob = new Blob([bytes], {type:mime});
+    const imageUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = imageUrl;
+    link.download = "BD-EARN-Profile-Photo.jpg";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(imageUrl),30000);
+
+    alert("ছবি ডাউনলোড হয়েছে। WhatsApp-এ Attach করে পাঠান।");
+
+    window.location.href =
+      "https://wa.me/8801750041156?text=" +
+      encodeURIComponent(message);
+
+  }catch(error){
+    if(error.name === "AbortError") return;
+    alert(error.message || "শেয়ার করা যায়নি।");
   }
-
-</script>
-
-</body>
-</html>
+                        }
