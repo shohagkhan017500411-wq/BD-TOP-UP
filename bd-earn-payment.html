@@ -7,17 +7,13 @@
 <title>BD TOP UP - Payment</title>
 
 <style>
-*{
-  box-sizing:border-box;
-}
-
+*{box-sizing:border-box}
 body{
   margin:0;
   background:#f3f5fa;
   font-family:Arial,sans-serif;
   color:#172033;
 }
-
 .payment-header{
   background:#101c35;
   color:white;
@@ -28,20 +24,17 @@ body{
   font-size:20px;
   font-weight:bold;
 }
-
 .payment-header img{
   width:48px;
   height:48px;
   object-fit:contain;
   border-radius:10px;
 }
-
 .container{
   max-width:480px;
   margin:auto;
   padding:15px;
 }
-
 .card{
   background:white;
   padding:18px;
@@ -49,19 +42,17 @@ body{
   margin-bottom:15px;
   box-shadow:0 4px 15px #0001;
 }
-
 h2{
   font-size:19px;
   margin:0 0 15px;
 }
-
 .line{
   display:flex;
   justify-content:space-between;
+  align-items:center;
   margin:14px 0;
   gap:10px;
 }
-
 .method{
   border:2px solid #ddd;
   border-radius:12px;
@@ -73,19 +64,16 @@ h2{
   justify-content:space-between;
   font-weight:bold;
 }
-
 .method.active{
   border-color:#1769ff;
   background:#edf4ff;
   color:#145bd1;
 }
-
 .method-left{
   display:flex;
   align-items:center;
   gap:12px;
 }
-
 .method-icon{
   width:42px;
   height:42px;
@@ -97,11 +85,9 @@ h2{
   font-size:22px;
   font-weight:bold;
 }
-
-.bkash{background:#e2136e;}
-.nagad{background:#f58220;}
-.rocket{background:#8c3494;}
-
+.bkash{background:#e2136e}
+.nagad{background:#f58220}
+.rocket{background:#8c3494}
 button{
   width:100%;
   border:0;
@@ -113,13 +99,15 @@ button{
   font-weight:bold;
   cursor:pointer;
 }
-
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
 .copy-btn{
   width:auto;
   padding:8px 13px;
   font-size:13px;
 }
-
 input{
   width:100%;
   padding:14px;
@@ -128,15 +116,8 @@ input{
   margin:8px 0 15px;
   font-size:15px;
 }
-
-small{
-  color:#777;
-}
-
-.hidden{
-  display:none;
-}
-
+small{color:#777}
+.hidden{display:none}
 </style>
 </head>
 
@@ -144,164 +125,190 @@ small{
 
 <header class="payment-header">
   <span>Payment Details</span>
-  <img src="launchericon-512x512.png"
-       alt="BD TOP UP Logo">
+  <img src="launchericon-512x512.png" alt="BD TOP UP Logo">
 </header>
 
 <div class="container">
 
-<div class="card" id="orderCard">
-  <h2>Order Details</h2>
+  <div class="card" id="orderCard">
+    <h2>Order Details</h2>
 
-  <div class="line">
-    <span>Package</span>
-    <b id="package">-</b>
-  </div>
-
-  <div class="line">
-    <span>Name</span>
-    <b id="name">-</b>
-  </div>
-
-  <div class="line">
-    <span>Mobile</span>
-    <b id="mobile">-</b>
-  </div>
-
-  <div class="line">
-    <span>Total Amount</span>
-    <b id="price">-</b>
-  </div>
-</div>
-
-<div class="card" id="methodCard">
-
-  <h2>Select Payment Method</h2>
-
-  <div class="method active"
-       onclick="selectMethod('bKash',this)">
-    <div class="method-left">
-      <div class="method-icon bkash">b</div>
-      <span>bKash</span>
+    <div class="line">
+      <span>Package</span>
+      <b id="package">-</b>
     </div>
-    <span>◯</span>
-  </div>
 
-  <div class="method"
-       onclick="selectMethod('Nagad',this)">
-    <div class="method-left">
-      <div class="method-icon nagad">N</div>
-      <span>Nagad</span>
+    <div class="line">
+      <span>Name</span>
+      <b id="name">-</b>
     </div>
-    <span>◯</span>
-  </div>
 
-  <div class="method"
-       onclick="selectMethod('Rocket',this)">
-    <div class="method-left">
-      <div class="method-icon rocket">R</div>
-      <span>Rocket</span>
+    <div class="line">
+      <span>Mobile</span>
+      <b id="mobile">-</b>
     </div>
-    <span>◯</span>
+
+    <div class="line">
+      <span>Total Amount</span>
+      <b id="price">-</b>
+    </div>
   </div>
 
-  <button onclick="confirmMethod()">Confirm</button>
+  <div class="card" id="methodCard">
+    <h2>Select Payment Method</h2>
 
-</div>
+    <div class="method active"
+         onclick="selectMethod('bKash',this)">
+      <div class="method-left">
+        <div class="method-icon bkash">b</div>
+        <span>bKash</span>
+      </div>
+      <span>✓</span>
+    </div>
 
-<div class="card hidden" id="paymentCard">
+    <div class="method"
+         onclick="selectMethod('Nagad',this)">
+      <div class="method-left">
+        <div class="method-icon nagad">N</div>
+        <span>Nagad</span>
+      </div>
+      <span>◯</span>
+    </div>
 
-  <h2 id="paymentTitle">Payment Details</h2>
+    <div class="method"
+         onclick="selectMethod('Rocket',this)">
+      <div class="method-left">
+        <div class="method-icon rocket">R</div>
+        <span>Rocket</span>
+      </div>
+      <span>◯</span>
+    </div>
 
-  <p>Payment Method</p>
-  <b id="selectedMethod">bKash Personal</b>
-
-  <p>Send Money Number</p>
-
-  <div class="line">
-    <b id="paymentNumber">01793798125</b>
-    <button class="copy-btn"
-      onclick="copyNumber()">Copy</button>
+    <button onclick="confirmMethod()">Confirm</button>
   </div>
 
-  <div class="line">
-    <span>Total Amount</span>
-    <b id="paymentAmount">৳0</b>
+  <div class="card hidden" id="paymentCard">
+    <h2 id="paymentTitle">Payment Details</h2>
+
+    <p>Payment Method</p>
+    <b id="selectedMethod">bKash Personal</b>
+
+    <p>Send Money Number</p>
+
+    <div class="line">
+      <b id="paymentNumber">01793798125</b>
+      <button class="copy-btn" onclick="copyNumber()">Copy</button>
+    </div>
+
+    <div class="line">
+      <span>Total Amount</span>
+      <b id="paymentAmount">৳0</b>
+    </div>
+
+    <label><b>Transaction ID</b></label>
+    <input id="transactionId"
+           type="text"
+           placeholder="Enter Transaction ID">
+
+    <button id="confirmButton" onclick="confirmPayment()">
+      Confirm Payment
+    </button>
+
+    <p>
+      <small>পেমেন্ট করার পর সঠিক Transaction ID দিন।</small>
+    </p>
   </div>
-
-  <label><b>Transaction ID</b></label>
-  <input id="transactionId"
-         type="text"
-         placeholder="Enter Transaction ID">
-
-  <button onclick="confirmPayment()">
-    Confirm Payment
-  </button>
-
-  <p>
-    <small>
-      পেমেন্ট করার পর সঠিক Transaction ID দিন।
-    </small>
-  </p>
-
-</div>
 
 </div>
 
 <script>
 
-const order = JSON.parse(
-  sessionStorage.getItem("bdEarnOrder") || "null"
-);
+let order = null;
+
+try{
+  order = JSON.parse(
+    sessionStorage.getItem("bdEarnOrder") || "null"
+  );
+}catch(error){
+  order = null;
+}
 
 if(!order){
   alert("No order found. Please order again.");
-  location.href="bd-earn.html";
+  location.href = "bd-earn.html";
 }else{
-  document.getElementById("package").textContent=order.package;
-  document.getElementById("name").textContent=order.name;
-  document.getElementById("mobile").textContent=order.mobile;
-  document.getElementById("price").textContent="৳"+order.price;
-  document.getElementById("paymentAmount").textContent="৳"+order.price;
+  document.getElementById("package").textContent =
+    order.package || "-";
+
+  document.getElementById("name").textContent =
+    order.name || "-";
+
+  document.getElementById("mobile").textContent =
+    order.mobile || "-";
+
+  document.getElementById("price").textContent =
+    "৳" + (order.price || "0");
+
+  document.getElementById("paymentAmount").textContent =
+    "৳" + (order.price || "0");
 }
 
-let method="bKash";
+let method = "bKash";
 
 function selectMethod(value,element){
 
-  method=value;
+  method = value;
 
-  document.querySelectorAll(".method").forEach(x=>{
-    x.classList.remove("active");
-    x.lastElementChild.textContent="◯";
+  document.querySelectorAll(".method").forEach(item=>{
+    item.classList.remove("active");
+    item.lastElementChild.textContent = "◯";
   });
 
   element.classList.add("active");
-  element.lastElementChild.textContent="✓";
+  element.lastElementChild.textContent = "✓";
 }
 
 function confirmMethod(){
 
-  document.getElementById("methodCard").classList.add("hidden");
-  document.getElementById("orderCard").classList.add("hidden");
-  document.getElementById("paymentCard").classList.remove("hidden");
+  document.getElementById("methodCard")
+    .classList.add("hidden");
 
-  document.getElementById("selectedMethod").textContent=
-    method+" Personal";
+  document.getElementById("orderCard")
+    .classList.add("hidden");
 
-  document.getElementById("paymentTitle").textContent=
-    method+" Payment Details";
+  document.getElementById("paymentCard")
+    .classList.remove("hidden");
+
+  document.getElementById("selectedMethod").textContent =
+    method + " Personal";
+
+  document.getElementById("paymentTitle").textContent =
+    method + " Payment Details";
 }
 
 function copyNumber(){
 
-  navigator.clipboard.writeText("01793798125")
-    .then(()=>alert("Number Copied"))
-    .catch(()=>alert("Copy failed. Number: 01793798125"));
+  const number = "01793798125";
+
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(number)
+      .then(()=>alert("Number Copied"))
+      .catch(()=>alert("Number: " + number));
+  }else{
+    alert("Number: " + number);
+  }
 }
 
 async function confirmPayment(){
-  const trx = document.getElementById("transactionId").value.trim();
+
+  if(!order){
+    alert("Order not found.");
+    return;
+  }
+
+  const trx = document.getElementById("transactionId")
+    .value.trim();
+
   if(!trx){
     alert("Please enter Transaction ID");
     return;
@@ -320,15 +327,24 @@ Transaction ID: ${trx}
 
 Please verify my payment.`;
 
-  try {
-    if(!order.photo || !order.photo.startsWith("data:image/")){
+  const button = document.getElementById("confirmButton");
+
+  try{
+
+    if(!order.photo ||
+       !order.photo.startsWith("data:image/")){
       alert("Profile Photo পাওয়া যায়নি। আবার ছবি নির্বাচন করুন।");
       return;
     }
 
     const parts = order.photo.split(",");
-    const mime = (parts[0].match(/data:(.*?);base64/) || [])[1] || "image/jpeg";
+
+    const mime =
+      (parts[0].match(/data:(.*?);base64/) || [])[1]
+      || "image/jpeg";
+
     const binary = atob(parts[1]);
+
     const bytes = new Uint8Array(binary.length);
 
     for(let i=0;i<binary.length;i++){
@@ -346,25 +362,34 @@ Please verify my payment.`;
       navigator.canShare &&
       navigator.canShare({files:[photoFile]})
     ){
+
       await navigator.share({
         title:"BD TOP UP - New Payment Order",
         text:message,
         files:[photoFile]
       });
+
       return;
     }
 
-    const blob = new Blob([bytes], {type:mime});
+    // Fallback: Download photo and open WhatsApp
+
+    const blob = new Blob([bytes],{type:mime});
+
     const imageUrl = URL.createObjectURL(blob);
+
     const link = document.createElement("a");
 
     link.href = imageUrl;
     link.download = "BD-EARN-Profile-Photo.jpg";
+
     document.body.appendChild(link);
     link.click();
     link.remove();
 
-    setTimeout(()=>URL.revokeObjectURL(imageUrl),30000);
+    setTimeout(()=>{
+      URL.revokeObjectURL(imageUrl);
+    },30000);
 
     alert("ছবি ডাউনলোড হয়েছে। WhatsApp-এ Attach করে পাঠান।");
 
@@ -373,7 +398,17 @@ Please verify my payment.`;
       encodeURIComponent(message);
 
   }catch(error){
-    if(error.name === "AbortError") return;
+
+    if(error.name === "AbortError"){
+      return;
+    }
+
     alert(error.message || "শেয়ার করা যায়নি।");
+
   }
-                        }
+}
+
+</script>
+
+</body>
+</html>
